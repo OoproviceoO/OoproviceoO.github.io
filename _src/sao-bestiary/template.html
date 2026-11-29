@@ -492,7 +492,8 @@ input:focus,.pfilter input:focus,.hero input:focus{box-shadow:0 0 0 2px var(--sa
 .dgmaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:10px}.dgmaps figure{margin:0}.dgmaps img{width:100%;height:auto;border-radius:6px;display:block;image-rendering:pixelated;box-shadow:var(--shadow-sm)}.dgmaps figcaption{margin-bottom:6px}
 .dgtabs{margin:8px 0;flex-wrap:wrap}.dgf{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:10px;align-items:start}
 .dgimg{position:relative;border-radius:8px;overflow:hidden;background:#0d1320;box-shadow:var(--shadow-sm)}.dgimg img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.dgimg svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dgimg svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.dgrot{position:relative}
+.dgN{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;background:hsl(0 0% 100% / .92);font-size:12px;font-weight:800;color:var(--g800);box-shadow:0 1px 4px #0006}.dgN i{font-style:normal;color:hsl(0 70% 50%);display:inline-block}
 .dgp{position:absolute;transform:translate(-50%,-50%);min-width:22px;height:22px;padding:0 4px;border-radius:11px;border:2px solid #fff;background:hsl(205 80% 45%);color:#fff;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 1px 4px #0008;display:grid;place-items:center;line-height:1}
 .dgp.k-jefes,.dgp.k-mobs{background:hsl(0 70% 50%);font-size:12px}.dgp.on{background:var(--sao-o);transform:translate(-50%,-50%) scale(1.25);z-index:2}
 .dgleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-bottom:10px}.dgleg i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
@@ -1017,11 +1018,15 @@ function dgFloors(d) {
   const lines = F.routes.filter(r => !r.hl && r.p.length > 1).map(r => `<polyline points="${r.p.map(p => p.join(',')).join(' ')}" fill="none" stroke="${r.c}" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="stroke-width:4px"/>`).join('');
   const hls = F.routes.filter(r => r.hl).map(r => r.p.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="none" stroke="${r.c}" stroke-width="0.7"/>`).join('')).join('');
   const ICO = {jefes: '👑', mobs: '💀', poi: ''};
-  const pois = F.pois.map((p, i) => `<button class="dgp k-${p.k} ${sel === i ? 'on' : ''}" style="left:${p.x}%;top:${p.y}%" data-dgp="${d.id}|${i}" aria-label="${esc(p.n)}">${ICO[p.k] || i + 1}</button>`).join('');
+  // 轉地圖：讓第 1 個標記（入口）永遠在下方（南邊）
+  const p0 = F.pois.find(p => p.k === 'poi') || F.pois[0];
+  const rotP = (x, y, a) => { const r = a * Math.PI / 180, dx = x - 50, dy = y - 50; return [50 + dx * Math.cos(r) - dy * Math.sin(r), 50 + dx * Math.sin(r) + dy * Math.cos(r)]; };
+  const rot = p0 ? [0, 90, 180, 270].reduce((b, a) => rotP(p0.x, p0.y, a)[1] > rotP(p0.x, p0.y, b)[1] ? a : b, 0) : 0;
+  const pois = F.pois.map((p, i) => { const [px, py] = rotP(p.x, p.y, rot); return `<button class="dgp k-${p.k} ${sel === i ? 'on' : ''}" style="left:${px}%;top:${py}%" data-dgp="${d.id}|${i}" aria-label="${esc(p.n)}">${ICO[p.k] || i + 1}</button>`; }).join('');
   const sp = sel !== undefined && F.pois[sel];
   const legend = F.routes.filter(r => r.n).map(r => `<span><i style="background:${r.c}"></i>${esc(r.n)}</span>`).join('');
   return `<details class="guide" open><summary>🗺️ 每層路線（${d.floors.length} ${esc(F.lab.replace(/[:：]/, '')) || '層'}）</summary>${tabs}
-    <div class="dgf"><div class="dgimg"><img src="${esc(F.img)}" alt="${esc(d.n)} ${esc(F.t)}" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines}${hls}</svg>${pois}</div>
+    <div class="dgf"><div class="dgimg"><div class="dgrot" style="transform:rotate(${rot}deg)"><img src="${esc(F.img)}" alt="${esc(d.n)} ${esc(F.t)}" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines}${hls}</svg></div>${pois}<span class="dgN" title="箭頭指向北方"><i style="transform:rotate(${rot}deg)">▲</i>北</span></div>
       <div>${legend ? `<div class="dgleg">${legend}</div>` : ''}${sp ? `<div class="dgnote"><b>${esc(sp.n)}</b><p>${esc(sp.note || '')}</p></div>` : '<p class="foot">點地圖上的標記看說明。</p>'}
       ${F.steps.length ? `<ol class="steps">${F.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>` : ''}
       <div class="dgpl">${F.pois.map((p, i) => `<button class="rchip ${sel === i ? "on" : ""}" data-dgp="${d.id}|${i}">${ICO[p.k] || (i + 1) + '.'} ${esc(p.n)}</button>`).join('')}</div></div></div></details>`;
