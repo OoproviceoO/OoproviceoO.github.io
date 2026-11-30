@@ -70,6 +70,14 @@ if not any(p['id'] == 'p3-user-guling' for p in eo):
             _it('古林獵人護腿（暫譯）', 'Jambières des Bois Ancien et Chasseurs', (14, 8, 10, 1)),
             _it('古林獵人之靴（暫譯）', 'Bottes des Bois Ancien et Chasseurs', (10, 6, 8, 1)),
         ]})
+
+# Occulte — X 商人 → 神秘商人（X）（公告裡的「神秘商人」；原名留在 o 欄可搜尋）
+_OCC = {'Gants': '手套', 'Bracelet': '手環', 'Artefacts': '神器', 'Anneau': '戒指', 'Amulette': '護身符'}
+for p in eo:
+    if p['n'].startswith('Occulte — '):
+        k = p['n'].split('— ')[1]
+        p['n'] = '神秘商人（%s）' % _OCC.get(k, k)
+        if p['f'] == 3: p['note'] = (p.get('note') or '') + '。官方公告說的「神秘商人」就是這些；每天最多買 1 個、每週最多 2 個。'
 json.dump(eo, open('/home/claude/eo_points.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # 世界王、UNIT 首領
