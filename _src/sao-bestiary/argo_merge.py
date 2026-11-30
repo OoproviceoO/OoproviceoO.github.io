@@ -77,6 +77,17 @@ _NOTE = {'p3-tiendas-occulte-artefacts': '在尊弗特底下的 Ellesar 礦坑�
          'p3-tiendas-fabricacion-sangre-de-bestia-corrupta': '在懷斯倫的大樹底下：從 717 72 593 的洞跳下去。'}
 for p in eo:
     if p['id'] in _NOTE: p['note'] = _NOTE[p['id']] + (p.get('note') or '')
+
+# 盜賊飾品鐵匠（EXILED 沒有；Argo npcs.js：1191 62 750，遊戲視窗「P3 - 製作飾品 強盜」）
+if not any(p['id'] == 'p3-argo-bandit-acc' for p in eo):
+    _m = [['中型錢袋', 8], ['小錢袋', 64], ['強盜金幣', 32]]
+    eo.append({'id': 'p3-argo-bandit-acc', 'f': 3, 'c': '商店・製作', 'n': '製作：盜賊飾品', 'o': 'P3 - Craft Accessoires Bandit', 'xyz': '1191, 62, 750',
+        'note': '製作站（遊戲內名稱：P3 - 製作飾品 強盜），在強盜收購商旁邊。位置來自阿爾戈攻略本。這 4 件加上竊賊面具是「盜賊套裝」（2 件 +2 攻擊傷害；3 件 +0.5/秒 移動速度、+10% 攻擊速度；4 件 +7.5% 暴擊率、+7.5% 暴擊傷害）。',
+        'items': [{'n': n, 'en': en, 'r': {'cost': '55 col', 'time': '5m', 'rar': '', 'lv': lv, 'mats': _m, 'stats': st}} for n, en, lv, st in [
+            ('盜賊兜帽', 'Cagoule du Voleur', '', []),
+            ('盜賊手套', 'Gants du Voleur', '', []),
+            ('盜賊戒指', 'Anneau du Voleur', 15, ['+7.5% 暴擊率', '+7.5% 暴擊傷害', '+2.5% 閃避']),
+            ('盜賊護符', 'Amulette du Voleur', '', [])]]})
 # Occulte — X 商人 → 神秘商人（X）（公告裡的「神秘商人」；原名留在 o 欄可搜尋）
 _OCC = {'Gants': '手套', 'Bracelet': '手環', 'Artefacts': '神器', 'Anneau': '戒指', 'Amulette': '護身符'}
 for p in eo:
