@@ -71,6 +71,12 @@ if not any(p['id'] == 'p3-user-guling' for p in eo):
             _it('古林獵人之靴（暫譯）', 'Bottes des Bois Ancien et Chasseurs', (10, 6, 8, 1)),
         ]})
 
+
+# EXILED 後來補的位置說明（map js 裡的 {id, nota} 補丁）
+_NOTE = {'p3-tiendas-occulte-artefacts': '在尊弗特底下的 Ellesar 礦坑裡；礦坑入口在 939 30 512。',
+         'p3-tiendas-fabricacion-sangre-de-bestia-corrupta': '在懷斯倫的大樹底下：從 717 72 593 的洞跳下去。'}
+for p in eo:
+    if p['id'] in _NOTE: p['note'] = _NOTE[p['id']] + (p.get('note') or '')
 # Occulte — X 商人 → 神秘商人（X）（公告裡的「神秘商人」；原名留在 o 欄可搜尋）
 _OCC = {'Gants': '手套', 'Bracelet': '手環', 'Artefacts': '神器', 'Anneau': '戒指', 'Amulette': '護身符'}
 for p in eo:
