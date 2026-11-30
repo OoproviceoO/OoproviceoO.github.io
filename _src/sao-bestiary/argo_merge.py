@@ -82,12 +82,21 @@ for p in eo:
 if not any(p['id'] == 'p3-argo-bandit-acc' for p in eo):
     _m = [['中型錢袋', 8], ['小錢袋', 64], ['強盜金幣', 32]]
     eo.append({'id': 'p3-argo-bandit-acc', 'f': 3, 'c': '商店・製作', 'n': '製作：盜賊飾品', 'o': 'P3 - Craft Accessoires Bandit', 'xyz': '1191, 62, 750',
-        'note': '製作站（遊戲內名稱：P3 - 製作飾品 強盜），在強盜收購商旁邊。位置來自阿爾戈攻略本。這 4 件加上竊賊面具是「盜賊套裝」（注意：第 1 層也有名字很像的 Lv5 盜賊手套、盜賊兜帽，那是另一套）（2 件 +2 攻擊傷害；3 件 +0.5/秒 移動速度、+10% 攻擊速度；4 件 +7.5% 暴擊率、+7.5% 暴擊傷害）。',
+        'note': '怎麼進去（玩家實測 2026/11/30）：到強盜營地，找一扇關起來的鐵門，直接穿過去；再從裡面的煉藥鍋跳下去，就到這個地下區域。製作站（遊戲內名稱：P3 - 製作飾品 強盜），在強盜收購商旁邊。位置來自阿爾戈攻略本。這 4 件加上竊賊面具是「盜賊套裝」（注意：第 1 層也有名字很像的 Lv5 盜賊手套、盜賊兜帽，那是另一套）（2 件 +2 攻擊傷害；3 件 +0.5/秒 移動速度、+10% 攻擊速度；4 件 +7.5% 暴擊率、+7.5% 暴擊傷害）。',
         'items': [{'n': n, 'en': en, 'r': {'cost': '55 col', 'time': '5m', 'rar': '', 'lv': lv, 'mats': _m, 'stats': st}} for n, en, lv, st in [
             ('竊賊頭套', 'Cagoule du Voleur', '', []),
             ('竊賊手套（暫譯）', 'Gants du Voleur', '', []),
             ('盜賊戒指', 'Anneau du Voleur', 15, ['+7.5% 暴擊率', '+7.5% 暴擊傷害', '+2.5% 閃避']),
             ('盜賊護符', 'Amulette du Voleur', '', [])]]})
+
+# 強盜營地地下區（Y 62）：入口是營地裡關起來的鐵門（可直接穿過）→ 裡面的煉藥鍋跳下去（玩家實測 2026/11/30）
+_BANDIT_UG = '怎麼進去（玩家實測）：到強盜營地，穿過一扇關起來的鐵門，再從裡面的煉藥鍋跳下去。'
+for p in eo:
+    if p['id'] in ('p3-tiendas-fabricacion-bottes-bandit', 'p3-tiendas-fabricacion-billete-de-los-bosques-antiguos', 'p3-compradores-comprador-de-botin-bandits',
+                   'p3-tiendas-fabricacion-ficha-oculta', 'p3-tiendas-fabricacion-billete-de-los-bandidos'):
+        p['note'] = _BANDIT_UG + (p.get('note') or '')
+    if p['id'] == 'p3-regiones-camps-de-bandit':
+        p['note'] = (p.get('note') or '') + '。營地底下有一個地下區（盜賊飾品、盜賊靴、票券、神祕代幣製作和強盜收購商）：穿過關起來的鐵門，從裡面的煉藥鍋跳下去。'
 # Occulte — X 商人 → 神秘商人（X）（公告裡的「神秘商人」；原名留在 o 欄可搜尋）
 _OCC = {'Gants': '手套', 'Bracelet': '手環', 'Artefacts': '神器', 'Anneau': '戒指', 'Amulette': '護身符'}
 for p in eo:
