@@ -55,6 +55,21 @@ for p in eo:
     if p['n'] == '鍊金術師' and p['f'] == 2: p['n'] = '第 2 層鍊金術師'
     for it in p.get('items') or []:
         if p['f'] == 2 and re.match(r'品質 (生命|魔力|耐力)藥水', it['n']) and it.get('r'): it['r']['qty'] = 3
+
+# 古林獵人套（弓箭手 6 件）— 使用者遊戲截圖 2026-11-30；製作站位置未知；名稱除了弓都是暫譯
+if not any(p['id'] == 'p3-user-guling' for p in eo):
+    def _it(n, en, m, stats=None, lv=''):
+        return {'n': n, 'en': en, 'r': {'cost': '', 'time': '', 'rar': '', 'lv': lv, 'mats': [['毀滅樹枝', m[0]], ['肆虐樹皮', m[1]], ['冷杉原木', m[2]], ['肆虐之心', m[3]]], 'stats': stats or []}}
+    eo.append({'id': 'p3-user-guling', 'f': 3, 'c': '商店・製作', 'n': '鍛造：古林獵人套（弓箭手）', 'o': 'Forge des Bois Anciens et Chasseurs', 'xyz': '',
+        'note': '資料來自玩家遊戲截圖（2026/11/30）。製作站位置還不確定；除了古林之弓，其他名稱是暫譯。古林之弓：限弓箭手、19 級、攻擊傷害 33、攻擊速度 1.2/s，製作獎勵 +7 XP。',
+        'items': [
+            _it('古林之弓', 'Arc des Bois Ancien', (12, 7, 12, 2), ['職業 弓箭手', '33 攻擊傷害', '1.2 攻擊速度（每秒）'], 19),
+            _it('古林箭袋（暫譯）', 'Carquois des Bois Anciens', (8, 5, 8, 1)),
+            _it('古林獵人頭盔（暫譯）', 'Casque des Bois Ancien et Chasseurs', (14, 8, 10, 1)),
+            _it('古林獵人胸甲（暫譯）', 'Plastron des Bois Ancien et Chasseurs', (18, 10, 14, 2)),
+            _it('古林獵人護腿（暫譯）', 'Jambières des Bois Ancien et Chasseurs', (14, 8, 10, 1)),
+            _it('古林獵人之靴（暫譯）', 'Bottes des Bois Ancien et Chasseurs', (10, 6, 8, 1)),
+        ]})
 json.dump(eo, open('/home/claude/eo_points.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # 世界王、UNIT 首領

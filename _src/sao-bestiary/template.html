@@ -1123,6 +1123,7 @@ function invCat(x) {
   const n = x.n;
   if (x.eq) { const c = x.eq.c; return c === '飾品' ? '飾品' : c === '護甲' ? '防具' : '武器'; }
   if (/頭盔|胸甲|護腿|靴$|之靴/.test(n)) return '防具';
+  if (/之弓$|箭袋/.test(n)) return '武器';
   if (/符文/.test(n) && !/卷軸/.test(n)) return '符文與強化';
   if (/品質|優質/.test(n)) return '高品質消耗品';
   if (/強化劑/.test(n)) return '強化劑';
