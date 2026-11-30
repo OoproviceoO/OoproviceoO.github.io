@@ -64,7 +64,7 @@ if not any(p['id'] == 'p3-user-guling' for p in eo):
         'note': '資料來自玩家遊戲截圖（2026/11/30）。製作站位置還不確定；除了古林之弓，其他名稱是暫譯。古林之弓：限弓箭手、19 級、攻擊傷害 33、攻擊速度 1.2/s，製作獎勵 +7 XP。',
         'items': [
             _it('古林之弓', 'Arc des Bois Ancien', (12, 7, 12, 2), ['職業 弓箭手', '33 攻擊傷害', '1.2 攻擊速度（每秒）'], 19),
-            _it('古林箭袋（暫譯）', 'Carquois des Bois Anciens', (8, 5, 8, 1)),
+            _it('古林箭袋', 'Carquois des Bois Anciens', (8, 5, 8, 1), ['職業 弓箭手', '+4.75% 暴擊率', '+7.5% 投射物傷害', '+15 最大耐力'], 19),
             _it('古林獵人頭盔（暫譯）', 'Casque des Bois Ancien et Chasseurs', (14, 8, 10, 1)),
             _it('古林獵人胸甲（暫譯）', 'Plastron des Bois Ancien et Chasseurs', (18, 10, 14, 2)),
             _it('古林獵人護腿（暫譯）', 'Jambières des Bois Ancien et Chasseurs', (14, 8, 10, 1)),
@@ -104,6 +104,15 @@ for p in eo:
         p['note'] = _BANDIT_UG + (p.get('note') or '')
     if p['id'] == 'p3-regiones-camps-de-bandit':
         p['note'] = (p.get('note') or '') + '。營地底下有一個地下區（盜賊飾品、盜賊靴、票券、神祕代幣製作和強盜收購商）：穿過關起來的鐵門，從裡面的煉藥鍋跳下去。'
+
+# 「票券」其實是開寶箱的鑰匙（Clé des Bois Anciens / Clé des Bandits：「可以打開古林寶箱／盜賊寶箱」）
+_KEYS = {'古森林票券': ('古林之鑰', '用來打開「古林寶箱」（Crate des Bois Anciens）。寶箱在哪、開出什麼還沒有資料。'),
+         '盜賊票券': ('盜賊之鑰', '用來打開「盜賊寶箱」（Crate des Bandits）。寶箱在哪、開出什麼還沒有資料。')}
+for p in eo:
+    for it in p.get('items') or []:
+        if it['n'] in _KEYS:
+            k = it['n']; it['n'] = _KEYS[k][0]; it['en'] = it['en'].replace('Ticket', 'Key')
+            p['n'] = p['n'].replace(k, _KEYS[k][0]); p['note'] = _KEYS[k][1] + (p.get('note') or '')
 # Occulte — X 商人 → 神秘商人（X）（公告裡的「神秘商人」；原名留在 o 欄可搜尋）
 _OCC = {'Gants': '手套', 'Bracelet': '手環', 'Artefacts': '神器', 'Anneau': '戒指', 'Amulette': '護身符'}
 for p in eo:
