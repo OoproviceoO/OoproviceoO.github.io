@@ -1073,14 +1073,14 @@ function dgFloors(d) {
   const p0 = F.pois.find(p => p.k === 'poi') || F.pois[0];
   const rotP = (x, y, a) => { const r = a * Math.PI / 180, dx = x - 50, dy = y - 50; return [50 + dx * Math.cos(r) - dy * Math.sin(r), 50 + dx * Math.sin(r) + dy * Math.cos(r)]; };
   const rot = p0 ? [0, 90, 180, 270].reduce((b, a) => rotP(p0.x, p0.y, a)[1] > rotP(p0.x, p0.y, b)[1] ? a : b, 0) : 0;
-  const pois = F.pois.map((p, i) => { const [px, py] = rotP(p.x, p.y, rot); return `<button class="dgp k-${p.k} ${sel === i ? 'on' : ''}" style="left:${px}%;top:${py}%" data-dgp="${d.id}|${i}" aria-label="${esc(p.n)}">${ICO[p.k] || i + 1}</button>`; }).join('');
+  const pois = F.pois.map((p, i) => { const [px, py] = rotP(p.x, p.y, rot); return `<button class="dgp k-${p.k} ${sel === i ? 'on' : ''}" style="left:${px}%;top:${py}%" data-dgp="${d.id}|${i}" aria-label="${esc(p.n)}">${ICO[p.k] || p.lbl || i + 1}</button>`; }).join('');
   const sp = sel !== undefined && F.pois[sel];
   const legend = F.routes.filter(r => r.n).map(r => `<span><i style="background:${r.c}"></i>${esc(r.n)}</span>`).join('');
   return `<details class="guide" open><summary>🗺️ 每層路線（${d.floors.length} ${esc(F.lab.replace(/[:：]/, '')) || '層'}）</summary>${tabs}
     <div class="dgf"><div class="dgimg"><div class="dgrot" style="transform:rotate(${rot}deg)"><img src="${esc(F.img)}" alt="${esc(d.n)} ${esc(F.t)}" loading="lazy"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines}${hls}</svg></div>${pois}<span class="dgN" title="箭頭指向北方"><i style="transform:rotate(${rot}deg)">▲</i>北</span></div>
       <div>${legend ? `<div class="dgleg">${legend}</div>` : ''}${sp ? `<div class="dgnote"><b>${esc(sp.n)}</b><p>${esc(sp.note || '')}</p></div>` : '<p class="foot">點地圖上的標記看說明。</p>'}
       ${F.steps.length ? `<ol class="steps">${F.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>` : ''}
-      <div class="dgpl">${F.pois.map((p, i) => `<button class="rchip ${sel === i ? "on" : ""}" data-dgp="${d.id}|${i}">${ICO[p.k] || (i + 1) + '.'} ${esc(p.n)}</button>`).join('')}</div></div></div></details>`;
+      <div class="dgpl">${F.pois.map((p, i) => `<button class="rchip ${sel === i ? "on" : ""}" data-dgp="${d.id}|${i}">${ICO[p.k] || (p.lbl || i + 1) + '.'} ${esc(p.n)}</button>`).join('')}</div></div></div></details>`;
 }
 function renderDungeons() {
   const q = norm(state.q);
@@ -1089,7 +1089,7 @@ function renderDungeons() {
   return rows.map(d => `<article class="dg"><div class="pl-h"><h3>${esc(d.n)}</h3><span class="mini">第 ${d.f} 層</span>${d.pos ? `<span class="xyz">${esc(d.pos)} ${copyBtn(d.pos.replace(/,/g, ''), '複製')}${o3d(d.f, d.pos)}</span>` : ''}</div>
     ${d.desc ? `<p style="margin:8px 0 0;color:var(--n600)">${esc(d.desc)}</p>` : ''}
     <div class="meta"><span>Boss：${esc(d.boss)}</span><span>${d.rules.min}～${d.rules.max} 人</span>${d.rules.lv ? `<span>建議 Lv. ${d.rules.lv}</span>` : '<span>沒有等級限制</span>'}${d.rules.diffNote ? `<span>${esc(d.rules.diffNote)}</span>` : ''}${d.rules.time ? `<span>限時 ${Math.round(d.rules.time / 60)} 分</span>` : ''}<span>${esc(d.rules.death)}</span>${d.dif.length ? `<span>難度：${d.dif.map(esc).join('、')}</span>` : ''}</div>
-    ${d.key ? `<p style="margin:12px 0 0">鑰匙：<button class="mat" data-item="${esc(d.key.n)}">${esc(d.key.n)}</button> ×${d.key.q}${d.key.used ? '（進場會消耗）' : '（不會消耗）'}${RECIPES[d.key.n] ? ' <span class="mini">可以製作</span>' : ''}</p>` : ''}
+    ${d.key ? `<p style="margin:12px 0 0">鑰匙：<button class="mat" data-item="${esc(d.key.n)}">${esc(d.key.n)}</button> ×${d.key.q}${d.key.used ? '（進場會消耗）' : '（不會消耗）'}${RECIPES[d.key.n] ? ' <span class="mini">可以製作</span>' : ''}${d.key.shop ? ` <span class="mini">${esc(d.key.shop)}</span>` : ''}</p>` : ''}
     <div class="loot"><div style="border:0"><b>掉落</b><small>機率</small></div>${d.loot.map(l => `<div><span>${esc(l.n)}${l.r ? ` <span class="rar rar-${esc(l.r)}">${esc(l.r)}</span>` : ''}${l.de ? `<br><small>${esc(l.de)} 掉落</small>` : ''}</span><span class="k">${l.p != null ? (l.p * 100 >= 100 ? '必掉' : (Math.round(l.p * 1000) / 10) + '%') : ''}</span></div>`).join('')}</div>
     ${d.guide ? dgGuide(d) : ''}
     ${d.floors ? dgFloors(d) : ''}
