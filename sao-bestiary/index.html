@@ -560,7 +560,7 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .dk-foot{text-align:right;padding-top:8px}
 /* 手機底部導覽 */
 .bgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
-.bslots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bmain{margin-bottom:10px}.bmain .bs{width:100%}.bcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}.bcol{display:grid;gap:10px}
 .bs{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:0;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--g200);cursor:pointer;font:inherit;color:inherit;min-height:72px;transition:transform .15s,box-shadow .15s}
 .bs:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.bs:active{transform:scale(.98)}
 .bs.has{box-shadow:var(--shadow-sm),inset 0 0 0 2px var(--g300)}
@@ -582,8 +582,8 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .bp-i:hover{background:var(--g50)}.bp-i.on{background:var(--g100)}.bp-i small{display:block;color:var(--n500);font-size:13px}.bp-i.un{color:var(--k700)}
 .bp-ic{width:36px;height:36px;flex:none;display:grid;place-items:center}
 @media (max-width:900px){.bgrid{grid-template-columns:1fr}.bsum{position:static}.bp-ov{place-items:end center;padding:0}.bp{border-radius:18px 18px 0 0;max-height:85vh}}
-@media (max-width:340px){.bslots{grid-template-columns:1fr}}
-@media (max-width:600px){.bs{padding:10px;gap:8px;min-height:64px}.bs-ic{width:36px;height:36px}.bs-t b{font-size:14px}}
+
+@media (max-width:600px){.bcols{gap:6px}.bcol{gap:6px}.bs{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:4px;min-height:96px}.bs-t{align-items:center;max-width:100%}.bs-t b{font-size:12px;max-width:100%}.bs-t small{font-size:11px}.bs-ic{width:36px;height:36px}.bs-m{font-size:11px}}
 .bmv .box{width:min(1100px,96vw)}.bmcv{height:min(72vh,760px);padding:0;background:#0d1a14}.bmcv iframe{width:100%;height:100%;border:0;display:block}
 .bmv .ft a{color:var(--sao-o)}
 .bnav{display:none}
@@ -1470,10 +1470,15 @@ function gsGo(k) {
 }
 
 // ---------- 配裝：每個欄位放一件，加總數值、算套裝效果 ----------
-const BSLOTS = [['main', '主手武器'], ['off', '副手'], ['head', '頭盔'], ['chest', '胸甲'], ['legs', '護腿'], ['feet', '靴子'],
-  ['ring', '戒指'], ['amulet', '護身符'], ['gloves', '手套'], ['bracelet', '手環'], ['artifact', '神器']];
+// 照遊戲裡裝備欄的排法：左＝手套、神器×3；中＝頭、身體、褲子、鞋子、副手；右＝護身符、手環、戒指×2（主手武器拿在手上，另外放）
+const BSLOTS = [['main', '主手武器'], ['gloves', '手套'], ['art1', '神器 1'], ['art2', '神器 2'], ['art3', '神器 3'],
+  ['head', '頭盔'], ['chest', '胸甲'], ['legs', '護腿'], ['feet', '靴子'], ['off', '副手'],
+  ['amulet', '護身符'], ['bracelet', '手環'], ['ring1', '戒指 1'], ['ring2', '戒指 2']];
+const BCOLS = [['gloves', 'art1', 'art2', 'art3'], ['head', 'chest', 'legs', 'feet', 'off'], ['amulet', 'bracelet', 'ring1', 'ring2']];
+const slotKind = k => k.replace(/\d$/, '').replace(/^art$/, 'artifact');
 const BSLOT_ZH = {'頭盔': 'head', '胸甲': 'chest', '護腿': 'legs', '靴子': 'feet'};
 state.build = (() => { try { return JSON.parse(localStorage.getItem('sao-build') || '{}'); } catch (e) { return {}; } })();
+if (state.build.ring) { state.build.ring1 = state.build.ring; delete state.build.ring; } if (state.build.artifact) { state.build.art1 = state.build.artifact; delete state.build.artifact; }
 const saveBuild = () => { try { localStorage.setItem('sao-build', JSON.stringify(state.build)); } catch (e) {} };
 state.bCls = state.bCls || '全部';
 function slotOf(x) {
@@ -1539,11 +1544,11 @@ function renderBuild() {
     ${C.lv || Object.keys(C.req).length || C.cls.length ? `<h4>需求</h4><p class="breq">${C.lv ? `等級 ${C.lv}` : ''}${C.cls.length ? ` · 職業：${C.cls.map(esc).join('、')}${C.cls.length > 1 ? ' <span class="warn">（職業不一樣，不能同時穿）</span>' : ''}` : ''}${Object.entries(C.req).map(([k, v]) => ` · ${esc(k)} ${v}`).join('')}</p>` : ''}
     <p class="mini">數值直接相加；遊戲裡實際怎麼算（例如百分比怎麼疊）可能不同。滑鼠停在數值上看來源。</p></aside>`;
   return `<div class="seg-row"><span class="seg-label">職業</span><div class="seg">${['全部', '戰士', '刺客', '弓箭手', '法師', '薩滿'].map(v => `<button data-bcls="${v}" class="${state.bCls === v ? 'on' : ''}">${v}</button>`).join('')}</div><span class="count"><button class="btn-ghost" data-bclear="1">清空配裝</button></span></div>
-    <div class="bgrid"><section class="bslots">${BSLOTS.map(slot).join('')}</section>${sum}</div>${state.bPick ? buildPicker() : ''}`;
+    <div class="bgrid"><section><div class="bmain">${slot(BSLOTS[0])}</div><div class="bcols">${BCOLS.map(col => `<div class="bcol">${col.map(k => slot(BSLOTS.find(x => x[0] === k))).join('')}</div>`).join('')}</div></section>${sum}</div>${state.bPick ? buildPicker() : ''}`;
 }
 function buildPicker() {
   const k = state.bPick, t = BSLOTS.find(s => s[0] === k)[1], q = (state.bq || '').trim(), cl = state.bCls;
-  const all = Object.values(invDB()).filter(x => slotOf(x) === k && (cl === '全部' || !x.cls || x.cls === cl) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
+  const all = Object.values(invDB()).filter(x => slotOf(x) === slotKind(k) && (cl === '全部' || !x.cls || x.cls === cl) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
   all.sort((a, b) => (b.lv || 0) - (a.lv || 0) || a.n.localeCompare(b.n, 'zh-Hant'));
   return `<div class="bp-ov" data-bclose="1"><div class="bp" role="dialog" aria-label="選擇${t}"><div class="bp-h"><b>選擇${t}</b><span class="mini">${all.length} 件</span><button class="x" data-bclose="1" aria-label="關閉">×</button></div>
     <input id="bpq" type="search" placeholder="搜尋名稱或數值，例如：暴擊、迷霧" value="${esc(q)}" autocomplete="off">
