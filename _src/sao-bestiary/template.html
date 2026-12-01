@@ -584,6 +584,8 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 @media (max-width:900px){.bgrid{grid-template-columns:1fr}.bsum{position:static}.bp-ov{place-items:end center;padding:0}.bp{border-radius:18px 18px 0 0;max-height:85vh}}
 @media (max-width:340px){.bslots{grid-template-columns:1fr}}
 @media (max-width:600px){.bs{padding:10px;gap:8px;min-height:64px}.bs-ic{width:36px;height:36px}.bs-t b{font-size:14px}}
+.bmv .box{width:min(1100px,96vw)}.bmcv{height:min(72vh,760px);padding:0;background:#0d1a14}.bmcv iframe{width:100%;height:100%;border:0;display:block}
+.bmv .ft a{color:var(--sao-o)}
 .bnav{display:none}
 @media (max-width:760px){
   .navlinks{display:none}.tsearch{min-width:0;margin-left:auto;padding:8px 12px}.tsearch span,.tsearch kbd{display:none}.brand{display:block!important}
@@ -868,7 +870,8 @@ function renderTopMap() {
     <div class="seg"><button data-tilt="0" class="${state.tilt || state.terrain ? '' : 'on'}">平面</button><button data-tilt="1" class="${state.tilt && !state.terrain ? 'on' : ''}">立體</button></div>
     <div class="seg"><button data-rot="-45" title="向左轉">⟲</button><button data-rot="0" title="轉正">北</button><button data-rot="45" title="向右轉">⟳</button></div>
     ${f === 1 ? `<div class="seg"><button data-terrain="1" class="${state.terrain ? 'on' : ''}">⛰ 3D 地形</button></div>` : ''}
-    ${MAPS[f] ? `<div class="seg"><button data-mapview="art">插圖</button></div>` : ''}</div>`;
+    ${MAPS[f] ? `<div class="seg"><button data-mapview="art">插圖</button></div>` : ''}
+    <div class="seg"><button data-bm="${f}|${state.mclick && state.mclick.top ? state.mclick.X + ',90,' + state.mclick.Z : ''}|${state.mclick && state.mclick.top ? '點選的位置' : '第 ' + f + ' 層'}">🌐 真實 3D 世界</button></div></div>`;
   const legend = `<div class="legend2">${LAYERS.map(c => `<label><input type="checkbox" data-layer="${esc(c)}" ${state.layers[c] ? 'checked' : ''}><i style="background:${CAT_COLOR[c]}"></i>${esc(c)}</label>`).join('')}<span>　滑鼠移到點上看名稱，點地區名稱看那裡有什麼</span></div>`;
   const coord = state.mclick && state.mclick.top ? `<div class="mobbar" style="background:var(--g100);color:var(--g800)">📍 座標 <b class="xyz">X ${state.mclick.X}　Z ${state.mclick.Z}</b>${copyBtn(state.mclick.X + ' ~ ' + state.mclick.Z)}<button class="addr" data-clearpins="1" style="margin-left:auto">清除</button></div>` : '';
   const bar = state.mobName || found.length ? `<div class="mobbar">📍 ${state.mobName ? esc(state.mobName) : `搜尋「${esc(state.q)}」`}：這層標出 ${[...pins].filter(i => EO[i].f === f).length} 處${found.length && [...pins].filter(i => EO[i].f === f).length === 0 ? `（在第 ${[...new Set(found.map(i => EO[i].f))].join('、')} 層）` : ''}<button class="addr" data-clearpins="1" style="margin-left:auto">清除標示</button></div>` : '';
@@ -878,7 +881,7 @@ function renderTopMap() {
     const R = EO[state.region]; const inR = EO.map((p, i) => [p, i]).filter(([p, i]) => p.c !== '地區' && regionOf(i) === state.region);
     const mobsHere = MOBS.filter(mm => mm.f === f && (mobPoints(mm).some(i => regionOf(i) === state.region) || mm.mapa === R.id));
     const grp = (title, arr, fn) => arr.length ? `<div class="rgroup"><h4>${title} · ${arr.length}</h4><div class="rchips">${arr.map(fn).join('')}</div></div>` : '';
-    below = `<div class="card rpanel"><div class="pl-h"><h3 style="margin:0">${esc(R.n)}</h3><span class="mini">第 ${f} 層 · 地區</span><span class="xyz">${esc(R.xyz)} ${copyBtn(R.xyz.replace(/,/g, ''), '複製')}</span></div>
+    below = `<div class="card rpanel"><div class="pl-h"><h3 style="margin:0">${esc(R.n)}</h3><span class="mini">第 ${f} 層 · 地區</span><span class="xyz">${esc(R.xyz)} ${copyBtn(R.xyz.replace(/,/g, ''), '複製')}</span><button class="addr" data-bm="${f}|${esc(R.xyz)}|${esc(R.n)}">🌐 逛 3D 世界</button></div>
       ${R.note ? `<div class="eq-stat">${esc(R.note)}</div>` : ''}
       ${grp('怪物', mobsHere, mm => `<button class="rchip" data-mobmap="${MOBS.indexOf(mm)}">${esc(mm.n)}<small>${mm.t}</small></button>`)}
       ${grp('NPC', inR.filter(([p]) => p.c === 'NPC'), ([p, i]) => `<button class="rchip" data-eo="${i}">${esc(p.n)}</button>`)}
@@ -1327,6 +1330,9 @@ document.addEventListener('click', e => {
   else if (d.mobmap !== undefined && mobPoints(MOBS[+d.mobmap]).length) { const m = MOBS[+d.mobmap], pts = mobPoints(m); const f = EO[pts[0]].f; openPin3d(f, pts.filter(i => EO[i].f === f).map(i => ({...ptsTargets([i])[0], n: m.n})), m.n); }
   else if (d.mobmap !== undefined) { const m = MOBS[+d.mobmap], pts = mobPoints(m); state.mobPins = pts; state.mobName = m.n; state.mapFloor = pts.length ? EO[pts[0]].f : m.f; state.plFloor = state.mapFloor; state.mapView = 'top'; state.mclick = null; state.eoSel = -1; go('map'); setTimeout(() => { const el = document.querySelector('.mobpin'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 150); }
   else if (d.clearpins) { state.mobPins = []; state.mobName = ''; state.mclick = null; state.eoSel = -1; state.qs.map = ''; const p = $('#pq'); if (p && route() === 'map') p.value = ''; render(); }
+  else if (d.bm) { const [f, xyz, nm] = d.bm.split('|'), C = {1: [2548, 2561, 4000], 2: [0, 0, 2600], 3: [605, 745, 1900]}[+f];
+    if (xyz) { const [X, Y, Z] = xyz.split(',').map(Number); openBM(+f, X, Z, nm, Y); }
+    else { openBM(+f, C[0], C[1], nm); const fr = document.querySelector('.bmv iframe'); if (fr) fr.src = BM_URL(+f, C[0], C[1], 90, C[2]); } }
   else if (d.region) { state.region = state.region === +d.region ? -1 : +d.region; state.eoSel = -1; render(); }
   else if (d.tilt !== undefined) { state.tilt = +d.tilt; state.terrain = false; render(); }
   else if (d.rot !== undefined) { state.rot = +d.rot === 0 ? 0 : (state.rot || 0) + +d.rot; render(); }
@@ -1732,13 +1738,25 @@ async function open3d(m) {
 
 // ===== 3D 位置彈窗：立體地圖＋大頭針 =====
 let stopPin = null;
+// EXILED ORDER 的 BlueMap 3D 世界（他們網站允許嵌入；我們只嵌入、不複製他們的地圖檔）
+const BM_URL = (f, X, Z, Y = 90, d = 160) => `https://exiled-order.pages.dev/bluemap/#piso_0${f}:${Math.round(X)}:${Math.round(Y)}:${Math.round(Z)}:${d}:0:0.75:0:0:perspective`;
+function openBM(f, X, Z, title, Y) {
+  closePin(); close3d();
+  const v = document.createElement('div'); v.className = 'v3d bmv';
+  v.innerHTML = `<div class="box" role="dialog" aria-label="${esc(title)} 的 3D 世界"><div class="hd"><h3>🌐 ${esc(title)}</h3><span class="en">第 ${f} 層 · 座標 ${Math.round(X)} ${Math.round(Z)}</span><button aria-label="關閉" data-closebm="1">×</button></div>
+    <div class="cv bmcv"><iframe src="${BM_URL(f, X, Z, Y)}" title="EXILED ORDER 3D 世界" loading="lazy" allow="fullscreen"></iframe></div>
+    <div class="ft">滑鼠拖曳旋轉、滾輪縮放，可以自由飛來飛去・3D 世界由 <a href="https://exiled-order.pages.dev/" target="_blank" rel="noopener">EXILED ORDER × NULL</a> 公會掃描提供，畫面從他們的網站載入　<a class="addr" href="${BM_URL(f, X, Z, Y)}" target="_blank" rel="noopener">開新分頁</a></div></div>`;
+  v.addEventListener('click', e => { if (e.target === v || e.target.dataset.closebm) v.remove(); });
+  document.body.appendChild(v);
+}
 function closePin() { if (stopPin) stopPin(); stopPin = null; const v = document.querySelector('.v3d.pinv'); if (v) v.remove(); }
 async function openPin3d(f, targets, title) {   // targets: [{n, X, Z, c}]
   closePin(); close3d(); tipEl.classList.remove('on');
   const v = document.createElement('div'); v.className = 'v3d pinv';
-  v.innerHTML = `<div class="box" role="dialog" aria-label="${esc(title)} 的位置"><div class="hd"><h3>📍 ${esc(title)}</h3><span class="en">第 ${f} 層${targets.length > 1 ? ` · ${targets.length} 處` : ''}</span><button aria-label="關閉" data-closepin="1">×</button></div><div class="cv"><p>地圖載入中…</p></div><div class="ft">拖曳旋轉・兩指或右鍵平移・滾輪縮放${f !== 1 ? '・這層還沒有地形高度，是平面的' : ''}　<button class="addr" data-pinmap="1">在地圖頁看</button></div></div>`;
+  v.innerHTML = `<div class="box" role="dialog" aria-label="${esc(title)} 的位置"><div class="hd"><h3>📍 ${esc(title)}</h3><span class="en">第 ${f} 層${targets.length > 1 ? ` · ${targets.length} 處` : ''}</span><button aria-label="關閉" data-closepin="1">×</button></div><div class="cv"><p>地圖載入中…</p></div><div class="ft">拖曳旋轉・兩指或右鍵平移・滾輪縮放${f !== 1 ? '・這層還沒有地形高度，是平面的' : ''}　<button class="addr" data-pinmap="1">在地圖頁看</button> <button class="addr" data-pinbm="1">🌐 逛真實 3D 世界</button></div></div>`;
   v.addEventListener('click', e => { if (e.target === v || e.target.dataset.closepin) closePin();
-    else if (e.target.dataset.pinmap) { closePin(); state.mapFloor = f; state.terrain = false; lastRoute = null; go('map'); } });
+    else if (e.target.dataset.pinmap) { closePin(); state.mapFloor = f; state.terrain = false; lastRoute = null; go('map'); }
+    else if (e.target.dataset.pinbm) { const t = targets[0]; openBM(f, t.X, t.Z, title); } });
   document.body.appendChild(v);
   const cv = v.querySelector('.cv');
   try {
