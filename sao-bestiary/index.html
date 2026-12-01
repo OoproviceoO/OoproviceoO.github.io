@@ -559,6 +559,31 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .dk-mats.flash{animation:flash .9s}@keyframes flash{0%,50%{background:hsl(45 100% 85%)}25%,75%{background:transparent}100%{background:transparent}}
 .dk-foot{text-align:right;padding-top:8px}
 /* 手機底部導覽 */
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.bslots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bs{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:0;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--g200);cursor:pointer;font:inherit;color:inherit;min-height:72px;transition:transform .15s,box-shadow .15s}
+.bs:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.bs:active{transform:scale(.98)}
+.bs.has{box-shadow:var(--shadow-sm),inset 0 0 0 2px var(--g300)}
+.bs-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--g50)}
+.bs-t{display:flex;flex-direction:column;min-width:0}.bs-t small{font-size:12px;color:var(--n500);font-weight:700;letter-spacing:.05em}
+.bs-t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bs-e{color:var(--n400);font-weight:600}.bs-m{font-size:12px;color:var(--n500)}
+.bsum{position:sticky;top:76px}.bsum h3{margin:0 0 8px}.bsum h4{margin:16px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--n500)}
+.bsum dl{margin:0;display:grid;gap:2px}.bsum dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 8px;border-radius:8px}.bsum dl div:nth-child(odd){background:var(--g50)}
+.bsum dt{color:var(--g800)}.bsum dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums;color:var(--g700)}
+.bw{background:var(--y50);border-radius:10px;padding:8px 10px;font-size:15px}
+.bset{margin-bottom:10px}.bt{font-size:14px;color:var(--n400);padding-left:10px;border-left:3px solid var(--g100);margin:3px 0}.bt.on{color:var(--g800);border-color:var(--g600);font-weight:600}
+.breq{margin:0;font-size:14px}.warn{color:var(--k700);font-weight:700}
+.bp-ov{position:fixed;inset:0;z-index:90;background:hsl(150 30% 10% / .35);display:grid;place-items:center;padding:16px;animation:in .2s both}
+.bp{background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);width:min(560px,100%);max-height:min(80vh,720px);display:flex;flex-direction:column;overflow:hidden}
+.bp-h{display:flex;gap:10px;align-items:center;padding:14px 16px 8px}.bp-h b{font-size:18px}.bp-h .x{margin-left:auto}
+#bpq{margin:0 16px 10px;font:inherit;font-size:16px;padding:10px 12px;border:0;border-radius:10px;background:var(--g50);box-shadow:inset 0 0 0 1px var(--g200)}
+.bp-l{overflow:auto;padding:0 8px 12px}
+.bp-i{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px;font:inherit;color:inherit;cursor:pointer}
+.bp-i:hover{background:var(--g50)}.bp-i.on{background:var(--g100)}.bp-i small{display:block;color:var(--n500);font-size:13px}.bp-i.un{color:var(--k700)}
+.bp-ic{width:36px;height:36px;flex:none;display:grid;place-items:center}
+@media (max-width:900px){.bgrid{grid-template-columns:1fr}.bsum{position:static}.bp-ov{place-items:end center;padding:0}.bp{border-radius:18px 18px 0 0;max-height:85vh}}
+@media (max-width:340px){.bslots{grid-template-columns:1fr}}
+@media (max-width:600px){.bs{padding:10px;gap:8px;min-height:64px}.bs-ic{width:36px;height:36px}.bs-t b{font-size:14px}}
 .bnav{display:none}
 @media (max-width:760px){
   .navlinks{display:none}.tsearch{min-width:0;margin-left:auto;padding:8px 12px}.tsearch span,.tsearch kbd{display:none}.brand{display:block!important}
@@ -594,7 +619,7 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
   <a href="#home" class="brand">AINCRAD · 圖鑑</a>
   <button class="tsearch" data-gsopen="1" aria-label="搜尋"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>搜尋…</span><kbd>/</kbd></button>
   <div class="navlinks" id="navlinks">
-    <a href="#home">主頁</a><a href="#mobs">怪物</a><a href="#items">物品欄</a><a href="#craft">配方</a><a href="#dungeons">地城</a><a href="#quests">任務</a><a href="#map">地圖</a><a href="#places">商店・NPC</a><a href="#bosses">世界王</a><a href="#classes">職業</a><a href="#guild">公會</a><a href="#news">公告</a>
+    <a href="#home">主頁</a><a href="#mobs">怪物</a><a href="#items">物品欄</a><a href="#craft">配方</a><a href="#build">配裝</a><a href="#dungeons">地城</a><a href="#quests">任務</a><a href="#map">地圖</a><a href="#places">商店・NPC</a><a href="#bosses">世界王</a><a href="#classes">職業</a><a href="#guild">公會</a><a href="#news">公告</a>
   </div>
 </div></nav>
 <div class="wrap">
@@ -633,6 +658,7 @@ const saveList = () => { try { localStorage.setItem('sao-list', JSON.stringify(l
 
 const norm = s => String(s || '').toLowerCase().replace(/[\s'’，,]/g, '');
 const ARGO = {"wikiWorld":[["Fatal Scythe","15+","Medium"],["Gleam Eyes","20+","Hard"],["Skull Reaper","30+","Extreme"],["Administrator","35+","Extreme"],["Heathcliff","40+","Extreme"]],"bosses":[{"n":"四臂巨像 Galiath","en":"Galiath, the Four-Armed Colossus","kind":"world","f":null,"lv":12,"price":5000,"max":2,"sch":[{"day":3,"time":"23:00","zone":"Europe/Paris","minutes":60},{"day":5,"time":"22:00","zone":"America/New_York","minutes":60},{"day":0,"time":"19:00","zone":"Europe/Paris","minutes":60},{"day":0,"time":"23:00","zone":"America/Los_Angeles","minutes":60}],"g":"250 珂爾（每位玩家）","rolls":1,"rw":[["Colossus Fragments ×3","Colossus Fragments ×3",45],["1,000 Cols purse","1,000 Cols purse",31],["Galiath's Core","Galiath's Core",5],["Colossus Helmet","Colossus Helmet",3],["巨人塔盾","Colossus Pavise（盾牌）",5],["500 Triggiums","500 Triggiums",5],["Colossus Left Blade","Colossus Left Blade",2],["Colossus Right Blade","Colossus Right Blade",2],["Four-Armed Halberd","Four-Armed Halberd",1],["加利亞斯之斧","Galiath's Axe",1]],"atk":["Thrust（突刺）","Cleave（橫劈）","Maelstrom（漩渦）","Ascension（升空）","Guard and riposte（格擋反擊）"],"unit":null,"ok":true},{"n":"墮落的仲裁者 Seraphel","en":"UNIT-01 — Seraphel, the Fallen Arbiter","kind":"unique","f":1,"lv":5,"price":null,"max":null,"sch":[],"g":null,"rolls":null,"rw":[],"atk":["Teleport strike（瞬移斬）","Heavenly Judgement（天之審判）","Divine Aegis（神聖之盾）","Resonance of Order（秩序共鳴）","Chains of Verdict（審判之鍊）","Distorted Judgement（扭曲審判）"],"unit":"UNIT-001","ok":true}],"classes":[{"n":"戰士","en":"Guerrier","ic":"🛡️","role":"Tank / Melee DPS","diff":1,"stars":[["生命",5],["力量",3],["抗性",5],["速度",1],["敏捷",0],["魔法",0],["魔力",0],["耐力",2]],"subs":["Paladin","Berserker"],"sk":[["Combinaison Brutale","主動",1],["Instinct de Rempart","被動",2],["Le Saut du Berserker","主動",4],["Barrière de Bouclier","主動",5],["Tourbillon Implacable","主動",7],["Frappe Vicieuse","主動",8],["Frappe de Fureur","主動",10]],"sure":true,"wp":{"shield":37,"sword":87}},{"n":"刺客","en":"Assassin","ic":"🗡️","role":"Melee DPS","diff":2,"stars":[["生命",2],["力量",3],["抗性",1],["速度",5],["敏捷",5],["魔法",0],["魔力",0],["耐力",3]],"subs":["Samouraï","Ninja"],"sk":[["Lacération","主動",1],["Pas de l'Ombre","主動",3],["Embuscade","被動",5],["Lame Empoisonnée","主動",7],["Danse des Lames","主動",10]],"sure":false,"wp":{"dagger":57}},{"n":"法師","en":"Mage","ic":"🔮","role":"Ranged DPS","diff":2,"stars":[["生命",1],["力量",0],["抗性",1],["速度",2],["敏捷",1],["魔法",5],["魔力",5],["耐力",1]],"subs":["Archimage","Nécromancien"],"sk":[["Projectile Arcanique","主動",1],["Nova de Givre","主動",3],["Bouclier Magique","主動",5],["Pluie de Météores","主動",7],["Cataclysme","主動",10]],"sure":false,"wp":{"staff_mage":28}},{"n":"薩滿","en":"Shaman","ic":"🌿","role":"Support / Healer","diff":3,"stars":[["生命",3],["力量",0],["抗性",2],["速度",2],["敏捷",1],["魔法",4],["魔力",5],["耐力",2]],"subs":["Druide","Oracle"],"sk":[["Soin Naturel","主動",1],["Totem de Protection","主動",3],["Bénédiction","主動",5],["Chaîne de Vie","主動",7],["Renaissance","主動",10]],"sure":false,"wp":{"staff_shaman":4}},{"n":"弓箭手","en":"Archer","ic":"🏹","role":"Ranged DPS","diff":2,"stars":[["生命",2],["力量",2],["抗性",1],["速度",4],["敏捷",5],["魔法",0],["魔力",1],["耐力",3]],"subs":["Sniper","Ranger"],"sk":[["Tir Précis","主動",1],["Pluie de Flèches","主動",3],["Flèche Perforante","主動",5],["Roulade Tactique","主動",7],["Tempête de Carreaux","主動",10]],"sure":false,"wp":{"crossbow":21,"bow":22}},{"n":"武術家","en":"Martial Artist","ic":"👊","role":"Melee DPS","diff":2,"stars":[["生命",3],["力量",4],["抗性",2],["速度",4],["敏捷",4],["魔法",0],["魔力",0],["耐力",4]],"subs":["Monk","Brawler"],"sk":[["Enchaînement","主動",1],["Coup de Paume","主動",3],["Aura de Combat","被動",5],["Uppercut Dévastateur","主動",7],["Poing du Dragon","主動",10]],"sure":false,"wp":{}}],"alias":{"森林尖牙斗篷":["林牙斗篷"],"腐化龍族護身符":["腐化龍紋護符"],"竊賊頭套":["盜賊頭罩"],"幽暗森林耳環":["暗林耳環"],"神祕魔法書":["秘術魔導書"],"神祕耳環":["秘術耳環"],"神祕之戒":["秘術戒指"],"神祕面具":["祕術面具"],"神祕之斧":["秘術之斧"],"神祕頭盔":["秘術頭盔"],"神祕之靴":["秘術之靴"],"蛛絲靴":["蜘蛛絲之靴"],"不純黑瑪瑙錠":["不純瑪瑙錠"],"希爾維爾之葉":["Sylvaer 葉片"],"毀滅樹枝":["肆虐樹枝"],"森林十字鎬":["森林鎬"],"森林之斧":["森林斧"],"純淨黑瑪瑙細繩":["純瑪瑙細繩"],"符文移除器 I":["Rune Remover I"],"咆哮牛之角":["咆哮牛角"],"泥土羽毛":["大地羽毛"],"開拓者之靴":["拓荒者之靴"],"蜂針之戒":["守護毒刺戒指"],"燃燒的鳥身女妖之戒":["燃燒鷹身女妖戒指"],"腐化龍族之戒":["腐化龍紋戒指"],"腐化金屬錠":["腐化錠"],"純淨黑瑪瑙護身符":["Pure Onyx Amulet"],"竊賊面具":["盜賊面具"],"死神之戒":["死神戒指"],"天空之戒":["天空戒指"],"月之鞭炮":["Lunar Firecrackers"],"神祕代幣":["神秘代幣"],"梅莉歐娜之鑰":["Melliona 鑰匙"],"紫水晶弓":["Amethyst Bow"],"哨兵釘頭錘":["Sentinels' Mace"],"樺木原木":["白樺原木"],"金合歡原木":["相思木原木"],"獵人武士刀":["獵人太刀"],"中型錢袋":["中錢袋"],"更替卷軸":["轉換卷軸"],"銅巨鐮":["銅鐮刀"],"傳令官巨鐮":["傳令者鐮刀"],"穿刺蜂針之矛":["Spear of the Piercing Stinger"],"紫水晶巨鐮":["紫水晶鐮刀"],"戰術長靴":["戰術之靴"],"蛛絲":["蜘蛛絲線"],"不純黑瑪瑙戒指":["不純縞瑪瑙戒指"],"黑瑪瑙":["Onyx"],"黃色藍寶石":["Yellow Sapphire"],"失竊的斗篷":["失竊斗篷","竊來的披風"],"遺跡魔杖":["廢墟魔法杖"],"澎巴之戒":["Pumba 戒指"],"耐力碎片":["Stamina Shard"],"伊卡胸甲":["Ika外衣","Ika胸甲"],"死靈法師之劍":["死靈法師劍"],"純淨黑瑪瑙錠":["純瑪瑙錠"],"莽原之斧":["草原斧"],"警覺死靈法師靴":["Boots of the Attentive Necromancer","死靈法師之靴"],"警覺死靈法師護腿":["Leggings of the Attentive Necromancer","死靈法師護腿"],"神祕手套":["秘術手套"],"狗頭人之鑰":["Kobold Key"],"野太刀弓":["Nodachi Bow"],"野太刀魔杖":["Nodachi 魔法杖"],"野太刀匕首":["Nodachi 匕首"],"伊爾凡古之斧":["Illfang 之斧"],"伊爾凡古水晶":["Illfang's Crystal"],"5000 珂爾錢袋":["Pouch of 5000 Cols"],"花蜜之戒":["金色花蜜戒指"],"黑色骨岩":["黑骨石"],"暗骨":["暗影骨頭"],"治療碎片":["Healing Shard"],"紫水晶寶石":["Amethyst Gem"],"鋰雲母":["Lepidolite"],"金牛護符":["金牛護身符"],"森林尖牙之靴":["林牙之靴"],"迷霧尖牙之靴":["霧牙之靴"],"幽暗森林之靴":["暗林之靴"],"幽靈之靴":["幽魂之靴"],"森林之爪小刀":["林爪小刀"],"迷霧之爪小刀":["霧爪小刀"],"幽暗森林魔法書":["暗林魔導書"],"凶猛手套":["兇猛手套"],"微腐化魔法書":["微腐化魔導書"],"純淨黑瑪瑙硬幣":["純縞瑪瑙零件"],"蜜色手環":["蜂蜜手環"],"死靈法師魔杖":["死靈法師魔法杖"],"獵人十字弓":["獵人之弩"],"骸骨手套":["骨製手套"],"希爾諾瓦符文":["Sylnovar 符文"],"希爾維爾符文":["Sylvaer 符文"],"重置卷軸":["重新分配卷軸"],"強化十字鎬":["強化鎬"],"強化蛛絲":["強化蜘蛛線"],"鋁土礦錠":["鋁土錠"],"純淨黑瑪瑙礦":["純瑪瑙礦"],"橙色赤鐵礦":["橙赤鐵礦"],"蜂蜜琥珀":["蜜琥珀"],"奧拉西爾之刺":["Oracile 荊棘"],"弗萊爾薇":["焰葉花"],"品質 耐力強化劑 III":["優質耐久強化劑 III"],"品質 知識強化劑 III":["優質知識強化劑 III"],"品質 凶猛強化劑 III":["優質兇猛強化劑 III"],"品質 活力強化劑 III":["優質活力強化劑 III"],"品質 耐心強化劑 III":["優質耐心強化劑 III"],"品質 抗性強化劑 III":["優質抗性強化劑 III"],"女巫藥水（智力）":["Witch's Potion (Intelligence)"],"寧布蕾雅之心":["Nymbrea 之心"],"幽靈鎖鏈":["幽魂鎖鏈"],"棕色蜘蛛之眼":["棕蜘蛛之眼"],"燃燒的羽毛":["火焰羽毛"],"白色蜘蛛粉":["白蜘蛛粉末"],"幼樹樹皮":["幼嫩樹皮"],"希爾維爾寶石":["Sylvaer 寶玉"],"希爾維爾布料":["Sylvaer 布料"],"希爾諾瓦布料":["Sylnovar 布料"],"希爾諾瓦寶石":["Sylnovar 寶玉"],"希爾諾瓦之葉":["Sylnovar 葉片"],"幽靈精華":["幽魂精華"],"蜂甲殼":["蜂殼"],"不純黑瑪瑙礦":["不純瑪瑙礦"],"鋁土礦石":["鋁土礦"],"麥花":["小麥花"],"精煉紫紅球花":["Refined Allium"],"麥葉":["小麥葉"],"精煉小麥":["Refined Wheat"],"阿爾巴爾項鍊":["Albal 項鍊"],"狼戒指":["狼之戒指"],"75珂爾錢袋":["Pouch of 75 Cols"],"不純黑瑪瑙幣":["不純縞瑪瑙零件"],"不純黑瑪瑙手環":["不純縞瑪瑙手環"],"亞拉岡項鍊":["Aragorn 項鍊"],"伊卡之靴":["Ika 之靴"],"伊卡護腿":["Ika 護腿"],"伊爾凡古之盾":["Illfang 之盾"],"傳令官之弓":["Herald's Bow"],"傳令官之魂":["傳令者之魂"],"傳令官武士刀":["傳令者太刀"],"傳送水晶":["Teleportation Crystal"],"先祖之根":["祖先之根"],"冬季寵物":["Winter Pet"],"冰封戒指":["冰霜戒指"],"利維坦之戒":["利維坦戒指"],"受詛之布":["詛咒之布"],"受詛之蹄碎片":["Shard of the Cursed Hoof"],"黏液之戒":["黏液戒指"],"生命藥水 IV":["Health Potion IV"],"生命藥水 V":["Health Potion V"],"生命藥水 VI":["Health Potion VI"],"品質 生命藥水 IV":["優質生命藥水 IV"],"品質 生命藥水 V":["優質生命藥水 V"],"品質 生命藥水 VI":["優質生命藥水 VI"],"品質 生命藥水 II":["優質生命藥水 II"],"品質 生命藥水 III":["優質生命藥水 III"],"阿爾巴爾藥水":["Albal's Potion"],"森林連結":["森林之絆"],"幼橡木枝":["Young Oak Staff"],"橡樹皮":["Oak Bark"],"膠質手環":["黏液手環"],"凝膠護符":["膠質護符","黏液護符"],"森靈護符":["森林護符"],"幽靈鬃毛碎片":["幽魂鬃毛碎片"],"品質 凶猛強化劑 I":["Quality Fortifier of Ferocity I"],"品質 抗性強化劑 I":["Quality Fortifier of Resistance I"],"品質 活力強化劑 I":["Quality Fortifier of Vitality I"],"品質 生命藥水 I":["優質生命藥水 I"],"品質 知識強化劑 I":["Quality Fortifier of Knowledge I"],"品質 耐力強化劑 I":["Quality Fortifier of Endurance I"],"品質 耐心強化劑 I":["Quality Fortifier of Patience I"],"墮落之劍":["Fallen Sword"],"墮落者之戒":["墮落者戒指","墮落戒指"],"墮落者之鑰":["墮落者鑰匙"],"契約之戒":["契約戒指"],"守護者之戟":["Fallen Halberd"],"守護者之魂":["守望者之魂"],"巨人塔盾":["Colossus Pavise"],"巨像戰鎚":["Colossus's Hammer"],"巫師法袍":["巫師長袍"],"巫師護腿":["術士護腿"],"巫師魔法書":["術士魔導書"],"幸福之鑰":["Key of Happiness"],"幽靈布料":["幽魂之布"],"幽靈護腿":["幽魂護腿"],"廢墟之魂":["遺跡之魂"],"強盜十字弓":["強盜之弩"],"復活水晶":["Resurrection Crystal"],"愛之帽":["Hat of Love"],"戈爾貝爾精華":["Gorbel 精華"],"新手之靴":["Beginner's Boots"],"新手束衣":["Beginner's Tunic","新手外衣"],"新手護腿":["Beginner's Leggings"],"暮光之劍":["Twilight Claymore"],"木製釣竿":["Wooden Fishing Rod"],"札爾齊里斯鑰匙":["Xal’Zirith 鑰匙"],"森林塔盾":["森林大盾"],"森林魔杖":["森林魔法杖"],"森靈新芽":["森之嫩芽"],"每日耐力水晶":["Daily Stamina Crystal"],"沃爾尼爾手環":["Wolnir 手環"],"治療水晶":["Healing Crystal"],"泰迪熊符文":["Teddy Bear Rune"],"狼皮":["狼毛皮"],"狼頭骨":["A Wolf's Skull"],"獵人大劍":["獵人巨劍"],"獵人巨鐮":["獵人鐮刀"],"獵人束衣":["獵人外衣"],"碎葉":["葉片碎片"],"神祕兜帽":["秘術兜帽"],"神祕手環":["秘術手環"],"神祕護身符":["秘術護符"],"神祕長袍":["祕術長袍"],"神祕頭骨":["秘術頭骨"],"紫紅球花":["蔥花"],"缺口斧":["Chipped Axe"],"羅斯特萬":["Lostvayne"],"耐力水晶":["Stamina Crystal"],"聖誕坐騎":["Christmas Mount"],"聖誕符文":["Christmas Rune"],"膠質斗篷":["膠質披風","凝膠斗篷"],"菁英手環":["精英手環"],"萬聖節動畫":["Halloween Animation"],"萬聖節外觀":["Halloween Cosmetic"],"萬聖節水晶":["Halloween Crystal"],"萬聖節鑰匙":["Halloween Key"],"蜘蛛斗篷":["蜘蛛披風"],"融合碎片":["Fused Shard"],"被遺忘之盾":["遺忘之盾"],"解縛魔法書":["無束魔導書"],"訓練用劍":["訓練劍"],"訓練用匕首":["訓練匕首"],"訓練用十字弓":["Training Crossbow"],"訓練用圓盾":["訓練圓盾"],"訓練用塔盾":["訓練大盾"],"訓練用巨鐮":["Training Scythe"],"訓練用弓":["Training Bow"],"訓練用提燈":["Training Lantern"],"訓練用武士刀":["Training Katana"],"訓練用箭袋":["Training Quiver","訓練箭袋"],"訓練用魔杖":["Training Magic Staff"],"警覺死神胸甲":["死神胸甲"],"野太刀法杖":["Nodachi Staff"],"野性魔法書":["荒野魔導書"],"銅大劍":["銅巨劍"],"銅幣":["銅零件"],"銅戒指":["Copper Ring"],"銅手環":["Copper Bracelet"],"銅魔杖":["銅魔法杖"],"鐵大劍":["鐵巨劍"],"鐵幣":["Iron Coin"],"鐵戒指":["Iron Ring"],"鐵手環":["Iron Bracelet"],"鐵武士刀":["鐵太刀"],"鐵製提燈":["鐵提燈"],"鐵製箭袋":["Iron Quiver"],"附魔金屬錠":["Enchanted Metal Ingot"],"靈魂金屬幣":["金屬之魂碎片"],"靈魂金屬錠":["Metal Soul Ingot"],"飛天掃帚坐騎":["Flying Broom Mount"],"骷髏之劍":["獵人劍"],"魔力水晶":["Mana Crystal"],"魔力碎片":["Mana Shard"],"魔法師法袍":["魔術師長袍"],"魔法師涼鞋":["魔術師涼鞋"],"魔法師護腿":["魔術師護腿"],"魔法師魔法書":["魔術師魔導書"],"魔法木碎片":["魔法木碎晶"],"鮪魚":["Tuna"],"黑暗魔杖":["幽暗魔法杖"],"黑靴":["漆黑之靴"],"龜裂十字鎬":["Cracked Pickaxe"],"石手套":["石製手套"],"幽靈戒指":["幽魂戒指"],"森林手套":["林地手套"],"幽靈手套":["幽魂手套"],"幽靈手環":["幽魂手環"],"幽靈護符":["幽魂護符"],"迷霧尖牙斗篷":["霧牙斗篷"],"幽靈鬼火":["幽魂鬼火"],"加利亞斯之斧":["Galiath 之斧","Galiath's Axe"],"磨損皮革":["破舊皮革"],"紅玉髓":["Carnelian"],"弗萊爾薇之葉":["Flarevae Leaf"],"弗萊爾薇種子":["Flarevae Seed"],"死靈十字鎬":["死靈鎬"],"死靈之斧":["死靈斧"],"被遺忘之墓鑰匙":["遺忘之墓鑰匙"],"3000 珂爾錢袋":["Pouch of 3000 Cols"],"2000 珂爾錢袋":["Pouch of 2000 Cols"],"蜂針":["螫針"],"溺水的鳥身女妖之戒":["溺水鷹身女妖戒指"],"被碾碎的鳥身女妖之戒":["碾碎鷹身女妖戒指"],"廢鐵幣":["廢鐵零件"],"維尼之戒":["Winnie 戒指"],"品質 耐力強化劑 II":["優質耐久強化劑 II"],"品質 知識強化劑 II":["優質知識強化劑 II"],"品質 凶猛強化劑 II":["優質兇猛強化劑 II"],"品質 活力強化劑 II":["優質活力強化劑 II"],"品質 耐心強化劑 II":["優質耐心強化劑 II"],"品質 抗性強化劑 II":["優質抗性強化劑 II"],"相思木板":["相思木木板"],"金合歡粉末":["相思木木屑"],"鋁土礦細繩":["鋁土細繩"],"不純黑瑪瑙細繩":["不純瑪瑙細繩"],"金合歡細繩":["相思木細繩"],"菁英樹人":["精英樹人"],"小史萊姆":["小型史萊姆"],"史萊姆治療師":["治療史萊姆"],"史萊姆魔法師":["法師史萊姆"],"健壯強盜":["健壯的盜賊"],"森林樹人":["邪惡森林樹人"],"墮落撕裂者":["墮落重擊者"],"鯊形魚":["鯊魚"],"澎巴":["Pumba"],"巨型守護者":["巨像守護者"],"史萊姆之王戈爾貝爾":["Gorbel"],"受詛的守護者納斯古爾":["受詛咒的 Nazgul 守護者"],"墮落傳令官":["墮落傳令者"],"墮落死神":["墮落收割者"],"斯摩，墮落的破壞者":["Smough，墮落毀滅者"],"普莉希莉亞":["Pricilia"],"尤拉":["Yula"],"吉拉":["Jira"],"卡蜜莉亞":["Kamilia"],"寧布蕾雅":["Nymbréa"],"狗頭人領主伊爾凡古":["狗頭人領主 Illfang"],"山地狼":["山狼"],"莽原狼":["草原狼"],"女工":["工蜂"],"皇家毒刺":["皇家毒刺蜂"],"火焰鳥身女妖":["火焰鷹身女妖"],"大地鳥身女妖":["大地鷹身女妖"],"雷霆鳥身女妖":["雷電鷹身女妖"],"火焰骷髏巫師":["火焰骷髏術士"],"人類最好的朋友":["Winnie，人類最好的朋友"],"梅莉莎拉，蜂巢之主":["Melisara，蜂巢女王"],"聖所守護者":["聖域守護者"],"馬格努斯，礦脈巨像":["Magnus，礦脈巨像"],"編織者薇琳德拉":["織者 Velindra"],"剝魂者莫爾維斯":["靈魂剝皮者 Morverth"],"咆哮牛，守護者":["Rugibœuf，守護者"],"林地狼":["森林狼"],"迷霧之狼":["迷霧狼"],"樹人破壞者":["掠奪者樹人"],"幽靈蜘蛛":["暗影蜘蛛"],"洞窟哥布林":["洞穴哥布林"],"流亡的希爾諾瓦法師":["Sylnovar 法師"],"流亡的希爾諾瓦弓箭手":["Sylnovar 弓箭手"],"流亡的希爾諾瓦守衛":["Sylnovar 守衛"],"流亡的希爾維爾法師":["Sylvaer 法師"],"流亡的希爾維爾弓箭手":["Sylvaer 弓箭手"],"流亡的希爾維爾守衛":["Sylvaer 守衛"],"迷宮區樹人":["迷宮樹人"],"迷宮區遠古樹人":["遠古迷宮樹人"],"瑪菲特":["Muffet，黑蜘蛛之母"],"洞窟之王":["洞穴之王"],"阿朵瑞爾":["籠中鳥 Adoryll"],"受詛的骷髏納拉克斯":["Narax，被詛咒的骷髏"],"森林蠻徒":["森林蠻兵"],"特里亞格":["Triyag"],"懷斯倫":["Weisslum"],"尊弗特":["Zumfut"],"凱洛爾":["Kaelor"],"瑪羅姆":["Marome"],"烏爾巴斯":["Urbus"],"阿拉克諾":["Arakh'Nol"],"瓦爾哈特":["Vallhat"],"決定性的抉擇":["關鍵抉擇"],"讓我看看":["打給我看"],"無人碰觸之物":["沒人敢碰的東西"],"突襲":["襲擊"],"小蛛網之森":["細網之森"],"埋葬他們":["安葬他們"],"貿易商":["商人"],"島嶼之麓":["島的腳下"],"穿越先人的枝椏":["古樹的枝枒"],"斷裂之結":["斷掉的結"],"自你散發之物":["你身上散發的東西"],"在艾爾瑪家":["在 Elma 家"],"哈羅德所見之事":["Harrold 看到的事"],"薇爾卡與夢之廢墟":["Velka 與夢之遺跡"],"幽靈檔案官":["檔案管理員幽靈"],"梅菲斯特":["Mephisto"],"尋找重製卷軸的方法":["想辦法重做卷軸"],"請求晉見哈拉爾德國王":["請求晉見 Harald 國王"],"哈拉爾德的試煉":["Harald 的試煉"],"托爾巴納水晶":["托爾巴納的水晶"],"隨口一問":["空氣中的疑問"],"關於亞瑟昂的五種看法":["對 Artheon 的五種看法"],"品質 魔力藥水 I":["優質魔力藥水 I"],"品質 耐力藥水 I":["優質耐力藥水 I"],"品質 魔力藥水 II":["優質魔力藥水 II"],"品質 耐力藥水 II":["優質耐力藥水 II"],"品質 魔力藥水 III":["優質魔力藥水 III"],"品質 耐力藥水 III":["優質耐力藥水 III"],"品質 魔力藥水 IV":["優質魔力藥水 IV"],"品質 耐力藥水 IV":["優質耐力藥水 IV"],"品質 魔力藥水 V":["優質魔力藥水 V"],"品質 耐力藥水 V":["優質耐力藥水 V"],"品質 魔力藥水 VI":["優質魔力藥水 VI"],"品質 耐力藥水 VI":["優質耐力藥水 VI"],"鍊金術師":["鍊金術士"],"鍊金術師的助手":["鍊金術士的助手"],"起始之城鍊金術師":["起始之城鍊金術士"],"PvP 鍊金術師":["PvP 鍊金術士"]}};
+const SETS = {"sets":[{"n":"暗影士兵套裝","t":[[2,"-1.5 生命回復"],[3,"-1.5 生命回復"],[4,"-1.5 生命回復"],[5,"-1.5 生命回復"],[6,"-1.5 生命回復"],[7,"-1.5 生命回復"]],"m":["神祕之戒","神祕之斧","神祕之靴","神祕指環","神祕耳環","神祕護身符","神祕面具","神祕頭盔","神祕魔法書"]},{"n":"武術古林套裝","t":[[2,"+7% 暴擊傷害、+7% 技能暴擊傷害"],[3,"+10% 閃避率"],[4,"+5 攻擊傷害、+5% 移動速度、+20% 生命偷取"]],"m":["武術古林胸甲","武術古林護腿","武術古林靴","武術古林頭盔"]},{"n":"小部落套裝","t":[[2,"+5 HP、+0.15 生命回復"],[3,"+1.5% 法術吸血"],[4,"+5% 魔法傷害"]],"m":["哥布林寶珠"]},{"n":"盜賊套裝","t":[[2,"+2 攻擊傷害"],[3,"+0.5/秒 移動速度、+10% 攻擊速度"],[4,"+7.5% 暴擊率、+7.5% 暴擊傷害"]],"m":["盜賊戒指","盜賊手套","盜賊護符","竊賊面具","竊賊頭套"]},{"n":"獵人紫水晶套裝","t":[[2,"+0.4 耐力/秒"],[3,"+4% 暴擊率、+4% 技能暴擊率"],[4,"+7 攻擊傷害"]],"m":["獵人紫水晶護腿","獵人紫水晶靴"]},{"n":"森林尖牙套裝","t":[[2,"+0.8 魔力/秒、+8 最大魔力"],[3,"+6% 冷卻縮減"],[4,"+6 治療威力"]],"m":["林地戒指","林地手環","林地護符","森林之爪小刀","森林尖牙之靴","森林尖牙斗篷","森林手套"]},{"n":"庇護者蜂針套裝","t":[[2,"+5% 閃避率、+1 攻擊傷害"],[3,"+5% 暴擊威力、+5% 技能暴擊傷害、+5% 技能暴擊率"]],"m":["花蜜之戒","蜂針之戒"]},{"n":"水之鳥身女妖套裝","t":[[2,"+4% 技能暴擊率"],[3,"+5% 移動速度、+1 防禦、+5% 魔法傷害"]],"m":["小水滴之羽"]},{"n":"部落套裝","t":[[2,"+10 HP、+0.25 生命回復"],[3,"+2.5% 生命偷取"],[4,"+3% 物理傷害"]],"m":["獸人之靴","獸人戒指","獸人手套","獸人手環","獸人護符","部落之斧","部落腰帶"]},{"n":"暗林套裝","t":[[2,"+0.1/秒 移動速度、+2 治療威力"],[3,"+5% 魔法傷害"],[4,"+20% 攻擊速度"]],"m":["幽暗森林之靴","幽暗森林耳環","幽暗森林魔法書","暗林戒指","暗林手套","暗林手環","暗林護符"]},{"n":"蛛網套裝","t":[[2,"+2% 冷卻縮減、+0.2 魔力/秒"],[3,"+10 最大魔力、+2.5% 技能暴擊率"],[4,"+2.5% 技能暴擊率、+4 攻擊傷害"]],"m":["蛛網之靴","蛛網戒指","蛛網手套","蛛網手環","蛛網護符","蛛網面具","黑靴"]},{"n":"發光套裝","t":[[2,"+4 攻擊傷害"],[3,"+2.5% 移動速度、+10% 攻擊速度"],[4,"+2.5% 投射物傷害、+1.5% 暴擊率"]],"m":["發光之靴","發光戒指","發光手套","發光手環","發光腰帶","發光護符"]},{"n":"幽靈套裝","t":[[2,"+6 最大耐力"],[3,"+0.25/秒 移動速度、+2.5% 暴擊率"],[4,"+5 攻擊傷害、+10% 攻擊速度"]],"m":["幽靈之靴","幽靈戒指","幽靈手套","幽靈手環","幽靈羽毛","幽靈護符","幽靈鬼火"]},{"n":"微弱腐化套裝","t":[[2,"+10% 冷卻縮減"],[3,"+5% 移動速度"],[4,"+10% 閃避率"]],"m":["微腐化手套","微腐化手環","微腐化魔法書","腐化面具"]},{"n":"紫水晶套裝","t":[[2,"+4 最大耐力、+0.2 耐力/秒"],[3,"+5% 招架率、+2.5% 擊退抗性"],[4,"+3 防禦、+0.25 生命回復、+10 最大 HP"]],"m":["盜賊手環","紫水晶戒指","紫水晶手套","紫水晶護符"]},{"n":"守護者套裝","t":[[2,"+1.5 最大耐力"],[3,"+0.15 生命回復"],[4,"+2% 格擋率"]],"m":["守護者頭盔"]},{"n":"符文套裝","t":[[2,"+0.3 生命回復、+0.3 魔力/秒、+0.3 耐力/秒"],[3,"+5% 格擋率、+5% 冷卻縮減、+4% 技能傷害"]],"m":["符文項鍊"]},{"n":"蜂巢套裝","t":[[2,"+1 最大魔力"],[3,"+5% 移動速度"],[4,"+1 治療加成"],[5,"+0.05 攻擊速度"]],"m":["蜜色手環"]},{"n":"純淨縞瑪瑙套裝","t":[[2,"+5.5% 移動速度"],[3,"+0.6 魔力/秒、+0.6 耐力/秒"],[4,"+7% 魔法傷害、+7% 物理傷害、+7% 投射物傷害"],[5,"+25 HP、+10 防禦"]],"m":["純淨黑瑪瑙硬幣"]},{"n":"下級狼套裝","t":[[2,"+0.5/秒 移動速度、+5 攻擊傷害、-5 最大耐力、-10 最大魔力"],[3,"+0.2 攻擊速度、+7.5% 暴擊率、+7.5% 暴擊傷害"]],"m":["凶猛手套","狼牙小刀","狼頭骨"]},{"n":"森靈套裝","t":[[2,"+1 HP"],[3,"+0.5 治療加成"],[4,"+0.1 生命回復、+0.1 魔力/秒、+0.1 耐力/秒"]],"m":["森林連結","森靈護符"]},{"n":"迷霧尖牙套裝","t":[[2,"+1% 生命竊取"],[3,"+5% 暴擊率、+2.5% 暴擊傷害"],[4,"+5 攻擊傷害、+5% 攻擊速度"]],"m":["迷霧之爪小刀","迷霧尖牙之靴","迷霧尖牙斗篷","迷霧戒指","迷霧手套","迷霧手環","迷霧護符"]},{"n":"鯊魚套裝","t":[[2,"+5% 技能急速"],[3,"+3 最大生命"],[4,"+3% 物理傷害"]],"m":["利維坦之戒","鯊魚戒指","鯊魚手環","鯊魚牙","鯊魚護符"]},{"n":"標準骷髏套裝","t":[[2,"+5% 技能急速"],[3,"+0.05 生命回復"],[4,"+2% 傷害減免"]],"m":["納拉克斯指環","骷髏戒指","骷髏頭骨"]},{"n":"暗影新手套裝","t":[[2,"-0.6/s 最大生命、-50% 受到的治療"],[3,"-0.6/s 最大生命"],[4,"-0.6/s 最大生命"],[5,"-0.6/s 最大生命"],[6,"-0.6/s 最大生命"],[7,"-0.6/s 最大生命"]],"m":["神祕之戒","神祕兜帽","神祕手套","神祕手環","神祕護身符","神祕長袍","神祕頭骨"]},{"n":"Hunter Necromancer Set","t":[[2,"+0.3 耐力/s"],[3,"+3% 暴擊率、+3% 暴擊傷害"],[4,"+4 攻擊傷害"]],"m":[]},{"n":"獵人套裝","t":[[2,"+0.1 耐力/s"],[3,"+0.5% Critical Chance"]],"m":["獵人護腿"]},{"n":"Bandit Set","t":[[2,"+1 最大生命、+2% Critical Power"],[3,"+0.5 攻擊傷害"],[4,"+1% Critical Chance"]],"m":["失竊的斗篷","盜賊硬幣","竊來的護符"]},{"n":"小史萊姆套裝","t":[[2,"+2 最大生命"],[3,"+0.05 生命回復、+0.05 最大魔力/s、+0.05 耐力/s"],[4,"+5% Cooldown Reduction"]],"m":["凝膠護符","膠質手環","膠質斗篷","黏液之戒","黏液戒指"]},{"n":"菁英樹人套裝","t":[[2,"+0.5% Critical Chance"],[3,"+2% 移動速度"],[4,"+5% 投射物傷害"]],"m":["精英手套","精英甲殼","菁英手環"]},{"n":"Corrupted Boar Set","t":[[2,"+0.25 攻擊傷害"],[3,"+2 最大生命"],[4,"+0.25 攻擊傷害"]],"m":[]},{"n":"冰魔像套裝","t":[[2,"+5% 格擋率"],[3,"+3% 技能急速、+0.1 生命回復"],[4,"+1 防禦、+2 最大生命、+2% 技能傷害"]],"m":["冰之手環","冰霜護符","寒冰戒指","寒冰手套","寒冰手環"]},{"n":"冰之精靈套裝","t":[[2,"+1.5% Skill 暴擊率"],[3,"+1 最大魔力"],[4,"+3% 魔法傷害"]],"m":["冰封戒指","冰封觸角","冰封護符","寒冰精華"]},{"n":"Ika Set","t":[[2,"+0.5 耐力"],[3,"+0.5 生命回復"]],"m":["伊卡護腿"]},{"n":"墮落眾套裝","t":[[2,"+2% Skill Critical Damage、+3% 技能傷害"]],"m":["墮落者之戒","死神之戒"]},{"n":"豬籠草套裝","t":[[2,"+1% Skill 暴擊率"],[3,"+0.5 最大魔力"],[4,"+2.5% 魔法傷害"]],"m":["豬籠草之花","豬籠草手環","豬籠草護符"]},{"n":"鐵套裝","t":[[2,"+3% 移動速度"],[3,"+0.1 生命回復 +0.1 最大魔力/s +0.1 耐力/s"],[4,"+2% 魔法傷害 +2% 物理傷害 +2% 投射物傷害"],[5,"+2 最大生命 +2 防禦"]],"m":["鐵幣","鐵戒指","鐵手套","鐵手環","鐵護符"]},{"n":"銅套裝","t":[[2,"+2.5% 移動速度"],[3,"+0.05 生命回復 +0.05 最大魔力/s +0.05 耐力/s"],[4,"+1% 魔法傷害 +1% 物理傷害 +1% 投射物傷害"],[5,"+1 最大生命 +1 防禦"]],"m":["銅幣","銅戒指","銅手套","銅手環","銅護符"]},{"n":"Watchful Reaper Set","t":[[2,"+0.15 最大魔力/s"],[3,"+1.5 Bonus Healing"],[4,"+2% 技能急速"]],"m":["警覺死神胸甲"]},{"n":"蜘蛛套裝","t":[[2,"+2.5% 移動速度"],[3,"+0.025 攻擊速度"],[4,"+2.5% 閃避 Chance"],[5,"+0.25 攻擊傷害 +1% 暴擊率"]],"m":["亞拉岡項鍊"]},{"n":"孱弱之狼套裝","t":[[2,"+0.5% Critical Power"],[3,"+5% 移動速度"],[4,"+0.25 攻擊傷害"]],"m":["狼戒指","狼頭骨","群狼手套","阿爾巴爾項鍊"]},{"n":"平和雄鹿套裝","t":[[2,"+1 Bonus Healing"],[3,"+2 最大魔力"]],"m":["雄鹿手套","雄鹿手環","雄鹿腰帶"]},{"n":"Stealthy Herald Set","t":[[2,"+5% 閃避 Chance"],[3,"+3% Critical Damage"],[4,"+5% 移動速度"]],"m":[]},{"n":"獵人傳令官套裝","t":[[2,"+0.15 耐力/s"],[3,"+1% Critical Chance"],[4,"+0.5 攻擊傷害"]],"m":["獵人傳令官頭盔"]},{"n":"火之鳥身女妖套裝","t":[[2,"+2% Critical Chance"],[3,"+7% 移動速度、+2 防禦、+3% 物理傷害"]],"m":["小火焰之羽","燃燒的鳥身女妖之戒"]},{"n":"水之鳥身女妖套裝","t":[[2,"+4% Skill Critical Chance"],[3,"+5% 移動速度、+1 防禦、+5% 魔法傷害"]],"m":["小水滴之羽","溺水的鳥身女妖之戒"]},{"n":"土之鳥身女妖套裝","t":[[2,"+1 防禦"],[3,"+2 防禦、+5% 冷卻縮減、+1 攻擊傷害"]],"m":["被碾碎的鳥身女妖之戒"]},{"n":"廢鐵套裝","t":[[2,"+4% 移動速度"],[3,"+0.15 魔力/秒、+0.15 耐力/秒、+0.15 生命回復"],[4,"+3% 魔法傷害、+3% 物理傷害、+3% 投射物傷害"],[5,"+3 HP、+3 防禦"]],"m":["廢鐵幣","廢鐵戒指","廢鐵手套","廢鐵手環","廢鐵護符"]},{"n":"凶猛之熊套裝","t":[[2,"+2 最大耐力"],[3,"+5% 物理傷害"],[4,"+2.5% 生命偷取"]],"m":["維尼之戒"]},{"n":"Tenacious Necromancer Set","t":[[2,"+0.3 生命回復"],[3,"+5 Max 耐力"],[4,"-15% 傷害減免、+10% Block Chance"]],"m":[]}],"slot":{"新手之靴":"靴子","新手護腿":"護腿","新手束衣":"胸甲","戰術長靴":"靴子","伊卡之靴":"靴子","幽靈護腿":"護腿","戰術護腿":"護腿","伊卡護腿":"護腿","浪沫之靴":"靴子","亡魂之靴":"靴子","忍者短靴":"靴子","獵人護腿":"護腿","魔法師護腿":"護腿","忍者護腿":"護腿","巫師護腿":"護腿","魔法師法袍":"胸甲","巫師法袍":"胸甲","魔法師涼鞋":"靴子","巫師涼鞋":"靴子","獵人束衣":"胸甲","守護者之靴":"靴子","守護者護腿":"護腿","警覺死神胸甲":"胸甲","守護者胸甲":"胸甲","警覺死靈法師靴":"靴子","警覺死靈法師護腿":"護腿"}};
 const ALIAS = ARGO.alias;
 const match = (q, ...xs) => xs.some(x => norm(x).includes(q) || (ALIAS[x] || []).some(a => norm(a).includes(q)));
 const hl = (s, q) => {
@@ -724,13 +750,12 @@ function renderList() {
   const names = Object.keys(list);
   if (!names.length) return `<div class="empty"><div class="big">📜</div><h3>清單是空的</h3><p>在「查道具」找到想刷的材料，按「＋ 加入清單」，<br>這裡就會幫你整理要去哪裡、打哪隻怪。</p></div>`;
   // 每個道具選掉率最高的來源，依地點分組
-  const route = {};
-  names.forEach(n => {
-    const it = ITEMS[n]; if (!it) return;
-    const e = list[n]; if (e.done) return;
+  const route = {}, plan = listPlan(), other = [];
+  Object.entries(plan.base).forEach(([n, q]) => {
+    const it = ITEMS[n]; if (!it || !it.src[0]) { other.push([n, q]); return; }
     const best = it.src[0];
     const key = best.m.f + '|' + best.m.r;
-    (route[key] ||= {f: best.m.f, r: best.m.r, re: best.m.re, rows: []}).rows.push({n, e, best, alt: it.src.length - 1});
+    (route[key] ||= {f: best.m.f, r: best.m.r, re: best.m.re, rows: []}).rows.push({n, e: {qty: q}, best, alt: it.src.length - 1});
   });
   const groups = Object.values(route).sort((a, b) => a.f - b.f);
   const left = names.filter(n => !list[n].done).length;
@@ -743,6 +768,8 @@ function renderList() {
         <div class="step"><button data-dec="${esc(n)}" aria-label="減少">−</button><span>${e.qty}</span><button data-inc="${esc(n)}" aria-label="增加">＋</button></div>
         <button class="x" data-del="${esc(n)}" aria-label="移除">×</button></div>`;
     }).join('')}</article>
+    ${plan.crafts.length ? `<div class="section-title">要製作 · 由下往上做</div><article class="card">${plan.crafts.slice().reverse().map(c => `<div class="list-row"><div class="nm"><b>${esc(c.n)} × ${c.q}</b><small>做 ${c.t} 次${c.r.qty > 1 ? `（一次 ×${c.r.qty}）` : ''} · ${c.r.at ? esc(c.r.at.n) : '製作地點未知'} · ${c.r.mats.map(([m, k]) => esc(m) + '×' + k * c.t).join('、')}</small></div></div>`).join('')}</article>` : ''}
+    ${other.length ? `<div class="section-title">要買或其他方式取得</div><article class="card">${other.map(([n, q]) => `<div class="list-row"><div class="nm"><b>${esc(n)} × ${q}</b><small>${srcLine(n, q)}</small></div></div>`).join('')}</article>` : ''}
     ${groups.length ? `<div class="section-title">刷怪路線 · 依地點整理（每項都選掉率最高的怪）</div>` + groups.map(g => `
       <article class="card route accent"><h4>${esc(g.r)}${g.re && g.re !== g.r ? ` <span class="en">${esc(g.re)}</span>` : ''}</h4><div class="fl">第 ${g.f} 層</div>
       <ul>${g.rows.map(r => `<li><span><b>${esc(r.n)}</b> × ${r.e.qty}<br><small class="en">打 ${esc(r.best.m.n)}（${esc(r.best.p)}）${r.alt ? ` · 另有 ${r.alt} 隻也會掉` : ''}</small></span>
@@ -780,7 +807,7 @@ const MAPS = {
 };
 
 const npcCard = p => `<div class="npc"><b>${esc(p.n)}</b>${p.role ? ` <span class="mini">${esc(p.role)}</span>` : ''}${p.xyz ? `<div class="eq-stat">座標 <span class="xyz">${esc(p.xyz)}</span>（X, Y, Z）</div>` : ''}<div class="eq-stat">${p.sells ? '販售：' + esc(p.sells) : '販售清單還沒有資料'}</div>${p.shop ? p.shop.map(shopGroup).join('') + '<p class="foot" style="margin:10px 0 0">價格是製作費用（col），另外要準備材料。稀有度以遊戲內顯示為準；點材料名稱可以查哪裡打。</p>' : ''}</div>`;
-const shopGroup = g => { const mob = MOBS.find(m => m.n === g.from); return `<div class="shop"><div class="shop-h"><b>${esc(g.g)}</b>${mob ? `<button class="chip" data-q="${esc(mob.n)}">材料怪：${esc(mob.n)}（${esc(mob.r)}）›</button>` : ''}</div>${g.items.map(([n, c, tm, rr, mats]) => { const e = EQ.find(x => x.n === n); return `<div class="shop-i"><span>${esc(n)} <span class="rar rar-${esc(rr || (e && e.r) || '')}">${esc(rr || (e && e.r) || '')}</span>${e ? ` <span class="mini">Lv. ${e.lv}</span>` : ''}${e && e.b ? `<br><small class="en">${esc(e.b)}</small>` : ''}${mats ? `<br><small class="mats">材料：${mats.map(([m, q]) => `<button class="mat" data-item="${esc(m)}"><span class="mic">${ICON_HTML(m)}</span>${esc(m)} ×${q}</button>`).join('、')}</small>` : ''}</span><span class="k">${c} col · ${esc(tm)}${mats ? `<br><button class="addr" data-recipe="${esc(n)}">＋ 材料加入清單</button>` : ''}</span></div>`; }).join('')}</div>`; };
+const shopGroup = g => { const mob = MOBS.find(m => m.n === g.from); return `<div class="shop"><div class="shop-h"><b>${esc(g.g)}</b>${mob ? `<button class="chip" data-q="${esc(mob.n)}">材料怪：${esc(mob.n)}（${esc(mob.r)}）›</button>` : ''}</div>${g.items.map(([n, c, tm, rr, mats]) => { const e = EQ.find(x => x.n === n); return `<div class="shop-i"><span>${esc(n)} <span class="rar rar-${esc(rr || (e && e.r) || '')}">${esc(rr || (e && e.r) || '')}</span>${e ? ` <span class="mini">Lv. ${e.lv}</span>` : ''}${e && e.b ? `<br><small class="en">${esc(e.b)}</small>` : ''}${mats ? `<br><small class="mats">材料：${mats.map(([m, q]) => `<button class="mat" data-item="${esc(m)}"><span class="mic">${ICON_HTML(m)}</span>${esc(m)} ×${q}</button>`).join('、')}</small>` : ''}</span><span class="k">${c} col · ${esc(tm)}${mats ? `<br><button class="addr" data-recipe="${esc(n)}">＋ 加入清單</button>` : ''}</span></div>`; }).join('')}</div>`; };
 const ALL_NPC = () => Object.entries(MAPS).flatMap(([f, m]) => m.pins.flatMap(p => (p.npcs || []).map(n => ({...n, f: +f, place: p.name}))));
 const FIT = [[4.5964574493396775, 2.176873259731392], [17.17398007047495, 1.2167300858038805], [-0.11149870737944441, 17.65943998618244], [10.154208902337512, -26.677536498765487]];
 const CAT_COLOR = {'商店・製作': 'hsl(42 90% 48%)', '收購商': 'hsl(28 80% 45%)', 'NPC': 'hsl(275 45% 50%)', 'Boss': 'hsl(345 65% 48%)', '怪物': 'hsl(150 45% 32%)', '採集點': 'hsl(170 45% 35%)', '地區': 'hsl(150 8% 40%)', '地標': 'hsl(150 8% 55%)'};
@@ -950,7 +977,7 @@ EO.forEach(p => (p.items || []).forEach(i => { if (i.r && !RECIPES[i.n]) RECIPES
 function recipeHtml(n, r, showAt, key) {
   key = key || n;
   return `<div class="rc"><div class="rc-h">${n !== '配方' ? `<span class="eq-ic">${ICON_HTML(n)}</span>` : ''}<b>${esc(n)}</b>${r.rar ? `<span class="rar rar-${esc(r.rar)}">${esc(r.rar)}</span>` : ''}${r.lv ? `<span class="mini">Lv. ${esc(r.lv)}</span>` : ''}<span class="k">${esc(r.cost || '')}${r.time ? ' · ' + esc(r.time) : ''}</span></div>
-    ${r.mats && r.mats.length ? `<div class="eq-stat">材料：${r.mats.map(([m, q]) => `<button class="mat" data-item="${esc(m)}">${esc(m)} ×${q}</button>`).join('、')} <button class="addr" data-recipe="${esc(key)}">＋ 材料加入清單</button></div>` : ''}
+    ${r.mats && r.mats.length ? `<div class="eq-stat">材料：${r.mats.map(([m, q]) => `<button class="mat" data-item="${esc(m)}">${esc(m)} ×${q}</button>`).join('、')} <button class="addr" data-recipe="${esc(key)}">＋ 加入清單</button></div>` : ''}
     ${r.stats && r.stats.length ? `<div class="rc-st">${r.stats.map(esc).join('、')}</div>` : ''}
     ${showAt && r.at ? `<div class="eq-stat">製作地點：第 ${r.at.f} 層 · ${esc(r.at.n)} · 座標 ${esc(r.at.xyz)}</div>` : ''}</div>`;
 }
@@ -987,6 +1014,7 @@ const ROUTES = {
   map: {t: '地圖', d: '點地區名稱看那裡有什麼；點地圖任何地方顯示座標；搜尋怪物或道具會直接標在地圖上。', ph: '搜尋怪物、道具、NPC，例如：阿爾巴爾之牙、Emy'},
   places: {t: '商店・NPC', d: '在哪裡買、在哪裡做、賣給誰。按「📍 地圖」直接在地圖上標出來。', ph: '篩選名稱、賣的東西或收的東西'},
   news: {t: '官方公告', d: '伺服器官方更新公告的中文整理，點開看詳情。'},
+  build: {t: '配裝', d: '每個欄位放一件裝備，自動加總整套數值、算套裝效果。配裝存在這台裝置的瀏覽器。'},
   list: {t: '我的清單', d: '想刷的材料和數量，會幫你排好刷怪路線。只存在這台裝置的瀏覽器。'}
 };
 const route = () => { const h = decodeURIComponent(location.hash.slice(1)); return ROUTES[h] ? h : 'home'; };
@@ -1003,7 +1031,7 @@ function renderHomeOld() {
     <div class="home-2">${NOTE_HTML}<div class="note-card"><h3>使用小提示</h3><ul>
       <li>遊戲裡的中文名稱跟網站不一樣時，搜尋會自動找相近的字。</li>
       <li>怪物卡的「📍 地圖」會直接把位置標在地圖上。</li>
-      <li>配方的「＋ 材料加入清單」會幫你加總材料，清單頁會排好刷怪路線。</li>
+      <li>配方的「＋ 加入清單」會幫你加總材料，清單頁會排好刷怪路線。</li>
       <li>看到錯的地方，按卡片上的「回報」複製範本，再傳給維護的人。</li></ul></div></div>`;
 }
 const NOTE_HTML = `<div class="note-card"><h3>官方公告重點（2026/11）</h3><ul>
@@ -1176,7 +1204,7 @@ function invDetail(x) {
     ...x.buy.map(b => `<div class="src"><span class="tag t-buy">購買</span><b>${esc(b.p.n)}</b><span class="k">${esc(b.price)}</span><div class="eq-stat">第 ${b.p.f} 層 · ${esc(b.p.xyz)} ${loc(b.p)}</div></div>`),
     ...x.craft.map(c => `<div class="src"><span class="tag t-craft">製作</span><b>${esc(c.p.n)}</b><span class="k">${esc(c.r.cost || '')}${c.r.time ? ' · ' + esc(c.r.time) : ''}${c.r.qty ? ` · 一次做 ×${c.r.qty}` : ''}</span>
       <div class="mats">${c.r.mats.map(([m, q]) => `<button class="mat" data-invsel="${esc(m)}"><span class="mic">${ICON_HTML(m)}</span>${esc(m)} ×${q}</button>`).join('')}</div>
-      <div class="eq-stat">第 ${c.p.f} 層 · ${esc(c.p.xyz)} ${loc(c.p)} <button class="addr" data-recipe="${esc(x.n)}">＋ 材料加入清單</button></div></div>`),
+      <div class="eq-stat">第 ${c.p.f} 層 · ${esc(c.p.xyz)} ${loc(c.p)} <button class="addr" data-recipe="${esc(x.n)}">＋ 加入清單</button></div></div>`),
     ...x.drops.map(d => `<div class="src"><span class="tag t-drop">掉落</span><b>${esc(d.m.n)}</b><span class="k">${esc(d.p)}</span><div class="eq-stat">第 ${d.m.f} 層 · ${esc(d.m.zona || '')} ${mobPoints(d.m).length ? `<button class="o3d" data-mobmap="${MOBS.indexOf(d.m)}">📍 地圖</button>` : ''}</div></div>`)];
   return `<button class="inv-x" data-invsel="" aria-label="關閉">×</button>
     <div class="inv-hero r-${esc(x.rar || 'none')}"><span class="inv-big">${ICON_HTML(x.n)}</span><h2>${esc(x.n)}</h2>
@@ -1245,7 +1273,7 @@ function render() {
   if (r !== lastRoute) { lastRoute = r; renderHead(); window.scrollTo(0, 0); }
   state.q = state.qs[r] || '';
   $('#main').innerHTML = r === 'home' ? renderHome() : r === 'news' ? renderNews() : r === 'search' ? renderItem() : r === 'mobs' ? renderMob() : r === 'equip' ? (state.icat = state.icat || '武器', renderInv())
-    : r === 'craft' ? renderCraft() : r === 'items' ? renderInv() : r === 'item' ? renderItem1() : r === 'guild' ? renderGuild() : r === 'bosses' ? renderBosses() : r === 'classes' ? renderClasses() : r === 'dungeons' ? renderDungeons() : r === 'quests' ? renderQuest() : r === 'map' ? renderMap() : r === 'places' ? renderPlaces() : renderList();
+    : r === 'craft' ? renderCraft() : r === 'items' ? renderInv() : r === 'item' ? renderItem1() : r === 'guild' ? renderGuild() : r === 'bosses' ? renderBosses() : r === 'classes' ? renderClasses() : r === 'dungeons' ? renderDungeons() : r === 'quests' ? renderQuest() : r === 'map' ? renderMap() : r === 'places' ? renderPlaces() : r === 'build' ? renderBuild() : renderList();
   const t3 = document.getElementById('t3d'); if (t3) mountTerrain(t3);
   renderDock();
   if (state.newsOpen && r === 'news') { const el = document.getElementById(state.newsOpen); if (el) el.scrollIntoView({block: 'center'}); }
@@ -1269,7 +1297,14 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]');
   if (c) { e.stopPropagation(); const v = c.dataset.copy; try { navigator.clipboard.writeText(v).then(() => toast('已複製：' + v), () => toast('座標：' + v)); } catch (err) { toast('座標：' + v); } }
 }, true);
-document.addEventListener('input', e => { if (e.target.id === 'pq') { state.qs[route()] = e.target.value; render(); } });
+document.addEventListener('input', e => { if (e.target.id === 'pq') { state.qs[route()] = e.target.value; render(); }
+  if (e.target.id === 'bpq') { state.bq = e.target.value; const pos = e.target.selectionStart; render(); const el = $('#bpq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
+document.addEventListener('click', e => { const t = e.target.closest('[data-bslot],[data-bequip],[data-bclose],[data-bclear],[data-bcls]'); if (!t) return; const d = t.dataset;
+  if (d.bslot) { state.bPick = d.bslot; state.bq = ''; render(); const el = $('#bpq'); if (el && innerWidth > 700) el.focus(); }
+  else if (d.bequip !== undefined) { if (d.bequip) state.build[state.bPick] = d.bequip; else delete state.build[state.bPick]; state.bPick = null; saveBuild(); render(); }
+  else if (d.bclose && (e.target === t || t.classList.contains('x'))) { state.bPick = null; render(); }
+  else if (d.bcls) { state.bCls = d.bcls; render(); }
+  else if (d.bclear) { state.build = {}; saveBuild(); render(); } });
 document.addEventListener('submit', e => { if (e.target.id === 'homeform') { e.preventDefault(); go('search', $('#hq').value.trim()); } });
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
@@ -1282,9 +1317,8 @@ document.addEventListener('click', e => {
   else if (d.invclear) { state.invF = null; render(); }
   else if (d.invsub !== undefined) { state.invF.sub = d.invsub; state.invSel = null; render(); }
   else if (d.recipe) {
-    let r = ALL_NPC().flatMap(n => (n.shop || []).flatMap(g => g.items)).find(i => i[0] === d.recipe);
-    if (!r && RECIPES[d.recipe]) r = [d.recipe, 0, '', '', RECIPES[d.recipe].mats];
-    if (r && r[4]) { r[4].forEach(([m, q]) => { if (list[m]) list[m].qty += q; else list[m] = {qty: q, done: false}; }); saveList(); render(); toast(`已加入清單：${r[4].map(([m, q]) => m + ' ×' + q).join('、')}`); }
+    const n = d.recipe; if (list[n]) list[n].qty++; else list[n] = {qty: 1, done: false};
+    saveList(); state.dockFlash = true; render(); toast(`已加入清單：${n}（材料會自動往下拆）`); const db = $('#dockbtn'); if (db) { db.classList.remove('pop'); void db.offsetWidth; db.classList.add('pop'); }
   }
   else if (d.clearq) { state.qs[route()] = ''; const p = $('#pq'); if (p) p.value = ''; render(); }
   else if (d.eqcat) { state.eqCat = d.eqcat; render(); }
@@ -1388,6 +1422,7 @@ const HOME_CARDS = [
   ['places', '商店・NPC', () => `${EO.filter(p => ['商店・製作', '收購商', 'NPC'].includes(p.c)).length} 個`, 'icon', '中型錢袋', 'linear-gradient(135deg,hsl(160 50% 28%),hsl(140 45% 40%))'],
   ['bosses', '世界王', () => `${ARGO.bosses.length} 隻`, 'icon', '神秘符文', 'linear-gradient(135deg,hsl(280 40% 25%),hsl(330 45% 40%))'],
   ['classes', '職業', () => `${ARGO.classes.length} 種`, 'icon', '獵人長劍', 'linear-gradient(135deg,hsl(200 55% 35%),hsl(190 60% 45%))'],
+  ['build', '配裝', () => `${BSLOTS.length} 個欄位`, 'icon', '盜賊戒指', 'linear-gradient(135deg,hsl(300 30% 32%),hsl(330 40% 46%))'],
   ['guild', '公會', () => '準備中', 'icon', '伊爾凡古之盾', 'linear-gradient(135deg,hsl(210 15% 35%),hsl(210 15% 50%))']];
 function renderHome() {
   const card = ([r, n, c, kind, ic, bg], i) => `<a class="hc ${i % 2 ? 'hc-r' : 'hc-l'}" href="#${r}" style="--bg:${bg}"><span class="hc-ic">${kind === 'icon' ? ICON_HTML(ic) : VICON(ic)}</span><span class="hc-t"><b>${n}</b><small>${c()}</small></span></a>`;
@@ -1428,14 +1463,109 @@ function gsGo(k) {
   else if (t === 'dg') go('dungeons', v);
 }
 
-// ---------- 浮動清單 ----------
-function listMats() {   // 把清單展開成需要的材料：能製作的就拆成材料，其他就是本身
-  const need = {};
-  Object.entries(list).forEach(([n, e]) => { if (e.done) return; const r = RECIPES[n];
-    if (r && r.mats && r.mats.length) r.mats.forEach(([m, q]) => need[m] = (need[m] || 0) + q * e.qty);
-    else need[n] = (need[n] || 0) + e.qty; });
-  return need;
+// ---------- 配裝：每個欄位放一件，加總數值、算套裝效果 ----------
+const BSLOTS = [['main', '主手武器'], ['off', '副手'], ['head', '頭盔'], ['chest', '胸甲'], ['legs', '護腿'], ['feet', '靴子'],
+  ['ring', '戒指'], ['amulet', '護身符'], ['gloves', '手套'], ['bracelet', '手環'], ['artifact', '神器']];
+const BSLOT_ZH = {'頭盔': 'head', '胸甲': 'chest', '護腿': 'legs', '靴子': 'feet'};
+state.build = (() => { try { return JSON.parse(localStorage.getItem('sao-build') || '{}'); } catch (e) { return {}; } })();
+const saveBuild = () => { try { localStorage.setItem('sao-build', JSON.stringify(state.build)); } catch (e) {} };
+state.bCls = state.bCls || '全部';
+function slotOf(x) {
+  const n = x.n, s = x.sub || '', c = x.eq && x.eq.c;
+  if (x.cat === '武器') return c === '盾牌' || c === '副手' || /箭袋|之盾$|盾牌$/.test(n) ? 'off' : 'main';
+  if (x.cat === '防具') {
+    if (SETS.slot[n]) return BSLOT_ZH[SETS.slot[n]];
+    if (/頭盔|頭套|兜帽|帽|頭巾|面罩|頭冠/.test(n)) return 'head';
+    if (/護腿|褲|腿甲|綁腿/.test(n)) return 'legs';
+    if (/靴|鞋/.test(n)) return 'feet';
+    return 'chest';
+  }
+  if (x.cat === '飾品') {
+    if (s === '戒指' || /戒指|指環/.test(n)) return 'ring';
+    if (s === '護符' || /護符|護身符|項鍊|墜飾/.test(n)) return 'amulet';
+    if (s === '拳套' || /手套|拳套/.test(n)) return 'gloves';
+    if (s === '手環' || /手環|手鐲/.test(n)) return 'bracelet';
+    return 'artifact';
+  }
+  return null;
 }
+const STN = k => String(k).replace(/爆擊/g, '暴擊').replace(/^\/秒\s*/, '').replace(/^(生命|生命值|最大生命)$/, '最大生命值').replace(/^急速$/, '技能急速').replace(/^HP\/秒$/, '生命回復').trim();
+function pstat(k, v) {   // ['暴擊率','+7.5%'] 或 ['移動速度 −0.0025',''] 或 '+0.5/秒 移動速度' → {name, num, unit}
+  let name = k, val = v || '';
+  if (!val) { let m = String(k).match(/^(.+?)\s*([+\-−]?\d[\d.,]*)\s*(%|\/s|\/秒)?$/); if (m) { name = m[1]; val = m[2] + (m[3] || ''); }
+    else { m = String(k).match(/^([+\-−]?\d[\d.,]*)\s*(%|\/s|\/秒)?\s*(.+)$/); if (m) { name = m[3]; val = m[1] + (m[2] || ''); } } }
+  const m = String(val).replace('−', '-').match(/^([+\-]?\d[\d.,]*)\s*(%|\/s|\/秒)?/);
+  if (!m) return {name: STN(name), num: null, unit: '', raw: val};
+  const st = {name: STN(name).replace(/（每秒）$/, ''), num: parseFloat(m[1].replace(',', '.')), unit: m[2] === '%' ? '%' : m[2] ? '/秒' : '', signed: /^[+\-]/.test(m[1])};
+  if (!st.unit && PCT_ST.test(st.name)) st.unit = '%';                                   // wiki 的數字沒寫 %，其實是百分比
+  if (!st.unit && st.name === '移動速度' && Math.abs(st.num) < 0.2) { st.num = Math.round(st.num * 100000) / 100; st.unit = '%'; }   // +0.005 = +5%
+  return st;
+}
+const PCT_ST = /^(技能)?暴擊(率|傷害)$|生命竊取|閃避|傷害減免|物理傷害|魔法傷害|投射物傷害|技能傷害|冷卻縮減|技能急速|法術吸血|治療加成|格擋率/;
+const STAT_GROUPS = [['攻擊', /傷害|暴擊|攻擊速度|急速|冷卻|射程/], ['防禦', /防禦|生命值|傷害減免|閃避|格擋|擊退/], ['回復', /回復|竊取|吸血|治療/], ['其他', /./]];
+function buildCalc() {
+  const db = invDB(), eq = BSLOTS.map(([k]) => [k, db[state.build[k]]]).filter(([, x]) => x);
+  const tot = {}, req = {}, add = (st, src) => { if (st.num == null || isNaN(st.num)) return; if (/^需求/.test(st.name)) { req[st.name] = Math.max(req[st.name] || 0, st.num); return; }
+    const key = st.name + '|' + st.unit; (tot[key] ||= {name: st.name, unit: st.unit, num: 0, src: []}); tot[key].num += st.num; tot[key].src.push(src); };
+  let weapon = null, lv = 0, cls = new Set();
+  eq.forEach(([k, x]) => { lv = Math.max(lv, x.lv || 0); if (x.cls) cls.add(x.cls);
+    x.stats.forEach(([a, b]) => { const st = pstat(a, b); if (/^職業/.test(st.name)) { cls.add(String(a).replace(/^職業\s*/, '')); return; }
+      if (k === 'main' && !st.signed && /^(攻擊)?傷害$|^攻擊速度/.test(st.name)) { (weapon ||= {})[/速度/.test(st.name) ? '攻擊速度' : '傷害'] = st.num + (/速度/.test(st.name) ? '/秒' : ''); return; }
+      add(st, x.n); }); });
+  const names = new Set(eq.map(([, x]) => x.n)), sets = [];
+  SETS.sets.forEach(S => { const have = S.m.filter(m => names.has(m)); if (!have.length) return;
+    const tiers = S.t.map(([k, t]) => ({k, t, on: have.length >= k}));
+    tiers.filter(t => t.on).forEach(t => t.t.split(/[、,，]\s*/).forEach(p => add(pstat(p, ''), S.n + ' ' + t.k + ' 件')));
+    sets.push({n: S.n, have: have.length, all: S.m.length, tiers}); });
+  sets.sort((a, b) => b.have - a.have);
+  return {eq, tot, req, weapon, lv, cls: [...cls].filter(Boolean), sets};
+}
+const fmtN = (n, u) => { const v = Math.round(n * 1000) / 1000; return (v > 0 ? '+' : '') + v + (u === '%' ? '%' : u); };
+function renderBuild() {
+  const db = invDB(), C = buildCalc();
+  const slot = ([k, t]) => { const x = db[state.build[k]];
+    return `<button class="bs ${x ? 'has' : ''}" data-bslot="${k}"><span class="bs-ic">${x ? ICON_HTML(x.n) : '<i class="sp qm">＋</i>'}</span><span class="bs-t"><small>${t}</small>${x ? `<b>${esc(x.n)}</b><span class="bs-m">${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` Lv.${x.lv}` : ''}</span>` : `<b class="bs-e">選擇${t}</b>`}</span></button>`; };
+  const groups = STAT_GROUPS.map(([g, re]) => [g, Object.values(C.tot).filter(s => re.test(s.name) && !STAT_GROUPS.slice(0, STAT_GROUPS.findIndex(x => x[0] === g)).some(([, r]) => r.test(s.name)))]).filter(([, a]) => a.length);
+  const sum = `<aside class="card bsum"><h3>整套數值</h3>
+    ${C.weapon ? `<div class="bw">武器：${C.weapon['傷害'] ? `<b>${esc(C.weapon['傷害'])}</b> 傷害` : ''}${C.weapon['攻擊速度'] ? ` · ${esc(C.weapon['攻擊速度'])} 攻速` : ''}</div>` : ''}
+    ${groups.length ? groups.map(([g, a]) => `<h4>${g}</h4><dl>${a.sort((p, q) => p.name.localeCompare(q.name, 'zh-Hant')).map(s => `<div title="${esc(s.src.join('、'))}"><dt>${esc(s.name)}</dt><dd>${fmtN(s.num, s.unit)}</dd></div>`).join('')}</dl>`).join('') : '<p class="mini">還沒放裝備。點左邊的欄位挑一件。</p>'}
+    ${C.sets.length ? `<h4>套裝效果</h4>${C.sets.map(S => `<div class="bset"><b>${esc(S.n)}</b> <span class="mini">${S.have} 件</span>${S.tiers.map(t => `<div class="bt ${t.on ? 'on' : ''}">[${t.k}] ${esc(t.t)}</div>`).join('')}</div>`).join('')}` : ''}
+    ${C.lv || Object.keys(C.req).length || C.cls.length ? `<h4>需求</h4><p class="breq">${C.lv ? `等級 ${C.lv}` : ''}${C.cls.length ? ` · 職業：${C.cls.map(esc).join('、')}${C.cls.length > 1 ? ' <span class="warn">（職業不一樣，不能同時穿）</span>' : ''}` : ''}${Object.entries(C.req).map(([k, v]) => ` · ${esc(k)} ${v}`).join('')}</p>` : ''}
+    <p class="mini">數值直接相加；遊戲裡實際怎麼算（例如百分比怎麼疊）可能不同。滑鼠停在數值上看來源。</p></aside>`;
+  return `<div class="seg-row"><span class="seg-label">職業</span><div class="seg">${['全部', '戰士', '刺客', '弓箭手', '法師', '薩滿'].map(v => `<button data-bcls="${v}" class="${state.bCls === v ? 'on' : ''}">${v}</button>`).join('')}</div><span class="count"><button class="btn-ghost" data-bclear="1">清空配裝</button></span></div>
+    <div class="bgrid"><section class="bslots">${BSLOTS.map(slot).join('')}</section>${sum}</div>${state.bPick ? buildPicker() : ''}`;
+}
+function buildPicker() {
+  const k = state.bPick, t = BSLOTS.find(s => s[0] === k)[1], q = (state.bq || '').trim(), cl = state.bCls;
+  const all = Object.values(invDB()).filter(x => slotOf(x) === k && (cl === '全部' || !x.cls || x.cls === cl) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
+  all.sort((a, b) => (b.lv || 0) - (a.lv || 0) || a.n.localeCompare(b.n, 'zh-Hant'));
+  return `<div class="bp-ov" data-bclose="1"><div class="bp" role="dialog" aria-label="選擇${t}"><div class="bp-h"><b>選擇${t}</b><span class="mini">${all.length} 件</span><button class="x" data-bclose="1" aria-label="關閉">×</button></div>
+    <input id="bpq" type="search" placeholder="搜尋名稱或數值，例如：暴擊、迷霧" value="${esc(q)}" autocomplete="off">
+    <div class="bp-l">${state.build[k] ? `<button class="bp-i un" data-bequip=""><span class="bp-ic">✕</span><span><b>卸下${t}</b></span></button>` : ''}${all.slice(0, 200).map(x => `<button class="bp-i ${state.build[k] === x.n ? 'on' : ''}" data-bequip="${esc(x.n)}"><span class="bp-ic">${ICON_HTML(x.n)}</span><span><b>${esc(x.n)}</b> ${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` <span class="mini">Lv.${x.lv}</span>` : ''}${x.cls ? ` <span class="mini">${esc(x.cls)}</span>` : ''}<small>${esc(x.stats.slice(0, 5).map(([a, b]) => b ? `${a} ${b}` : a).join('、'))}</small></span></button>`).join('') || '<p class="mini" style="padding:12px">沒有符合的裝備</p>'}</div></div></div>`;
+}
+
+// ---------- 浮動清單 ----------
+let _shopRec = null;
+function recipeOf(n) {   // 一件東西的做法：EXILED 的配方優先，沒有就用商店配方
+  const r = RECIPES[n];
+  if (r && r.mats && r.mats.length) return {mats: r.mats, qty: +r.qty || 1, at: r.at};
+  if (!_shopRec) { _shopRec = {}; ALL_NPC().forEach(np => (np.shop || []).forEach(g => g.items.forEach(i => { if (i[4] && i[4].length && !_shopRec[i[0]]) _shopRec[i[0]] = {mats: i[4], qty: 1, at: np}; }))); }
+  return _shopRec[n] || null;
+}
+function listPlan() {   // 清單 → 一路往下拆到最底層材料；中間要做的東西也列出來
+  const lvl = {}, roots = Object.entries(list).filter(([, e]) => !e.done);
+  const dfs = (n, d, path) => { if (path.includes(n)) return; if ((lvl[n] ?? -1) >= d) return; lvl[n] = d; const r = recipeOf(n); if (r) r.mats.forEach(([m]) => dfs(m, d + 1, [...path, n])); };
+  roots.forEach(([n]) => dfs(n, 0, []));
+  const dem = {}, crafts = [], base = {};
+  roots.forEach(([n, e]) => dem[n] = (dem[n] || 0) + e.qty);
+  Object.keys(lvl).sort((a, b) => lvl[a] - lvl[b]).forEach(n => {
+    const q = dem[n]; if (!q) return; const r = recipeOf(n);
+    if (r) { const t = Math.ceil(q / r.qty); crafts.push({n, q, t, r, root: !!list[n]}); r.mats.forEach(([m, k]) => dem[m] = (dem[m] || 0) + k * t); }
+    else base[n] = q;
+  });
+  return {crafts, base};
+}
+function listMats() { return listPlan().base; }
 function srcLine(n, q) {
   const it = ITEMS[n], x = invDB()[n];
   if (it && it.src[0]) { const b = it.src[0]; return `打 ${esc(b.m.n)}（${esc(b.p)}）${b.v && b.v < 100 ? ` · 約 ${Math.ceil(q * 100 / b.v)} 隻` : ''}`; }
@@ -1444,12 +1574,13 @@ function srcLine(n, q) {
   return '還沒有取得方式的資料';
 }
 function renderDock() {
-  const names = Object.keys(list), need = listMats(), left = names.filter(n => !list[n].done).length;
+  const names = Object.keys(list), plan = listPlan(), need = plan.base, left = names.filter(n => !list[n].done).length;
   $('#dockn').textContent = left || '';
   if (!state.dockOpen) return;
-  $('#dockbody').innerHTML = !names.length ? `<div class="dk-empty"><b>清單是空的</b><p>在物品、配方或掉落物上按「＋ 加入清單」，這裡會幫你算材料和要打哪隻怪。</p></div>`
+  $('#dockbody').innerHTML = !names.length ? `<div class="dk-empty"><b>清單是空的</b><p>任何物品都能按「＋ 加入清單」，成品也可以：有配方的會一路往下拆到最底層材料，告訴你要做什麼、打哪隻怪。</p></div>`
     : `<div class="dk-sec"><h4>目標 · ${left}/${names.length}</h4>${names.map(n => { const e = list[n]; return `<div class="dk-row ${e.done ? 'done' : ''}"><button class="check ${e.done ? 'on' : ''}" data-done="${esc(n)}" aria-label="標記完成">${e.done ? '✓' : ''}</button><span class="dk-ic">${ICON_HTML(n)}</span><button class="dk-n" data-iv="${esc(n)}">${esc(n)}</button><span class="step"><button data-dec="${esc(n)}" aria-label="減少">−</button><span>${e.qty}</span><button data-inc="${esc(n)}" aria-label="增加">＋</button></span><button class="x" data-del="${esc(n)}" aria-label="移除">×</button></div>`; }).join('')}</div>
-    <div class="dk-sec dk-mats ${state.dockFlash ? 'flash' : ''}"><h4>需要的材料</h4>${Object.entries(need).map(([m, q]) => `<div class="dk-m"><span class="dk-ic">${ICON_HTML(m)}</span><span class="dk-mn"><b>${esc(m)} <em>×${q}</em></b><small>${srcLine(m, q)}</small></span></div>`).join('') || '<p class="foot">全部完成了 🎉</p>'}</div>
+    ${plan.crafts.length ? `<div class="dk-sec"><h4>要製作 · 由下往上做</h4>${plan.crafts.slice().reverse().map(c => `<div class="dk-m"><span class="dk-ic">${ICON_HTML(c.n)}</span><span class="dk-mn"><b>${esc(c.n)} <em>做 ${c.t} 次${c.r.qty > 1 ? `（一次 ×${c.r.qty}）` : ''}</em></b><small>${c.r.at ? `在 ${esc(c.r.at.n)}${c.r.at.f ? `（第 ${c.r.at.f} 層）` : ''}` : '製作地點未知'} · ${c.r.mats.map(([m, k]) => esc(m) + '×' + k * c.t).join('、')}</small></span></div>`).join('')}</div>` : ''}
+    <div class="dk-sec dk-mats ${state.dockFlash ? 'flash' : ''}"><h4>最底層材料（要去刷／買的）</h4>${Object.entries(need).map(([m, q]) => `<div class="dk-m"><span class="dk-ic">${ICON_HTML(m)}</span><span class="dk-mn"><b>${esc(m)} <em>×${q}</em></b><small>${srcLine(m, q)}</small></span></div>`).join('') || '<p class="foot">全部完成了 🎉</p>'}</div>
     <div class="dk-foot"><button class="btn-ghost" id="clearList">清空</button></div>`;
   state.dockFlash = false;
 }

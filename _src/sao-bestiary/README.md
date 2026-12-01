@@ -15,4 +15,4 @@
 - `argo/`：從 cheng-1001.github.io/ArgoStrategyGuide 下載的資料檔（官方中文名 zhnames.js、收購價 buyback.js、世界王 bosses.js、職業 classes.js）
 - `rename.py` → `rename.json`：舊翻譯 → 遊戲官方中文；舊名在網頁上當搜尋別名
 - `argo_merge.py`：在 build_eo.py 之後執行，補收購價、產生 argo_data.json（世界王、職業、別名）
-- 順序：build_eo.py → argo_merge.py → build.py
+- 順序：build_eo.py → argo_merge.py → build_sets.py → build.py
