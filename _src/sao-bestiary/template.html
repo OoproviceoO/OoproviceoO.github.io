@@ -1135,7 +1135,7 @@ function invDB() {
   if (_inv) return _inv;
   const db = {};
   const get = n => (db[n] ||= {n, rar: '', lv: 0, sub: '', cls: '', stats: [], buy: [], craft: [], drops: [], sell: [], used: []});
-  EQ.forEach(e => { const x = get(e.n); x.eq = e; x.rar = e.r; x.lv = e.lv; x.sub = e.sub || e.c; x.cls = WEAPON_C[e.c] || '';
+  EQ.forEach(e => { const x = get(e.n); x.eq = e; x.rar = e.r; x.lv = e.lv; x.sub = e.sub || e.c; x.cls = e.c === '副手' ? (e.sub || '') : (WEAPON_C[e.c] || '');
     if (e.d) x.stats.push(['傷害', e.d]); if (e.s) x.stats.push(['攻擊速度', e.s]);
     String(e.b || '').split(/[、,，]\s*/).filter(Boolean).forEach(b => { const m = b.match(/^([+\-−]?[\d.]+%?)\s*(.+)$/); x.stats.push(m ? [m[2], m[1]] : [b, '']); }); });
   EO.forEach(p => (p.items || []).forEach(i => { const x = get(i.n), r = i.r || {};
@@ -1300,7 +1300,8 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]');
   if (c) { e.stopPropagation(); const v = c.dataset.copy; try { navigator.clipboard.writeText(v).then(() => toast('已複製：' + v), () => toast('座標：' + v)); } catch (err) { toast('座標：' + v); } }
 }, true);
-document.addEventListener('input', e => { if (e.target.id === 'pq') { state.qs[route()] = e.target.value; render(); }
+document.addEventListener('compositionend', e => { if (['pq', 'bpq', 'gsq'].includes(e.target.id)) e.target.dispatchEvent(new Event('input', {bubbles: true})); });
+document.addEventListener('input', e => { if (e.isComposing) return; if (e.target.id === 'pq') { state.qs[route()] = e.target.value; render(); }
   if (e.target.id === 'bpq') { state.bq = e.target.value; const pos = e.target.selectionStart; render(); const el = $('#bpq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
 document.addEventListener('click', e => { const t = e.target.closest('[data-bslot],[data-bequip],[data-bclose],[data-bclear],[data-bcls]'); if (!t) return; const d = t.dataset;
   if (d.bslot) { state.bPick = d.bslot; state.bq = ''; render(); const el = $('#bpq'); if (el && innerWidth > 700) el.focus(); }
@@ -1554,7 +1555,9 @@ function renderBuild() {
 }
 function buildPicker() {
   const k = state.bPick, t = BSLOTS.find(s => s[0] === k)[1], q = (state.bq || '').trim(), cl = state.bCls;
-  const all = Object.values(invDB()).filter(x => slotOf(x) === slotKind(k) && (cl === '全部' || !x.cls || x.cls === cl) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
+  const isCat = x => x.eq && x.eq.c === '觸媒', kind = slotKind(k);
+  const clsOf = x => x.cls || ((x.stats.map(s => s.join(' ')).join(' ').match(/職業\s*(戰士|刺客|弓箭手|法師|薩滿)/) || [])[1] || '');
+  const all = Object.values(invDB()).filter(x => (slotOf(x) === kind || kind === 'off' && isCat(x)) && (cl === '全部' || !clsOf(x) || clsOf(x) === cl || isCat(x) && (cl === '法師' || cl === '薩滿')) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
   all.sort((a, b) => (b.lv || 0) - (a.lv || 0) || a.n.localeCompare(b.n, 'zh-Hant'));
   return `<div class="bp-ov" data-bclose="1"><div class="bp" role="dialog" aria-label="選擇${t}"><div class="bp-h"><b>選擇${t}</b><span class="mini">${all.length} 件</span><button class="x" data-bclose="1" aria-label="關閉">×</button></div>
     <input id="bpq" type="search" placeholder="搜尋名稱或數值，例如：暴擊、迷霧" value="${esc(q)}" autocomplete="off">
@@ -1827,7 +1830,7 @@ async function openPin3d(f, targets, title) {   // targets: [{n, X, Z, c}]
 const ptsTargets = idx => idx.map(i => { const [X, , Z] = EO[i].xyz.split(',').map(Number); return {n: EO[i].n, X, Z, c: CAT_COLOR[EO[i].c]}; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePin(); gsClose(); }
   if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); gsOpen(); } });
-document.addEventListener('input', e => { if (e.target.id === 'gsq') gsRender(); });
+document.addEventListener('input', e => { if (e.isComposing) return; if (e.target.id === 'gsq') gsRender(); });
 setTimeout(() => initTower(), 600);
 
 // ===== 第 1 層 3D 地形（Distant Horizons 高度 + 俯視圖材質） =====
