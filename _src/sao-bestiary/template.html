@@ -581,6 +581,7 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .bp-i{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px;font:inherit;color:inherit;cursor:pointer}
 .bp-i:hover{background:var(--g50)}.bp-i.on{background:var(--g100)}.bp-i small{display:block;color:var(--n500);font-size:13px}.bp-i.un{color:var(--k700)}
 .bp-ic{width:36px;height:36px;flex:none;display:grid;place-items:center}
+.bp-warn{margin:0 16px 8px;padding:8px 10px;border-radius:8px;background:var(--y50);color:var(--y700)}.bs-lock{opacity:.6;background:var(--g50)}
 .bshare-btns{display:inline-flex;gap:6px;flex-wrap:wrap}.bshare-btns button{border:1px solid var(--sao-line);background:#fff;color:var(--g800);font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:8px;cursor:pointer}
 .bsh{padding:0 16px 16px;overflow:auto}.bsh h4{margin:14px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--n500)}
 .bcode{display:block;font:700 18px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;background:var(--g50);border:1px dashed var(--g300);border-radius:10px;padding:10px 12px;word-break:break-all;user-select:all}
@@ -1322,7 +1323,9 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-bslo
   if (d.bsend) { if (!state.bBlob) { toast('圖片還在產生，等一下再按'); return; } const f = new File([state.bBlob], '配裝.png', {type: 'image/png'}), c = buildCode();
     const data = navigator.canShare && navigator.canShare({files: [f]}) ? {files: [f], text: '我的配裝代碼：' + c + '\n' + buildLink(c)} : {text: '我的配裝代碼：' + c, url: buildLink(c)}; navigator.share(data).catch(() => {}); return; }
   if (d.bslot) { state.bPick = d.bslot; state.bq = ''; render(); const el = $('#bpq'); if (el && innerWidth > 700) el.focus(); }
-  else if (d.bequip !== undefined) { if (d.bequip) state.build[state.bPick] = d.bequip; else delete state.build[state.bPick]; state.bPick = null; saveBuild(); render(); }
+  else if (d.bequip !== undefined) { const db = invDB(), k = state.bPick; let note = '';
+    if (d.bequip) { if (k === 'off' && isTwoH(db[state.build.main])) { note = `主手「${state.build.main}」是雙手武器，已卸下`; delete state.build.main; } state.build[k] = d.bequip; } else delete state.build[k];
+    note = [note, ...fixBuild(state.build)].filter(Boolean).join('；'); state.bPick = null; saveBuild(); render(); if (note) toast(note); }
   else if (d.bclose && (e.target === t || t.classList.contains('x'))) { state.bPick = null; state.bShare = null; render(); }
   else if (d.bcls) { state.bCls = d.bcls; render(); }
   else if (d.bclear) { state.build = {}; saveBuild(); render(); } });
@@ -1502,6 +1505,14 @@ const BSLOTS = [['main', '主手武器'], ['gloves', '手套'], ['art1', '神器
 const BCOLS = [['gloves', 'art1', 'art2', 'art3'], ['head', 'chest', 'legs', 'feet', 'off'], ['amulet', 'bracelet', 'ring1', 'ring2']];
 const slotKind = k => k.replace(/\d$/, '').replace(/^art$/, 'artifact');
 const BSLOT_ZH = {'頭盔': 'head', '胸甲': 'chest', '護腿': 'legs', '靴子': 'feet'};
+const isCatX = x => !!(x && x.eq && x.eq.c === '觸媒');   // 觸媒只有放副手才有效
+const isTwoH = x => !!(x && x.eq && x.eq.two);            // 雙手武器：副手不能放東西
+function fixBuild(b) {   // 規則：觸媒不能放主手；主手是雙手武器時清掉副手
+  const db = invDB(), msg = [];
+  if (isCatX(db[b.main])) { if (!b.off) { b.off = b.main; msg.push(`「${b.main}」是觸媒，已移到副手`); } else msg.push(`「${b.main}」是觸媒，只能放副手，已從主手拿掉`); delete b.main; }
+  if (isTwoH(db[b.main]) && b.off) { msg.push(`「${b.main}」是雙手武器，副手「${b.off}」已卸下`); delete b.off; }
+  return msg;
+}
 state.build = (() => { try { return JSON.parse(localStorage.getItem('sao-build') || '{}'); } catch (e) { return {}; } })();
 if (state.build.ring) { state.build.ring1 = state.build.ring; delete state.build.ring; } if (state.build.artifact) { state.build.art1 = state.build.artifact; delete state.build.artifact; }
 const saveBuild = () => { try { localStorage.setItem('sao-build', JSON.stringify(state.build)); } catch (e) {} };
@@ -1558,8 +1569,10 @@ function buildCalc() {
 }
 const fmtN = (n, u) => { const v = Math.round(n * 1000) / 1000; return (v > 0 ? '+' : '') + v + (u === '%' ? '%' : u); };
 function renderBuild() {
+  if (!state._bFixed) { state._bFixed = 1; const fx = fixBuild(state.build); if (fx.length) { saveBuild(); setTimeout(() => toast(fx.join('；')), 300); } }
   const db = invDB(), C = buildCalc();
   const slot = ([k, t]) => { const x = db[state.build[k]];
+    if (k === 'off' && !x && isTwoH(db[state.build.main])) return `<button class="bs bs-lock" data-bslot="${k}"><span class="bs-ic"><i class="sp qm">🔒</i></span><span class="bs-t"><small>${t}</small><b class="bs-e">雙手武器，不能放副手</b></span></button>`;
     return `<button class="bs ${x ? 'has' : ''}" data-bslot="${k}"><span class="bs-ic">${x ? ICON_HTML(x.n) : '<i class="sp qm">＋</i>'}</span><span class="bs-t"><small>${t}</small>${x ? `<b>${esc(x.n)}</b><span class="bs-m">${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` Lv.${x.lv}` : ''}</span>` : `<b class="bs-e">選擇${t}</b>`}</span></button>`; };
   const groups = STAT_GROUPS.map(([g, re]) => [g, Object.values(C.tot).filter(s => re.test(s.name) && !STAT_GROUPS.slice(0, STAT_GROUPS.findIndex(x => x[0] === g)).some(([, r]) => r.test(s.name)))]).filter(([, a]) => a.length);
   const sum = `<aside class="card bsum"><h3>整套數值</h3>
@@ -1575,11 +1588,12 @@ function buildPicker() {
   const k = state.bPick, t = BSLOTS.find(s => s[0] === k)[1], q = (state.bq || '').trim(), cl = state.bCls;
   const isCat = x => x.eq && x.eq.c === '觸媒', kind = slotKind(k);
   const clsOf = x => x.cls || ((x.stats.map(s => s.join(' ')).join(' ').match(/職業\s*(戰士|刺客|弓箭手|法師|薩滿)/) || [])[1] || '');
-  const all = Object.values(invDB()).filter(x => (slotOf(x) === kind || kind === 'off' && isCat(x)) && (cl === '全部' || !clsOf(x) || clsOf(x) === cl || isCat(x) && (cl === '法師' || cl === '薩滿')) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
+  const all = Object.values(invDB()).filter(x => (slotOf(x) === kind && !(kind === 'main' && isCat(x)) || kind === 'off' && isCat(x)) && (cl === '全部' || !clsOf(x) || clsOf(x) === cl || isCat(x) && (cl === '法師' || cl === '薩滿')) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
   all.sort((a, b) => (b.lv || 0) - (a.lv || 0) || a.n.localeCompare(b.n, 'zh-Hant'));
   return `<div class="bp-ov" data-bclose="1"><div class="bp" role="dialog" aria-label="選擇${t}"><div class="bp-h"><b>選擇${t}</b><span class="mini">${all.length} 件</span><button class="x" data-bclose="1" aria-label="關閉">×</button></div>
+    ${k === 'off' && isTwoH(invDB()[state.build.main]) ? `<p class="mini bp-warn">主手的「${esc(state.build.main)}」是雙手武器，放副手會自動卸下主手。</p>` : ''}${k === 'main' ? '<p class="mini bp-warn">觸媒只有放副手才有效，所以不會出現在主手清單。標「雙手」的武器，副手不能再放東西。</p>' : ''}
     <input id="bpq" type="search" placeholder="搜尋名稱或數值，例如：暴擊、迷霧" value="${esc(q)}" autocomplete="off">
-    <div class="bp-l">${state.build[k] ? `<button class="bp-i un" data-bequip=""><span class="bp-ic">✕</span><span><b>卸下${t}</b></span></button>` : ''}${all.slice(0, 200).map(x => `<button class="bp-i ${state.build[k] === x.n ? 'on' : ''}" data-bequip="${esc(x.n)}"><span class="bp-ic">${ICON_HTML(x.n)}</span><span><b>${esc(x.n)}</b> ${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` <span class="mini">Lv.${x.lv}</span>` : ''}${x.cls ? ` <span class="mini">${esc(x.cls)}</span>` : ''}<small>${esc(x.stats.slice(0, 5).map(([a, b]) => b ? `${a} ${b}` : a).join('、'))}</small></span></button>`).join('') || '<p class="mini" style="padding:12px">沒有符合的裝備</p>'}</div></div></div>`;
+    <div class="bp-l">${state.build[k] ? `<button class="bp-i un" data-bequip=""><span class="bp-ic">✕</span><span><b>卸下${t}</b></span></button>` : ''}${all.slice(0, 200).map(x => `<button class="bp-i ${state.build[k] === x.n ? 'on' : ''}" data-bequip="${esc(x.n)}"><span class="bp-ic">${ICON_HTML(x.n)}</span><span><b>${esc(x.n)}</b> ${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` <span class="mini">Lv.${x.lv}</span>` : ''}${x.cls ? ` <span class="mini">${esc(x.cls)}</span>` : ''}${isTwoH(x) ? ' <span class="mini"><b>雙手</b></span>' : ''}<small>${esc(x.stats.slice(0, 5).map(([a, b]) => b ? `${a} ${b}` : a).join('、'))}</small></span></button>`).join('') || '<p class="mini" style="padding:12px">沒有符合的裝備</p>'}</div></div></div>`;
 }
 
 // ---------- 配裝分享：代碼、連結、圖片（GitHub Pages 沒有伺服器，代碼直接把整套裝備編進去） ----------
@@ -1606,7 +1620,7 @@ function applyBuildCode(raw) {
   const r = decodeBuild(raw);
   if (!Object.keys(r.build).length) { toast('看不懂這組代碼，請確認有沒有貼完整'); return false; }
   if (Object.keys(state.build).length && buildCode() !== buildCode(r.build)) try { localStorage.setItem('sao-build-prev', JSON.stringify(state.build)); } catch (e) {}
-  state.build = r.build; saveBuild(); state.bShare = null;
+  state.build = r.build; const fx = fixBuild(state.build); saveBuild(); state.bShare = null; if (fx.length) setTimeout(() => toast(fx.join('；')), 2300);
   toast(`已套用配裝（${Object.keys(r.build).length} 件）${r.miss ? `，有 ${r.miss} 件網站上找不到` : ''}`); return true;
 }
 const prevBuild = () => { try { return JSON.parse(localStorage.getItem('sao-build-prev') || 'null'); } catch (e) { return null; } };
