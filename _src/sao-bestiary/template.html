@@ -581,6 +581,13 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .bp-i{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px;font:inherit;color:inherit;cursor:pointer}
 .bp-i:hover{background:var(--g50)}.bp-i.on{background:var(--g100)}.bp-i small{display:block;color:var(--n500);font-size:13px}.bp-i.un{color:var(--k700)}
 .bp-ic{width:36px;height:36px;flex:none;display:grid;place-items:center}
+.bshare-btns{display:inline-flex;gap:6px;flex-wrap:wrap}.bshare-btns button{border:1px solid var(--sao-line);background:#fff;color:var(--g800);font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:8px;cursor:pointer}
+.bsh{padding:0 16px 16px;overflow:auto}.bsh h4{margin:14px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--n500)}
+.bcode{display:block;font:700 18px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;background:var(--g50);border:1px dashed var(--g300);border-radius:10px;padding:10px 12px;word-break:break-all;user-select:all}
+.bsh-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.bsh-row button,.bsh-row a{flex:1 1 auto;text-align:center;border:0;background:var(--g600);color:#fff;font:inherit;font-weight:700;padding:10px 12px;border-radius:10px;cursor:pointer;text-decoration:none}
+.bsh-row .sec{background:#fff;color:var(--g800);box-shadow:inset 0 0 0 1px var(--sao-line)}
+#bimg{display:block;width:100%;border-radius:10px;box-shadow:inset 0 0 0 1px var(--g200);background:var(--g50);min-height:120px}
+#bcin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:0;border-radius:10px;background:var(--g50);box-shadow:inset 0 0 0 1px var(--g200)}
 @media (max-width:900px){.bgrid{grid-template-columns:1fr}.bsum{position:static}.bp-ov{place-items:end center;padding:0}.bp{border-radius:18px 18px 0 0;max-height:85vh}}
 
 @media (max-width:600px){.bcols{gap:6px}.bcol{gap:6px}.bs{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:4px;min-height:96px}.bs-t{align-items:center;max-width:100%}.bs-t b{font-size:12px;max-width:100%}.bs-t small{font-size:11px}.bs-ic{width:36px;height:36px}.bs-m{font-size:11px}}
@@ -1272,12 +1279,14 @@ function renderHead() {
 }
 function render() {
   if (location.hash === '#list') { history.replaceState(null, '', '#home'); dockToggle(true); }
+  if (/^#build\//.test(location.hash)) { const c = location.hash.slice(7); history.replaceState(null, '', '#build'); applyBuildCode('#build/' + c); }
   const r = route();
   if (r !== lastRoute) { lastRoute = r; renderHead(); window.scrollTo(0, 0); }
   state.q = state.qs[r] || '';
   $('#main').innerHTML = r === 'home' ? renderHome() : r === 'news' ? renderNews() : r === 'search' ? renderItem() : r === 'mobs' ? renderMob() : r === 'equip' ? (state.icat = state.icat || '武器', renderInv())
     : r === 'craft' ? renderCraft() : r === 'items' ? renderInv() : r === 'item' ? renderItem1() : r === 'guild' ? renderGuild() : r === 'bosses' ? renderBosses() : r === 'classes' ? renderClasses() : r === 'dungeons' ? renderDungeons() : r === 'quests' ? renderQuest() : r === 'map' ? renderMap() : r === 'places' ? renderPlaces() : r === 'build' ? renderBuild() : renderList();
   const t3 = document.getElementById('t3d'); if (t3) mountTerrain(t3);
+  const bimg = document.getElementById('bimg'); if (bimg) fillBuildImg(bimg);
   renderDock();
   if (state.newsOpen && r === 'news') { const el = document.getElementById(state.newsOpen); if (el) el.scrollIntoView({block: 'center'}); }
 }
@@ -1303,12 +1312,21 @@ document.addEventListener('click', e => {
 document.addEventListener('compositionend', e => { if (['pq', 'bpq', 'gsq'].includes(e.target.id)) e.target.dispatchEvent(new Event('input', {bubbles: true})); });
 document.addEventListener('input', e => { if (e.isComposing) return; if (e.target.id === 'pq') { state.qs[route()] = e.target.value; render(); }
   if (e.target.id === 'bpq') { state.bq = e.target.value; const pos = e.target.selectionStart; render(); const el = $('#bpq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
-document.addEventListener('click', e => { const t = e.target.closest('[data-bslot],[data-bequip],[data-bclose],[data-bclear],[data-bcls]'); if (!t) return; const d = t.dataset;
+document.addEventListener('click', e => { const t = e.target.closest('[data-bslot],[data-bequip],[data-bclose],[data-bclear],[data-bcls],[data-bshare],[data-bcopy],[data-bapply],[data-bundo],[data-bdl],[data-bsend]'); if (!t) return; const d = t.dataset;
+  const copy = (v, ok) => { try { navigator.clipboard.writeText(v).then(() => toast(ok), () => toast(v)); } catch (err) { toast(v); } };
+  if (d.bshare) { if (d.bshare === 'out' && !Object.keys(state.build).length) { toast('先放裝備，才能分享喔'); return; } state.bShare = d.bshare; render(); if (d.bshare === 'in') { const el = $('#bcin'); if (el) el.focus(); } return; }
+  if (d.bcopy) { const c = buildCode(); copy(d.bcopy === 'link' ? buildLink(c) : c, d.bcopy === 'link' ? '已複製配裝連結' : '已複製配裝代碼'); return; }
+  if (d.bapply) { if (applyBuildCode(($('#bcin') || {}).value)) render(); return; }
+  if (d.bundo) { const pv = prevBuild(); if (pv) { try { localStorage.setItem('sao-build-prev', JSON.stringify(state.build)); } catch (err) {} state.build = pv; saveBuild(); state.bShare = null; render(); toast('已換回上一套配裝'); } return; }
+  if (d.bdl) { if (!_bImgURL) { toast('圖片還在產生，等一下再按'); return; } const a = document.createElement('a'); a.href = _bImgURL; a.download = '配裝-' + buildCode().slice(0, 11) + '.png'; document.body.appendChild(a); a.click(); a.remove(); return; }
+  if (d.bsend) { if (!state.bBlob) { toast('圖片還在產生，等一下再按'); return; } const f = new File([state.bBlob], '配裝.png', {type: 'image/png'}), c = buildCode();
+    const data = navigator.canShare && navigator.canShare({files: [f]}) ? {files: [f], text: '我的配裝代碼：' + c + '\n' + buildLink(c)} : {text: '我的配裝代碼：' + c, url: buildLink(c)}; navigator.share(data).catch(() => {}); return; }
   if (d.bslot) { state.bPick = d.bslot; state.bq = ''; render(); const el = $('#bpq'); if (el && innerWidth > 700) el.focus(); }
   else if (d.bequip !== undefined) { if (d.bequip) state.build[state.bPick] = d.bequip; else delete state.build[state.bPick]; state.bPick = null; saveBuild(); render(); }
-  else if (d.bclose && (e.target === t || t.classList.contains('x'))) { state.bPick = null; render(); }
+  else if (d.bclose && (e.target === t || t.classList.contains('x'))) { state.bPick = null; state.bShare = null; render(); }
   else if (d.bcls) { state.bCls = d.bcls; render(); }
   else if (d.bclear) { state.build = {}; saveBuild(); render(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'bcin') { if (applyBuildCode(e.target.value)) render(); } });
 document.addEventListener('submit', e => { if (e.target.id === 'homeform') { e.preventDefault(); go('search', $('#hq').value.trim()); } });
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
@@ -1550,8 +1568,8 @@ function renderBuild() {
     ${C.sets.length ? `<h4>套裝效果</h4>${C.sets.map(S => `<div class="bset"><b>${esc(S.n)}</b> <span class="mini">${S.have} 件</span>${S.tiers.map(t => `<div class="bt ${t.on ? 'on' : ''}">[${t.k}] ${esc(t.t)}</div>`).join('')}</div>`).join('')}` : ''}
     ${C.lv || Object.keys(C.req).length || C.cls.length ? `<h4>需求</h4><p class="breq">${C.lv ? `等級 ${C.lv}` : ''}${C.cls.length ? ` · 職業：${C.cls.map(esc).join('、')}${C.cls.length > 1 ? ' <span class="warn">（職業不一樣，不能同時穿）</span>' : ''}` : ''}${Object.entries(C.req).map(([k, v]) => ` · ${esc(k)} ${v}`).join('')}</p>` : ''}
     <p class="mini">數值直接相加；遊戲裡實際怎麼算（例如百分比怎麼疊）可能不同。滑鼠停在數值上看來源。</p></aside>`;
-  return `<div class="seg-row"><span class="seg-label">職業</span><div class="seg">${['全部', '戰士', '刺客', '弓箭手', '法師', '薩滿'].map(v => `<button data-bcls="${v}" class="${state.bCls === v ? 'on' : ''}">${v}</button>`).join('')}</div><span class="count"><button class="btn-ghost" data-bclear="1">清空配裝</button></span></div>
-    <div class="bgrid"><section><div class="bmain">${slot(BSLOTS[0])}</div><div class="bcols">${BCOLS.map(col => `<div class="bcol">${col.map(k => slot(BSLOTS.find(x => x[0] === k))).join('')}</div>`).join('')}</div></section>${sum}</div>${state.bPick ? buildPicker() : ''}`;
+  return `<div class="seg-row"><span class="seg-label">職業</span><div class="seg">${['全部', '戰士', '刺客', '弓箭手', '法師', '薩滿'].map(v => `<button data-bcls="${v}" class="${state.bCls === v ? 'on' : ''}">${v}</button>`).join('')}</div><span class="count"><span class="bshare-btns"><button data-bshare="out">📤 分享／匯出</button><button data-bshare="in">📥 輸入代碼</button></span><button class="btn-ghost" data-bclear="1">清空配裝</button></span></div>
+    <div class="bgrid"><section><div class="bmain">${slot(BSLOTS[0])}</div><div class="bcols">${BCOLS.map(col => `<div class="bcol">${col.map(k => slot(BSLOTS.find(x => x[0] === k))).join('')}</div>`).join('')}</div></section>${sum}</div>${state.bPick ? buildPicker() : ''}${state.bShare ? buildShareBox() : ''}`;
 }
 function buildPicker() {
   const k = state.bPick, t = BSLOTS.find(s => s[0] === k)[1], q = (state.bq || '').trim(), cl = state.bCls;
@@ -1563,6 +1581,111 @@ function buildPicker() {
     <input id="bpq" type="search" placeholder="搜尋名稱或數值，例如：暴擊、迷霧" value="${esc(q)}" autocomplete="off">
     <div class="bp-l">${state.build[k] ? `<button class="bp-i un" data-bequip=""><span class="bp-ic">✕</span><span><b>卸下${t}</b></span></button>` : ''}${all.slice(0, 200).map(x => `<button class="bp-i ${state.build[k] === x.n ? 'on' : ''}" data-bequip="${esc(x.n)}"><span class="bp-ic">${ICON_HTML(x.n)}</span><span><b>${esc(x.n)}</b> ${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` <span class="mini">Lv.${x.lv}</span>` : ''}${x.cls ? ` <span class="mini">${esc(x.cls)}</span>` : ''}<small>${esc(x.stats.slice(0, 5).map(([a, b]) => b ? `${a} ${b}` : a).join('、'))}</small></span></button>`).join('') || '<p class="mini" style="padding:12px">沒有符合的裝備</p>'}</div></div></div>`;
 }
+
+// ---------- 配裝分享：代碼、連結、圖片（GitHub Pages 沒有伺服器，代碼直接把整套裝備編進去） ----------
+// 代碼：每件裝備 5 碼＝欄位字母（a＝主手 … n＝戒指 2）＋裝備名稱的 4 碼雜湊；例：a3k9z-f0x1q
+const B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+const bHash = n => { let h = 2166136261; for (const ch of n) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } h %= 36 ** 4; let s = ''; for (let i = 0; i < 4; i++) { s = B36[h % 36] + s; h = Math.floor(h / 36); } return s; };
+let _bH = null;
+const bHashMap = () => { if (_bH) return _bH; _bH = {}; Object.values(invDB()).filter(x => slotOf(x)).forEach(x => (_bH[bHash(x.n)] ||= []).push(x)); return _bH; };
+const buildCode = (b = state.build) => BSLOTS.map(([k], i) => b[k] ? B36[i + 10] + bHash(b[k]) : '').filter(Boolean).join('-');
+const buildLink = c => location.origin + location.pathname + '#build/' + c;
+function decodeBuild(raw) {
+  let s = String(raw || '').trim(); const m = s.match(/#build\/([^\s]+)/); if (m) s = decodeURIComponent(m[1]);
+  s = s.toLowerCase().replace(/[^0-9a-z]/g, ''); const out = {}; let miss = 0;
+  for (let i = 0; i + 5 <= s.length; i += 5) {
+    const si = B36.indexOf(s[i]) - 10, slot = BSLOTS[si]; if (!slot) { miss++; continue; }
+    const k = slot[0], kind = slotKind(k), c = bHashMap()[s.slice(i + 1, i + 5)] || [];
+    const x = c.find(x => slotOf(x) === kind || kind === 'off' && x.eq && x.eq.c === '觸媒') || c[0];
+    if (x) out[k] = x.n; else miss++;
+  }
+  if (s.length % 5) miss++;
+  return {build: out, miss};
+}
+function applyBuildCode(raw) {
+  const r = decodeBuild(raw);
+  if (!Object.keys(r.build).length) { toast('看不懂這組代碼，請確認有沒有貼完整'); return false; }
+  if (Object.keys(state.build).length && buildCode() !== buildCode(r.build)) try { localStorage.setItem('sao-build-prev', JSON.stringify(state.build)); } catch (e) {}
+  state.build = r.build; saveBuild(); state.bShare = null;
+  toast(`已套用配裝（${Object.keys(r.build).length} 件）${r.miss ? `，有 ${r.miss} 件網站上找不到` : ''}`); return true;
+}
+const prevBuild = () => { try { return JSON.parse(localStorage.getItem('sao-build-prev') || 'null'); } catch (e) { return null; } };
+function buildShareBox() {
+  const out = state.bShare === 'out', c = buildCode(), pv = prevBuild();
+  return `<div class="bp-ov" data-bclose="1"><div class="bp" role="dialog" aria-label="${out ? '分享配裝' : '輸入配裝代碼'}"><div class="bp-h"><b>${out ? '分享／匯出配裝' : '輸入別人的配裝代碼'}</b><button class="x" data-bclose="1" aria-label="關閉">×</button></div><div class="bsh">
+  ${out ? `<h4>配裝代碼</h4><code class="bcode">${esc(c)}</code>
+    <div class="bsh-row"><button data-bcopy="code">複製代碼</button><button class="sec" data-bcopy="link">複製連結</button></div>
+    <p class="mini">朋友在配裝頁按「📥 輸入代碼」貼上，或直接點連結，就會跳出同一套。</p>
+    <h4>配裝圖片</h4><img id="bimg" alt="配裝圖片（產生中…）">
+    <div class="bsh-row"><button data-bdl="1">下載圖片</button>${navigator.share ? '<button class="sec" data-bsend="1">分享圖片</button>' : ''}</div>
+    <p class="mini">手機也可以長按圖片儲存。</p>`
+  : `<h4>貼上代碼或連結</h4><input id="bcin" type="text" placeholder="例如 a3k9z-f0x1q-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="bsh-row"><button data-bapply="1">套用這套配裝</button></div>
+    <p class="mini">會取代你現在的配裝；舊的會先幫你存起來。</p>
+    ${pv ? `<div class="bsh-row"><button class="sec" data-bundo="1">↩ 換回上一套配裝（${Object.keys(pv).length} 件）</button></div>` : ''}`}
+  </div></div></div>`;
+}
+// 配裝圖片：用 canvas 畫，圖示從 atlas.png 切
+let _atlasImg = null;
+const atlasImg = () => _atlasImg ||= new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'atlas.png'; });
+const iconIdx = n => { const o = iconOf(n), b = n.replace(/\s*×\s*\d+$/, ''); const f = o ? o + '.png' : ICON_MAP[n] || ICON_MAP[b]; return f !== undefined ? ATLAS.k[f] : undefined; };
+const RAR_C = {'普通': ['#eceff1', '#55606b'], '罕見': ['#e3f3e8', '#2e7d4f'], '稀有': ['#dcf1f3', '#17606b'], '史詩': ['#f1e6f8', '#7b3fa8'], '傳說': ['#fff3d6', '#9a6200'], '神話': ['#fde4e1', '#b3261e'], '季節限定': ['#fde8f3', '#a3306e']};
+async function buildImage() {
+  const db = invDB(), C = buildCalc(), code = buildCode(), W = 1080, P = 44, FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif';
+  let atlas = null; try { atlas = await atlasImg(); } catch (e) {}
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = 4200; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+  const rr = (x, y, w, h, r, fill, stroke) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = 2; g.stroke(); } };
+  const txt = (s, x, y, size, color, weight = 400, align = 'left') => { g.font = `${weight} ${size}px ${FONT}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); };
+  const fit = (s, w, size, weight) => { g.font = `${weight} ${size}px ${FONT}`; if (g.measureText(s).width <= w) return s; while (s.length > 1 && g.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+  const wrap = (s, w, size, weight = 400) => { g.font = `${weight} ${size}px ${FONT}`; const lines = []; let cur = ''; for (const ch of s) { if (g.measureText(cur + ch).width > w && cur) { lines.push(cur); cur = ch; } else cur += ch; } if (cur) lines.push(cur); return lines; };
+  const icon = (n, x, y, s) => { const i = iconIdx(n); if (atlas && i !== undefined) g.drawImage(atlas, (i % ATLAS.C) * 32, Math.floor(i / ATLAS.C) * 32, 32, 32, x, y, s, s); else txt('?', x + s / 2, y + s * .7, s * .6, '#9aa5b1', 700, 'center'); };
+  // 背景＋標題
+  const bg = g.createLinearGradient(0, 0, 0, 900); bg.addColorStop(0, '#9fd0f2'); bg.addColorStop(1, '#f3f9fd'); g.fillStyle = bg; g.fillRect(0, 0, W, cv.height);
+  txt('SWORD ART ONLINE · AINCRAD', P, 62, 20, '#3d6f94', 700); txt('配裝', P, 122, 54, '#1d2b3a', 900);
+  const lvTxt = [C.lv ? `等級 ${C.lv}` : '', C.cls.length ? C.cls.join('、') : ''].filter(Boolean).join(' · '); if (lvTxt) txt(lvTxt, W - P, 122, 26, '#1d2b3a', 700, 'right');
+  g.fillStyle = '#f39a1e'; g.fillRect(P, 142, 120, 5);
+  // 裝備欄：兩欄 × 7 列
+  let y = 176; const cw = (W - P * 2 - 20) / 2, ch = 92;
+  BSLOTS.forEach(([k, label], i) => { const x0 = P + (i % 2) * (cw + 20), y0 = y + Math.floor(i / 2) * (ch + 12), it = db[state.build[k]];
+    rr(x0, y0, cw, ch, 14, '#ffffff', it ? '#8cc4ea' : '#d6e2ec'); rr(x0 + 12, y0 + 12, 68, 68, 10, '#eef5fb');
+    if (it) icon(it.n, x0 + 14, y0 + 14, 64);
+    txt(label, x0 + 94, y0 + 30, 18, '#6b7a89', 700);
+    if (it) { txt(fit(it.n, cw - 106, 28, 800), x0 + 94, y0 + 60, 28, '#1d2b3a', 800);
+      let mx = x0 + 94; if (it.rar) { const [bgc, fg] = RAR_C[it.rar] || RAR_C['普通']; g.font = `700 16px ${FONT}`; const w = g.measureText(it.rar).width + 14; rr(mx, y0 + 66, w, 22, 6, bgc); txt(it.rar, mx + 7, y0 + 83, 16, fg, 700); mx += w + 8; }
+      if (it.lv) txt('Lv.' + it.lv, mx, y0 + 83, 16, '#6b7a89', 700);
+    } else txt('—', x0 + 94, y0 + 66, 26, '#b4c0cc', 700);
+  });
+  y += 7 * (ch + 12) + 16;
+  // 數值
+  const groups = STAT_GROUPS.map(([gn, re]) => [gn, Object.values(C.tot).filter(s => re.test(s.name) && !STAT_GROUPS.slice(0, STAT_GROUPS.findIndex(x => x[0] === gn)).some(([, r]) => r.test(s.name)))]).filter(([, a]) => a.length);
+  const rows = []; if (C.weapon) rows.push(['h', '武器']), rows.push(['r', '傷害', C.weapon['傷害'] || '—']), C.weapon['攻擊速度'] && rows.push(['r', '攻擊速度', C.weapon['攻擊速度']]);
+  groups.forEach(([gn, a]) => { rows.push(['h', gn]); a.sort((p, q) => p.name.localeCompare(q.name, 'zh-Hant')).forEach(s => rows.push(['r', s.name, fmtN(s.num, s.unit)])); });
+  if (rows.length) {
+    const half = Math.ceil(rows.length / 2); let cut = half; if (rows[cut - 1] && rows[cut - 1][0] === 'h') cut--;
+    const cols = [rows.slice(0, cut), rows.slice(cut)], hgt = Math.max(...cols.map(c => c.reduce((s, r) => s + (r[0] === 'h' ? 46 : 38), 0)));
+    rr(P, y, W - P * 2, hgt + 80, 16, 'rgba(255,255,255,.92)', '#d6e2ec'); txt('整套數值', P + 24, y + 46, 30, '#1d2b3a', 900);
+    cols.forEach((c, ci) => { let yy = y + 72; const x0 = P + 24 + ci * ((W - P * 2) / 2), w = (W - P * 2) / 2 - 48;
+      c.forEach(r => { if (r[0] === 'h') { txt(r[1], x0, yy + 30, 18, '#3d6f94', 800); yy += 46; } else { txt(fit(r[1], w - 120, 22, 500), x0, yy + 26, 22, '#1d2b3a', 500); txt(r[2], x0 + w, yy + 26, 22, '#c26a00', 800, 'right'); yy += 38; } }); });
+    y += hgt + 100;
+  }
+  // 套裝效果
+  if (C.sets.length) {
+    const lines = []; C.sets.forEach(S => { lines.push(['s', `${S.n}（${S.have} 件）`]); S.tiers.forEach(t => wrap(`[${t.k}] ${t.t}`, W - P * 2 - 72, 20).forEach((l, j) => lines.push([t.on ? 'on' : 'off', l]))); });
+    const hgt = lines.length * 32 + 70; rr(P, y, W - P * 2, hgt, 16, 'rgba(255,255,255,.92)', '#d6e2ec'); txt('套裝效果', P + 24, y + 44, 26, '#1d2b3a', 900);
+    let yy = y + 80; lines.forEach(([kd, l]) => { txt(l, P + (kd === 's' ? 24 : 40), yy, kd === 's' ? 22 : 20, kd === 's' ? '#1d2b3a' : kd === 'on' ? '#1f7a4d' : '#9aa5b1', kd === 'off' ? 400 : 700); yy += 32; });
+    y += hgt + 20;
+  }
+  // 代碼
+  const MONO = 'ui-monospace,Consolas,Menlo,monospace'; g.font = `800 24px ${MONO}`; const cl = []; let cur = '';
+  (code || '（空的）').split('-').forEach(part => { const nx = cur ? cur + '-' + part : part; if (g.measureText(nx).width > W - P * 2 - 48 && cur) { cl.push(cur + '-'); cur = part; } else cur = nx; }); cl.push(cur);
+  const bh = 92 + cl.length * 34; rr(P, y, W - P * 2, bh, 16, '#1d2b3a'); txt('配裝代碼', P + 24, y + 38, 18, '#9fd0f2', 700);
+  cl.forEach((l, j) => { g.font = `800 24px ${MONO}`; g.fillStyle = '#ffffff'; g.textAlign = 'left'; g.fillText(l, P + 24, y + 74 + j * 34); });
+  txt('ooproviceoo.github.io/sao-bestiary  →  配裝 → 📥 輸入代碼', P + 24, y + bh - 18, 18, '#c8dcea', 500);
+  y += bh + P;
+  const out = document.createElement('canvas'); out.width = W; out.height = y; out.getContext('2d').drawImage(cv, 0, 0); return out;
+}
+let _bImgURL = null;
+async function fillBuildImg(img) { try { const cv = await buildImage(); const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (_bImgURL) URL.revokeObjectURL(_bImgURL); _bImgURL = URL.createObjectURL(blob); state.bBlob = blob; img.src = _bImgURL; } catch (e) { img.alt = '圖片產生失敗：' + e.message; } }
 
 // ---------- 浮動清單 ----------
 let _shopRec = null;
