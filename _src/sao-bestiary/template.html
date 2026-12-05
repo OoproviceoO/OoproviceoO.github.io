@@ -1597,16 +1597,38 @@ function buildPicker() {
 }
 
 // ---------- 配裝分享：代碼、連結、圖片（GitHub Pages 沒有伺服器，代碼直接把整套裝備編進去） ----------
-// 代碼：每件裝備 5 碼＝欄位字母（a＝主手 … n＝戒指 2）＋裝備名稱的 4 碼雜湊；例：a3k9z-f0x1q
+// 舊代碼：每件裝備 5 碼＝欄位字母（a＝主手 … n＝戒指 2）＋裝備名稱的 4 碼雜湊；例：a3k9z-f0x1q（仍可讀）
 const B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
 const bHash = n => { let h = 2166136261; for (const ch of n) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } h %= 36 ** 4; let s = ''; for (let i = 0; i < 4; i++) { s = B36[h % 36] + s; h = Math.floor(h / 36); } return s; };
 let _bH = null;
 const bHashMap = () => { if (_bH) return _bH; _bH = {}; Object.values(invDB()).filter(x => slotOf(x)).forEach(x => (_bH[bHash(x.n)] ||= []).push(x)); return _bH; };
-const buildCode = (b = state.build) => BSLOTS.map(([k], i) => b[k] ? B36[i + 10] + bHash(b[k]) : '').filter(Boolean).join('-');
+const oldBuildCode = (b = state.build) => BSLOTS.map(([k], i) => b[k] ? B36[i + 10] + bHash(b[k]) : '').filter(Boolean).join('-');
+// 短代碼（2026/12）：每件裝備固定 2 碼編號（build_ids.json 第 n 個名稱＝n 的 36 進位，00＝空欄位），
+// 照 14 個欄位順序排，後面的空欄位省略，每 4 碼加一個「-」。完整一套約 28 碼。
+const BIDS_LIST = __BIDS__;
+let _bId = null, _bRev = null;
+const bidOf = n => { if (!_bId) { _bId = {}; _bRev = {}; BIDS_LIST.forEach((x, i) => { const id = B36[Math.floor((i + 1) / 36)] + B36[(i + 1) % 36]; _bId[x] = id; _bRev[id] = x; }); } return _bId[n]; };
+const bidName = id => (bidOf(''), _bRev[id]);
+const buildCode = (b = state.build) => {
+  const ids = BSLOTS.map(([k]) => b[k] ? bidOf(b[k]) : '00');
+  if (ids.some(x => !x)) return oldBuildCode(b);          // 有裝備還沒編號（理論上不會），退回舊的長代碼，資料不會掉
+  while (ids.length && ids[ids.length - 1] === '00') ids.pop();
+  return ids.join('').match(/.{1,4}/g)?.join('-') || '';
+};
+// 舊長代碼：每段 5 碼，第 1 碼是欄位字母 a～n 且依序遞增
+const isOldCode = s => s.length % 5 === 0 && s.length > 0 && [...Array(s.length / 5)].every((_, i, a) => { const c = B36.indexOf(s[i * 5]); return c >= 10 && c <= 23 && (i === 0 || c > B36.indexOf(s[(i - 1) * 5])); });
 const buildLink = c => location.origin + location.pathname + '#build/' + c;
 function decodeBuild(raw) {
   let s = String(raw || '').trim(); const m = s.match(/#build\/([^\s]+)/); if (m) s = decodeURIComponent(m[1]);
   s = s.toLowerCase().replace(/[^0-9a-z]/g, ''); const out = {}; let miss = 0;
+  if (!isOldCode(s)) {                                     // 新的短代碼
+    if (s.length % 2) miss++;
+    for (let i = 0; i + 2 <= s.length && i / 2 < BSLOTS.length; i += 2) {
+      const id = s.slice(i, i + 2); if (id === '00') continue;
+      const n = bidName(id); if (n && invDB()[n]) out[BSLOTS[i / 2][0]] = n; else miss++;
+    }
+    return {build: out, miss};
+  }
   for (let i = 0; i + 5 <= s.length; i += 5) {
     const si = B36.indexOf(s[i]) - 10, slot = BSLOTS[si]; if (!slot) { miss++; continue; }
     const k = slot[0], kind = slotKind(k), c = bHashMap()[s.slice(i + 1, i + 5)] || [];
@@ -1633,7 +1655,7 @@ function buildShareBox() {
     <h4>配裝圖片</h4><img id="bimg" alt="配裝圖片（產生中…）">
     <div class="bsh-row"><button data-bdl="1">下載圖片</button>${navigator.share ? '<button class="sec" data-bsend="1">分享圖片</button>' : ''}</div>
     <p class="mini">手機也可以長按圖片儲存。</p>`
-  : `<h4>貼上代碼或連結</h4><input id="bcin" type="text" placeholder="例如 a3k9z-f0x1q-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+  : `<h4>貼上代碼或連結</h4><input id="bcin" type="text" placeholder="例如 0k3f-1a00-2b…" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="bsh-row"><button data-bapply="1">套用這套配裝</button></div>
     <p class="mini">會取代你現在的配裝；舊的會先幫你存起來。</p>
     ${pv ? `<div class="bsh-row"><button class="sec" data-bundo="1">↩ 換回上一套配裝（${Object.keys(pv).length} 件）</button></div>` : ''}`}

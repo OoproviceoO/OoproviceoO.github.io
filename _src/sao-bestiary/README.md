@@ -9,7 +9,9 @@
 - `icons2.py` `icons3.py`：抓道具圖示；`icon_map.json` `atlas.json` 是圖示對照
 - `dh/dec.py` `dh/colors.py`：讀 Distant Horizons 的 DistantHorizons.sqlite 做第 1 層地形高度（height-1.png）
 
-以後要改：改 template.html 或資料 → `python3 build.py` → 把 index.html 複製到 sao-bestiary/。
+以後要改：改 template.html 或資料 → `python3 build.py` → `python3 build_ids.py` → 把 index.html 複製到 sao-bestiary/。
+
+- `build_ids.py` → `build_ids.json`：配裝短代碼的裝備編號表。有新裝備時自動加在清單最後並重新 build；**舊編號不能改順序、不能刪**，不然大家存的代碼會失效。
 
 ## 阿爾戈的攻略本（2026/11/27 加入）
 - `argo/`：從 cheng-1001.github.io/ArgoStrategyGuide 下載的資料檔（官方中文名 zhnames.js、收購價 buyback.js、世界王 bosses.js、職業 classes.js）
