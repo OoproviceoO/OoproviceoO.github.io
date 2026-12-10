@@ -127,6 +127,17 @@ for p in eo:
         k = p['n'].split('— ')[1]
         p['n'] = '神秘商人（%s）' % _OCC.get(k, k)
         if p['f'] == 3: p['note'] = (p.get('note') or '') + '。官方公告說的「神秘商人」就是這些；每天最多買 1 個、每週最多 2 個。'
+# 神祕符文工匠（玩家截圖 2026/12/10）：遊戲內叫「P3 - 符文工匠 Occultes」，三種符文都叫「神祕符文」（祕，不是秘）。
+# 網站以名稱區分物品，所以加上（暴擊）（防禦）（輔助）分開；第三種補上攻擊速度。
+_RUNE = ['神祕符文（暴擊）', '神祕符文（防禦）', '神祕符文（輔助）']
+for p in eo:
+    if p['id'] == 'p3-tiendas-fabricacion-artisan-de-runes-occultes':
+        p['n'] = '製作：神祕符文工匠'; p['o'] = 'P3 - 符文工匠 Occultes'
+        p['note'] = '製作站（遊戲內名稱：P3 - 符文工匠 Occultes）。三種在遊戲裡都叫「神祕符文」，網站加上括號分開。每個用 1 個神祕代幣＋15 col，5 秒。符文要拖曳到裝備的空符文欄位才會加屬性；每個都會 -1.5/秒 生命回復（神秘系列的代價）。拍賣場參考價（2026/12/10）：暴擊約 1.5～2 萬、防禦約 1.2～1.6 萬、輔助約 1.5～1.7 萬 col。'
+        for it, n in zip(p['items'], _RUNE):
+            it['n'] = n
+            if n.endswith('（輔助）') and not any('攻擊速度' in x for x in it['r']['stats']):
+                it['r']['stats'].insert(0, '+0.1/s 攻擊速度')
 json.dump(eo, open('/home/claude/eo_points.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # 世界王、UNIT 首領
