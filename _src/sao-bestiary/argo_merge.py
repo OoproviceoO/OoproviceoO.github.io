@@ -138,6 +138,16 @@ for p in eo:
             it['n'] = n
             if n.endswith('（輔助）') and not any('攻擊速度' in x for x in it['r']['stats']):
                 it['r']['stats'].insert(0, '+0.1/s 攻擊速度')
+# 2026/12/12 聖誕更新的平衡調整（官方更新說明）：網站有收錄的幾件先改
+def _bal(pid, item, fn):
+    for p in eo:
+        if p['id'] == pid:
+            for it in p.get('items') or []:
+                if it['n'] == item: it['r']['stats'] = fn(it['r']['stats']); it['r']['bal'] = '2026/12/12 平衡調整後'
+_bal('p3-tiendas-fabricacion-anillo-draconico-corrupto', '腐化龍族之戒',
+     lambda st: [x.replace('+10% 暴擊率', '+7.5% 暴擊率') for x in st] + [y for y in ['+10% 魔法傷害', '+3% 技能暴擊率'] if y not in st])
+_bal('p3-tiendas-fabricacion-guantes-goblin', '哥布林手套', lambda st: [x.replace('+4% 魔法傷害', '+7% 魔法傷害') for x in st])
+_bal('p3-tiendas-fabricacion-cuchillo-de-diente-de-lobo', '狼牙小刀', lambda st: [y for y in ['+5 攻擊傷害', '+0.1/s 攻擊速度'] if y not in ' '.join(st)] + st)
 json.dump(eo, open('/home/claude/eo_points.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # 世界王、UNIT 首領
