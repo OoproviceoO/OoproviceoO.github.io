@@ -646,6 +646,67 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 @media (max-width:700px){.mobgrid{grid-template-columns:1fr}.mthumb{height:170px}}
 .sp.qm{background:hsl(210 25% 88%);border-radius:4px;display:grid;place-items:center;font-style:normal;font-weight:800;color:hsl(210 20% 50%);font-size:70%;aspect-ratio:1}
 .subbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.subbar button{border:1px solid var(--sao-line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--g800)}.subbar button small{margin-left:6px;color:var(--n500)}.subbar button.on{background:var(--sao-o);border-color:var(--sao-o);color:#fff}.subbar button.on small{color:#fff}
+/* 全螢幕地圖 */
+body:has(.mf) #phead{display:none}
+body:has(.mf) .wrap{padding-top:0;padding-bottom:0}body:has(.mf) footer{display:none}
+.mf{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100dvh - 64px);min-height:480px;overflow:hidden;background:radial-gradient(circle at 50% 40%,hsl(150 25% 30%),hsl(155 30% 12%));user-select:none}
+.mvp{position:absolute;inset:0;cursor:grab;touch-action:none}.mvp.drag{cursor:grabbing}
+.mly{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.mly>img{display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:auto;-webkit-mask-image:radial-gradient(closest-side,#000 98%,transparent 100%);mask-image:radial-gradient(closest-side,#000 98%,transparent 100%);transition:filter .3s}
+.mf.ug .mly>img{filter:brightness(.38) saturate(.4)}.mf.ug .mrg{display:none}
+.mrg{position:absolute;inset:0;z-index:1;pointer-events:none}.mrg .rg{font-size:12px;pointer-events:auto}#mpins{position:absolute;inset:0;z-index:2;pointer-events:none}#mpins>*{pointer-events:auto}.mly>.mapmark{z-index:3}.mvp:not(.far) .mrg .rg{opacity:.55}
+.mk{position:absolute;width:0;height:0;border:0;padding:0;background:none;cursor:pointer;z-index:2}
+.mk i{position:absolute;left:-15px;top:-38px;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);box-shadow:0 2px 4px #0006,0 0 0 2px #fff inset;display:grid;place-items:center;transition:transform .15s}
+.mk i>*{transform:rotate(45deg)}.mk em{font-style:normal;font-size:15px;line-height:1}
+.mk img{width:24px;height:24px;object-fit:contain;border-radius:50%;background:#fff;filter:drop-shadow(0 0 1px #0008)}
+.mk span{position:absolute;left:0;top:-58px;transform:translateX(-50%) scale(.9);opacity:0;pointer-events:none;background:#fff;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;color:var(--n800,#222);white-space:nowrap;box-shadow:0 2px 6px #0004;transition:.15s}
+.mk:hover{z-index:6}.mk:hover i{transform:rotate(-45deg) scale(1.15)}.mk:hover span,.mk.sel span,.mk.hit span{opacity:1;transform:translateX(-50%) scale(1)}
+.mk.hit{z-index:4}.mk.hit i{box-shadow:0 0 0 3px #fff,0 0 0 6px hsl(345 70% 55% / .55),0 3px 8px #0008}
+.mk.sel{z-index:7}.mk.sel i{transform:rotate(-45deg) scale(1.3);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--sao-o),0 3px 8px #0008}
+.mcl{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:var(--c);color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 4px hsl(0 0% 100% / .25),0 2px 6px #0007;cursor:pointer;z-index:1;transition:transform .15s}
+.mcl.big{width:42px;height:42px;font-size:14px}.mcl:hover{transform:translate(-50%,-50%) scale(1.12)}
+.mf-tl{position:absolute;left:16px;top:16px;width:320px;max-height:calc(100% - 120px);display:flex;flex-direction:column;background:hsl(0 0% 100% / .96);border-radius:14px;box-shadow:0 8px 24px #0004,0 1px 3px #0003;z-index:10;overflow:hidden}
+.mf-s{display:flex;align-items:center;gap:8px;padding:10px 12px;color:var(--n600,#666)}
+.mf-s input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;color:var(--n900,#111)}
+.mf-s button{border:0;background:hsl(150 15% 93%);border-radius:8px;width:30px;height:30px;cursor:pointer;color:var(--n700,#444)}
+.mf-body{overflow:auto;padding:4px 12px 12px;border-top:1px solid hsl(150 10% 92%)}.mf-tl.shut .mf-body{display:none}
+.mf-s .fc,.mf-tl.shut .mf-s .fo{display:none}.mf-tl.shut .mf-s .fc{display:inline}
+.mf-cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mf-cat{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:999px;padding:6px 10px 6px 7px;background:hsl(150 12% 94%);color:var(--n500,#888);font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+.mf-cat span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:12px;filter:grayscale(1);opacity:.6}
+.mf-cat small{font-size:11px;opacity:.7}
+.mf-cat.on{background:color-mix(in hsl,var(--c) 16%,#fff);color:var(--n900,#111)}.mf-cat.on span{background:var(--c);filter:none;opacity:1}
+.mf-hit{margin-top:12px;font-size:13px;font-weight:700;color:var(--n700,#444)}
+.mf-res{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.mf-res button{display:grid;grid-template-columns:26px 1fr;align-items:center;column-gap:8px;text-align:left;border:0;background:none;padding:6px;border-radius:8px;cursor:pointer}
+.mf-res button:hover{background:hsl(150 20% 94%)}.mf-res span{grid-row:span 2;font-size:18px}.mf-res b{font-size:14px}.mf-res small{color:var(--n500,#888);font-size:12px}
+.mf-tip{margin:12px 0 0;font-size:12px;color:var(--n500,#888);line-height:1.5}
+.mf-tr{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:9}
+.mf-seg,.mf-tools{display:flex;background:hsl(0 0% 100% / .96);border-radius:12px;padding:4px;gap:2px;box-shadow:0 4px 14px #0004}
+.mf-seg button,.mf-tools button{border:0;background:none;min-width:40px;height:36px;padding:0 10px;border-radius:9px;font-weight:700;font-size:14px;color:var(--n600,#666);cursor:pointer}
+.mf-seg button.on{background:var(--sao-o);color:#fff}.mf-tools{flex-direction:column}.mf-tools button:hover,.mf-seg button:not(.on):hover{background:hsl(150 15% 93%)}
+.mf-ugnote{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:hsl(270 30% 22% / .9);color:#fff;font-size:13px;padding:6px 14px;border-radius:999px;z-index:8;white-space:nowrap}
+.mf-det{position:absolute;right:0;top:0;bottom:0;width:380px;max-width:100%;overflow:auto;background:hsl(0 0% 100% / .98);box-shadow:-8px 0 24px #0003;z-index:12;padding:16px;animation:mfin .28s cubic-bezier(.2,.8,.2,1)}
+.mf-det .rpanel{margin:0 0 12px}.mf-det .card{box-shadow:none;border:0;padding:0;background:none}
+.mf-x{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;border:0;background:hsl(150 15% 93%);cursor:pointer;font-size:14px;z-index:2}
+@keyframes mfin{from{transform:translateX(40px);opacity:0}}
+.mf:has(.mf-det) .mf-tr{right:396px}
+.mf-bot{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;background:hsl(0 0% 100% / .96);padding:6px;border-radius:18px;box-shadow:0 8px 24px #0005;z-index:9}
+.mf-bot a{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:13px;font-weight:800;font-size:15px;color:var(--n700,#444);text-decoration:none}
+.mf-bot a.on{background:var(--sao-o);color:#fff}.mf-bot a:not(.on):hover{background:hsl(150 15% 93%)}
+@media (max-width:760px){
+.mf{height:calc(100dvh - 56px - 64px);min-height:420px}
+.mf-tl{left:10px;right:10px;top:10px;width:auto;max-height:60%}
+.mf-tl:not(.open) .mf-body{display:none}.mf-tl:not(.open) .mf-s .fo{display:none}.mf-tl:not(.open) .mf-s .fc{display:inline}.mf-tl.open .mf-s .fc{display:none}.mf-tl.open .mf-s .fo{display:inline}
+.mf-tr{top:70px;right:10px}.mf-seg button,.mf-tools button{min-width:36px;height:32px;padding:0 8px;font-size:13px}
+.mf-tools button[data-mfzoom]{display:none}
+.mf-det{top:auto;left:0;height:auto;max-height:62%;width:100%;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px #0004;animation-name:mfup}
+@keyframes mfup{from{transform:translateY(40px);opacity:0}}
+.mf-bot{display:none}
+.mf:has(.mf-det) .mf-tr{right:10px}
+.mf-ugnote{top:auto;bottom:14px;font-size:12px;white-space:normal;width:max-content;max-width:90%}
+}
+@media (prefers-reduced-motion:reduce){.mf-det{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&display=swap">
 <meta name="robots" content="noindex,nofollow">
@@ -872,6 +933,8 @@ function mobPoints(m) {
   EO.forEach((p, i) => { if ((p.c === '怪物' || p.c === 'Boss') && p.f === m.f && (p.n === m.n || (base && base.c !== '地區' && p.n === base.n))) s.add(i); });
   return [...s];
 }
+const CAT_EMO = {'Boss': '💀', '怪物': '🐺', 'NPC': '🧑', '商店・製作': '🔨', '收購商': '💰', '採集點': '🌿', '地標': '📍', '地區': '🏞'};
+const isUnder = p => { const y = parseFloat(String(p.xyz).split(',')[1]); return /洞窟|洞穴|礦坑|地下|地底|Mine|Cave|Grotte/i.test(p.n + ' ' + (p.o || '')) || y < 0; };
 const LAYERS = ['Boss', '怪物', 'NPC', '商店・製作', '收購商', '採集點', '地標'];
 let _regionOf = null;
 function regionOf(i) {   // 每個地點歸到最近的地區
@@ -894,7 +957,8 @@ function renderTopMap() {
   const found = mapSearch(q), foundSet = new Set(found);
   const pins = new Set([...(state.mobPins || []), ...found]);
   const pos = p => { const [X, , Z] = p.xyz.split(',').map(Number); return topPos(f, X, Z); };
-  const pts = EO.map((p, i) => [p, i]).filter(([p]) => p.f === f && p.c !== '地區' && (state.layers[p.c] || pins.has(EO.indexOf(p))));
+  const pts = EO.map((p, i) => [p, i]).filter(([p, i]) => p.f === f && p.c !== '地區' && (state.layers[p.c] || pins.has(i)) && (!state.mUnder || isUnder(p) || pins.has(i)));
+  state.mfPts = pts.map(([p, i]) => i); state.mfHit = pins;
   const regs = EO.map((p, i) => [p, i]).filter(([p]) => p.f === f && p.c === '地區');
   const unrot = 'rotateZ(calc(-1 * var(--rz,0deg)))';
   const ptHtml = pts.map(([p, i]) => { const [x, y] = pos(p); const hit = pins.has(i);
@@ -930,7 +994,32 @@ function renderTopMap() {
   if (found.length) below += `<div class="section-title">搜尋結果 · ${found.length}</div><div class="rchips">${found.map(i => `<button class="rchip" data-eo="${i}">${esc(EO[i].n)}<small>第 ${EO[i].f} 層 · ${esc(EO[i].c)} · ${esc(EO[i].xyz.split(',').filter((_, k) => k !== 1).join(' / '))}</small></button>`).join('')}</div>`;
   state.t3pins = [...pins].filter(i => EO[i].f === f);
   if (state.terrain && f === 1) return ctl + bar + `<div class="t3d" id="t3d"><div class="t3msg">3D 地形載入中…</div></div><div class="legend2"><span>拖曳旋轉・右鍵或兩指平移・滾輪縮放。高低起伏來自你的 Distant Horizons 紀錄，只有走過的地方是真的地形，其他地方是平滑補上的。</span></div>` + below;
-  return ctl + bar + coord + `<div class="stage ${state.tilt ? 'tilt' : 'flat'}" style="--rz:${state.rot || 0}deg"><div class="plane" id="mapbox"><img src="${m.img}" data-top="${f}" alt="第 ${f} 層地圖">${rgHtml}${ptHtml}${mc}</div></div>` + legend + below;
+  // 全螢幕地圖（仿 aincradmap：左上搜尋篩選、右上樓層、右側詳情、下方大按鈕）
+  const ug = !!state.mUnder, cnt = c => EO.filter(p => p.f === f && p.c === c && (!ug || isUnder(p))).length;
+  const open = state.mfPanel !== false;
+  if (found.length) below = below.slice(0, below.lastIndexOf('<div class="section-title">搜尋結果'));
+  const det = below.trim() ? `<aside class="mf-det on"><button class="mf-x" data-mfclose="1" aria-label="關閉">✕</button>${below}</aside>` : '';
+  return `<div class="mf ${ug ? 'ug' : ''}" id="mf">
+    <div class="mvp" id="mvp"><div class="mly" id="mly"><img src="${m.img}" data-top="${f}" alt="第 ${f} 層地圖" draggable="false"><div class="mrg">${rgHtml}</div><div id="mpins"></div>${mc}</div></div>
+    <div class="mf-tl ${state.mfPanel === false ? 'shut' : state.mfPanel === true || state.qs.map ? 'open' : ''}">
+      <div class="mf-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="mfq" value="${esc(state.qs.map || '')}" placeholder="搜尋怪物、道具、NPC" autocomplete="off">${state.qs.map || (state.mobPins || []).length || state.mclick ? '<button class="mf-clr" data-clearpins="1" aria-label="清除">✕</button>' : ''}<button class="mf-fold" data-mffold="1" aria-label="${open ? '收起' : '展開'}篩選">${open ? '▴' : '▾'}</button></div>
+      <div class="mf-body">
+        <div class="mf-cats">${LAYERS.map(c => `<button class="mf-cat ${state.layers[c] ? 'on' : ''}" data-mflayer="${esc(c)}" style="--c:${CAT_COLOR[c]}"><span>${CAT_EMO[c]}</span>${esc(c)}<small>${cnt(c)}</small></button>`).join('')}</div>
+        ${state.mobName && !found.length ? `<div class="mf-hit">📍 ${esc(state.mobName)}：標出 ${[...pins].filter(i => EO[i].f === f).length} 處</div>` : ''}
+        ${found.length ? `<div class="mf-hit">搜尋結果 ${found.length} 筆${[...pins].filter(i => EO[i].f === f).length === 0 ? `（在第 ${[...new Set(found.map(i => EO[i].f))].join('、')} 層）` : ''}</div><div class="mf-res">${found.slice(0, 40).map(i => `<button data-eo="${i}"><span>${CAT_EMO[EO[i].c] || '📍'}</span><b>${esc(EO[i].n)}</b><small>第 ${EO[i].f} 層 · ${esc(EO[i].c)}</small></button>`).join('')}</div>` : ''}
+        ${state.mclick && state.mclick.top ? `<div class="mf-hit">📍 座標 <b class="xyz">X ${state.mclick.X}　Z ${state.mclick.Z}</b> ${copyBtn(state.mclick.X + ' ~ ' + state.mclick.Z)}</div>` : ''}
+        <p class="mf-tip">拖曳移動、滾輪或兩指縮放；數字圓圈是一群點，點一下放大。點空白處顯示座標。</p>
+      </div>
+    </div>
+    <div class="mf-tr">
+      <div class="mf-seg">${[1, 2, 3].map(x => `<button data-mapfloor="${x}" class="${f === x ? 'on' : ''}">${x}F</button>`).join('')}</div>
+      <div class="mf-seg"><button data-mfunder="0" class="${ug ? '' : 'on'}">地表</button><button data-mfunder="1" class="${ug ? 'on' : ''}">地下</button></div>
+      <div class="mf-tools">${f === 1 ? '<button data-terrain="1" title="3D 地形">3D</button>' : ''}${MAPS[f] ? '<button data-mapview="art" title="有地名的插圖">🗺</button>' : ''}<button data-bm="${f}|${state.mclick && state.mclick.top ? state.mclick.X + ',90,' + state.mclick.Z : ''}|${state.mclick && state.mclick.top ? '點選的位置' : '第 ' + f + ' 層'}" title="真實 3D 世界">🌐</button><button data-mfzoom="1" title="放大">＋</button><button data-mfzoom="-1" title="縮小">－</button><button data-mfzoom="0" title="看全圖">⤢</button></div>
+    </div>
+    ${ug ? '<div class="mf-ugnote">地下模式：只顯示洞窟、礦坑等地下的點（依名稱和高度判斷，可能不完整）</div>' : ''}
+    ${det}
+    <nav class="mf-bot"><a class="on" href="#map">🗺<span>地圖</span></a><a href="#mobs">📖<span>圖鑑</span></a><a href="#quests">📜<span>任務</span></a></nav>
+  </div>`;
 }
 
 function renderMap() {
@@ -1315,6 +1404,7 @@ function render() {
   $('#main').innerHTML = r === 'home' ? renderHome() : r === 'news' ? renderNews() : r === 'search' ? renderItem() : r === 'mobs' ? renderMob() : r === 'equip' ? (state.icat = state.icat || '武器', renderInv())
     : r === 'craft' ? renderCraft() : r === 'items' ? renderInv() : r === 'item' ? renderItem1() : r === 'guild' ? renderGuild() : r === 'bosses' ? renderBosses() : r === 'classes' ? renderClasses() : r === 'dungeons' ? renderDungeons() : r === 'quests' ? renderQuest() : r === 'map' ? renderMap() : r === 'places' ? renderPlaces() : r === 'build' ? renderBuild() : renderList();
   const t3 = document.getElementById('t3d'); if (t3) mountTerrain(t3);
+  const mvp = document.getElementById('mvp'); if (mvp) mountMap(mvp);
   const bimg = document.getElementById('bimg'); if (bimg) fillBuildImg(bimg);
   renderDock();
   if (state.newsOpen && r === 'news') { const el = document.getElementById(state.newsOpen); if (el) el.scrollIntoView({block: 'center'}); }
@@ -1338,8 +1428,9 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]');
   if (c) { e.stopPropagation(); const v = c.dataset.copy; try { navigator.clipboard.writeText(v).then(() => toast('已複製：' + v), () => toast('座標：' + v)); } catch (err) { toast('座標：' + v); } }
 }, true);
-document.addEventListener('compositionend', e => { if (['pq', 'bpq', 'gsq'].includes(e.target.id)) e.target.dispatchEvent(new Event('input', {bubbles: true})); });
+document.addEventListener('compositionend', e => { if (['pq', 'bpq', 'gsq', 'mfq'].includes(e.target.id)) e.target.dispatchEvent(new Event('input', {bubbles: true})); });
 document.addEventListener('input', e => { if (e.isComposing) return; if (e.target.id === 'pq') { state.qs[route()] = e.target.value; render(); }
+  if (e.target.id === 'mfq') { state.qs.map = e.target.value; state.mobPins = []; state.mobName = ''; const pos = e.target.selectionStart; render(); const el = $('#mfq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } }
   if (e.target.id === 'bpq') { state.bq = e.target.value; const pos = e.target.selectionStart; render(); const el = $('#bpq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
 document.addEventListener('click', e => { const t = e.target.closest('[data-bslot],[data-bequip],[data-bclose],[data-bclear],[data-bcls],[data-blv],[data-brec],[data-bshare],[data-bcopy],[data-bapply],[data-bundo],[data-bdl],[data-bsend]'); if (!t) return; const d = t.dataset;
   const copy = (v, ok) => { try { navigator.clipboard.writeText(v).then(() => toast(ok), () => toast(v)); } catch (err) { toast(v); } };
@@ -1381,6 +1472,12 @@ document.addEventListener('click', e => {
   else if (d.qfloor !== undefined) { state.qFloor = +d.qfloor; render(); }
   else if (d.mobmap !== undefined && mobPoints(MOBS[+d.mobmap]).length) { const m = MOBS[+d.mobmap], pts = mobPoints(m); const f = EO[pts[0]].f; openPin3d(f, pts.filter(i => EO[i].f === f).map(i => ({...ptsTargets([i])[0], n: m.n})), m.n); }
   else if (d.mobmap !== undefined) { const m = MOBS[+d.mobmap], pts = mobPoints(m); state.mobPins = pts; state.mobName = m.n; state.mapFloor = pts.length ? EO[pts[0]].f : m.f; state.plFloor = state.mapFloor; state.mapView = 'top'; state.mclick = null; state.eoSel = -1; go('map'); setTimeout(() => { const el = document.querySelector('.mobpin'); if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 150); }
+  else if (d.mflayer) { state.layers[d.mflayer] = state.layers[d.mflayer] ? 0 : 1; render(); }
+  else if (d.mffold) { const tl = $('.mf-tl'), isOpen = tl && getComputedStyle(tl.querySelector('.mf-body')).display !== 'none'; state.mfPanel = !isOpen; render(); }
+  else if (d.mfunder !== undefined) { state.mUnder = +d.mfunder; render(); }
+  else if (d.mfclose) { state.eoSel = -1; state.region = -1; render(); }
+  else if (d.mfzoom !== undefined) { window.mapZoom && window.mapZoom(+d.mfzoom); }
+  else if (d.mcl) { const [x, y] = d.mcl.split(',').map(Number); window.mapZoomAt && window.mapZoomAt(x, y); }
   else if (d.clearpins) { state.mobPins = []; state.mobName = ''; state.mclick = null; state.eoSel = -1; state.qs.map = ''; const p = $('#pq'); if (p && route() === 'map') p.value = ''; render(); }
   else if (d.bm) { const [f, xyz, nm] = d.bm.split('|'), C = {1: [2548, 2561, 4000], 2: [0, 0, 2600], 3: [605, 745, 1900]}[+f];
     if (xyz) { const [X, Y, Z] = xyz.split(',').map(Number); openBM(+f, X, Z, nm, Y); }
@@ -2122,6 +2219,55 @@ setTimeout(() => initTower(), 600);
 
 // ===== 第 1 層 3D 地形（Distant Horizons 高度 + 俯視圖材質） =====
 let T3 = null;
+// ── 全螢幕地圖：拖曳、縮放、分群 ──
+const MV = {}; let MDRAG = false, MOB_HEAD = null;
+window.addEventListener('click', e => { if (innerWidth <= 760 && e.target.closest && e.target.closest('.mf-res button')) state.mfPanel = false; if (MDRAG && e.target.closest('#mvp')) { e.stopPropagation(); e.preventDefault(); MDRAG = false; } }, true);
+function mountMap(vp) {
+  const ly = $('#mly'), f = state.mapFloor, m = TOP[f], ar = m.h / m.w;
+  const fit = () => Math.min(vp.clientWidth, vp.clientHeight / ar) * .94;
+  const reset = () => { const b = fit(); MV[f] = {s: b, x: (vp.clientWidth - b) / 2, y: (vp.clientHeight - b * ar) / 2}; };
+  if (!MV[f]) reset();
+  let v = MV[f];
+  if (!MOB_HEAD) { MOB_HEAD = {}; MOBS.forEach(mm => { if (mm.eid) MOB_HEAD[mm.f + '|' + mm.n] = mm.eid; }); }
+  const pos = i => { const [X, , Z] = EO[i].xyz.split(',').map(Number); return topPos(f, X, Z); };
+  const apply = () => { ly.style.width = v.s + 'px'; ly.style.height = v.s * ar + 'px'; ly.style.transform = `translate(${v.x}px,${v.y}px)`; vp.classList.toggle('far', v.s < fit() * 1.6); };
+  let lastS = -1;
+  const pins = () => { if (Math.abs(v.s - lastS) < 1) return; lastS = v.s;
+    const cell = 46, solo = v.s > fit() * 5, groups = {}, out = [];
+    (state.mfPts || []).forEach(i => { const [x, y] = pos(i); if (x < 0 || x > 100 || y < 0 || y > 100) return;
+      const hit = state.mfHit && state.mfHit.has(i), sel = state.eoSel === i;
+      if (solo || hit || sel) { out.push([i, x, y]); return; }
+      const k = Math.floor(x / 100 * v.s / cell) + ',' + Math.floor(y / 100 * v.s * ar / cell); (groups[k] = groups[k] || []).push([i, x, y]); });
+    let h = '';
+    Object.values(groups).forEach(g => { if (g.length === 1) { out.push(g[0]); return; }
+      const cx = g.reduce((a, b) => a + b[1], 0) / g.length, cy = g.reduce((a, b) => a + b[2], 0) / g.length;
+      const cc = {}; g.forEach(([i]) => cc[EO[i].c] = (cc[EO[i].c] || 0) + 1); const top = Object.entries(cc).sort((a, b) => b[1] - a[1])[0][0];
+      h += `<button class="mcl ${g.length > 9 ? 'big' : ''}" style="left:${cx}%;top:${cy}%;--c:${CAT_COLOR[top]}" data-mcl="${cx},${cy}" aria-label="${g.length} 個地點，點一下放大">${g.length}</button>`; });
+    out.forEach(([i, x, y]) => { const p = EO[i], eid = (p.c === '怪物' || p.c === 'Boss') && MOB_HEAD[f + '|' + p.n];
+      h += `<button class="mk ${state.mfHit && state.mfHit.has(i) ? 'hit' : ''} ${state.eoSel === i ? 'sel' : ''}" style="left:${x}%;top:${y}%;--c:${CAT_COLOR[p.c]}" data-eo="${i}" aria-label="${esc(p.n)}"><i>${eid ? `<img src="mthumb/${esc(eid)}.webp" alt="" loading="lazy">` : `<em>${CAT_EMO[p.c] || '📍'}</em>`}</i><span>${esc(p.n)}</span></button>`; });
+    $('#mpins').innerHTML = h; };
+  const zoomAt = (cx, cy, k) => { const b = fit(), ns = Math.min(b * 14, Math.max(b * .7, v.s * k)), r = ns / v.s; v.x = cx - (cx - v.x) * r; v.y = cy - (cy - v.y) * r; v.s = ns; apply(); pins(); };
+  const focus = (list, minK) => { const ps = list.map(pos).filter(([x, y]) => x >= 0 && x <= 100 && y >= 0 && y <= 100); if (!ps.length) return;
+    const xs = ps.map(p => p[0]), ys = ps.map(p => p[1]), w = Math.max(6, Math.max(...xs) - Math.min(...xs)), hh = Math.max(6, Math.max(...ys) - Math.min(...ys));
+    const b = fit(); v.s = Math.min(b * 8, Math.max(b * minK, Math.min(vp.clientWidth / (w / 100 * 1.6), vp.clientHeight / (hh / 100 * ar * 1.6))));
+    const mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2, pad = window.innerWidth > 760 && state.eoSel >= 0 ? 190 : 0;
+    v.x = (vp.clientWidth - pad) / 2 - mx / 100 * v.s; v.y = vp.clientHeight / 2 - my / 100 * v.s * ar; };
+  if (state.eoSel >= 0 && EO[state.eoSel] && EO[state.eoSel].f === f && state.mfFoc !== state.eoSel) { state.mfFoc = state.eoSel; focus([state.eoSel], 2.5); }
+  else { const hs = [...(state.mfHit || [])].filter(i => EO[i].f === f), key = f + '|' + hs.join(','); if (hs.length && state.mfFocK !== key) { state.mfFocK = key; focus(hs, 1.2); } }
+  apply(); pins();
+  window.mapZoom = k => { if (k === 0) { reset(); v = MV[f]; lastS = -1; apply(); pins(); } else zoomAt(vp.clientWidth / 2, vp.clientHeight / 2, k > 0 ? 1.6 : 1 / 1.6); };
+  window.mapZoomAt = (px, py) => { const b = vp.getBoundingClientRect(); zoomAt(v.x + px / 100 * v.s, v.y + py / 100 * v.s * ar, 2.5); };
+  vp.addEventListener('wheel', e => { e.preventDefault(); const b = vp.getBoundingClientRect(); zoomAt(e.clientX - b.left, e.clientY - b.top, Math.exp(-e.deltaY * .0016)); }, {passive: false});
+  const P = new Map(); let d0 = 0, moved = 0;
+  vp.addEventListener('pointerdown', e => { if (e.button > 0) return; P.set(e.pointerId, [e.clientX, e.clientY]); MDRAG = false; moved = 0; if (P.size === 2) { const [a, b] = [...P.values()]; d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+  const mv = e => { if (!P.has(e.pointerId) || !document.body.contains(vp)) return; const [ox, oy] = P.get(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]);
+    if (P.size === 1) { v.x += e.clientX - ox; v.y += e.clientY - oy; moved += Math.abs(e.clientX - ox) + Math.abs(e.clientY - oy); if (moved > 6) { MDRAG = true; vp.classList.add('drag'); } apply(); }
+    else if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = vp.getBoundingClientRect(); MDRAG = true; if (d0) zoomAt((a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, d / d0); d0 = d; } };
+  const up = e => { P.delete(e.pointerId); d0 = 0; vp.classList.remove('drag'); if (!P.size) setTimeout(() => MDRAG = false, 0); };
+  if (!window._mfwin) { window._mfwin = 1; window.addEventListener('pointermove', e => window._mfmv && window._mfmv(e)); window.addEventListener('pointerup', e => window._mfup && window._mfup(e)); window.addEventListener('pointercancel', e => window._mfup && window._mfup(e));
+    window.addEventListener('resize', () => { const vp2 = document.getElementById('mvp'); if (vp2) { delete MV[state.mapFloor]; mountMap(vp2); } }); }
+  window._mfmv = mv; window._mfup = up;
+}
 async function mountTerrain(host) {
   if (T3 && T3.wrap) { host.innerHTML = ''; host.appendChild(T3.wrap); T3.setPins(); T3.size(); T3.wake(); return; }
   if (T3 && T3.loading) return; T3 = {loading: true};
