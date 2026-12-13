@@ -559,14 +559,32 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .dk-mats.flash{animation:flash .9s}@keyframes flash{0%,50%{background:hsl(45 100% 85%)}25%,75%{background:transparent}100%{background:transparent}}
 .dk-foot{text-align:right;padding-top:8px}
 /* 手機底部導覽 */
-.bgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
-.bmain{margin-bottom:10px}.bmain .bs{width:100%}.bcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}.bcol{display:grid;gap:10px}
-.bs{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:0;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--g200);cursor:pointer;font:inherit;color:inherit;min-height:72px;transition:transform .15s,box-shadow .15s}
-.bs:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.bs:active{transform:scale(.98)}
-.bs.has{box-shadow:var(--shadow-sm),inset 0 0 0 2px var(--g300)}
-.bs-ic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--g50)}
-.bs-t{display:flex;flex-direction:column;min-width:0}.bs-t small{font-size:12px;color:var(--n500);font-weight:700;letter-spacing:.05em}
-.bs-t b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bs-e{color:var(--n400);font-weight:600}.bs-m{font-size:12px;color:var(--n500)}
+.bgrid{display:grid;grid-template-columns:220px minmax(0,1fr) 320px;gap:18px;align-items:start;width:min(1320px,calc(100vw - 32px));margin-left:calc((100% - min(1320px,100vw - 32px)) / 2)}
+.bside{padding:16px;position:sticky;top:76px}.bside h4{margin:14px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--n500)}.bside h4:first-child{margin-top:0}
+.bcl{display:grid;gap:4px}.bcl button{display:flex;gap:10px;align-items:center;border:0;background:transparent;font:inherit;font-weight:600;color:var(--n700);padding:8px 10px;border-radius:10px;cursor:pointer;text-align:left;transition:background .15s}
+.bcl button i{font-style:normal;width:22px;text-align:center}.bcl button:hover{background:var(--g50)}.bcl button.on{background:var(--sao-o,#f39a1e);color:#fff;box-shadow:var(--shadow-sm)}
+.blv{display:flex;align-items:center;gap:10px}.blv b{font-size:24px;min-width:36px;text-align:center;font-variant-numeric:tabular-nums}
+.blv button{width:40px;height:40px;border:0;border-radius:10px;background:var(--g50);box-shadow:inset 0 0 0 1px var(--g200);font:inherit;font-size:20px;cursor:pointer}.blv button:active{transform:scale(.96)}
+.brec{display:grid;gap:6px}.brec button{display:flex;gap:10px;align-items:center;text-align:left;border:0;border-radius:12px;padding:10px 12px;background:var(--g50);box-shadow:inset 0 0 0 1px var(--g200);font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.brec button:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--g300)}.brec button:active{transform:scale(.97)}
+.brec i{font-style:normal;font-size:18px;width:22px;text-align:center}.brec b{display:block;font-size:15px}.brec small{display:block;font-size:12px;color:var(--n500)}
+.bside-ft{display:grid;gap:6px;margin-top:16px}.bside-ft button{border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 1px var(--sao-line);color:var(--g800)}
+.bside-ft .bprim{background:var(--sao-o,#f39a1e);color:#fff;box-shadow:var(--shadow-sm)}.bside-ft .bghost{background:transparent;box-shadow:none;color:var(--n500);font-weight:600}
+.bboard{position:relative;overflow:hidden;padding:22px 12px 14px}
+.bwm{position:absolute;inset:0;display:grid;place-items:center;font-size:min(320px,40vw);opacity:.06;pointer-events:none;filter:grayscale(1)}
+.bbcols{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.bbcol{display:grid;gap:10px;align-content:start}
+.bsl{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:4px 2px;border-radius:12px;min-width:0}
+.bsl-c{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow-sm),inset 0 0 0 2px var(--g200);transition:transform .15s,box-shadow .15s}
+.bsl:hover .bsl-c{transform:translateY(-2px);box-shadow:var(--shadow),inset 0 0 0 2px var(--g300)}.bsl:active .bsl-c{transform:scale(.96)}
+.bsl-g{font-style:normal;font-size:26px;opacity:.45;filter:grayscale(1)}
+.bsl-t{font-size:12px;font-weight:700;color:var(--n600)}.bsl-n{font-size:12px;color:var(--n400);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsl.has .bsl-n{color:var(--n800);font-weight:600}.bsl.lock{opacity:.55}.bsl.cos .bsl-c{background:var(--g50);box-shadow:inset 0 0 0 2px dashed var(--g200)}
+.bsl-c .sp,.bpc-ic .sp{width:40px;height:40px;max-width:none;max-height:none;margin:0}.bsl-c .qm,.bpc-ic .qm{width:auto;height:auto;background:none;font-style:normal;color:var(--n400);font-weight:700}
+.rr-普通 .bsl-c,.bpc.rr-普通 .bpc-ic{box-shadow:var(--shadow-sm),inset 0 0 0 3px #b9c2ca}.rr-罕見 .bsl-c,.bpc.rr-罕見 .bpc-ic{box-shadow:var(--shadow-sm),inset 0 0 0 3px #57b07a}
+.rr-稀有 .bsl-c,.bpc.rr-稀有 .bpc-ic{box-shadow:var(--shadow-sm),inset 0 0 0 3px #3aa0ad}.rr-史詩 .bsl-c,.bpc.rr-史詩 .bpc-ic{box-shadow:var(--shadow-sm),inset 0 0 0 3px #a066cc}
+.rr-傳說 .bsl-c,.bpc.rr-傳說 .bpc-ic{box-shadow:var(--shadow-sm),inset 0 0 0 3px #e0a21e}.rr-神話 .bsl-c,.bpc.rr-神話 .bpc-ic{box-shadow:var(--shadow-sm),inset 0 0 0 3px #d9473c}
+.rr-季節限定 .bsl-c,.bpc.rr-季節限定 .bpc-ic{box-shadow:var(--shadow-sm),inset 0 0 0 3px #d0589a}
+.bcos-n{position:relative;margin:10px 6px 0}
 .bsum{position:sticky;top:76px}.bsum h3{margin:0 0 8px}.bsum h4{margin:16px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--n500)}
 .bsum dl{margin:0;display:grid;gap:2px}.bsum dl div{display:flex;justify-content:space-between;gap:12px;padding:5px 8px;border-radius:8px}.bsum dl div:nth-child(odd){background:var(--g50)}
 .bsum dt{color:var(--g800)}.bsum dd{margin:0;font-weight:800;font-variant-numeric:tabular-nums;color:var(--g700)}
@@ -575,13 +593,21 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .breq{margin:0;font-size:14px}.warn{color:var(--k700);font-weight:700}
 .bp-ov{position:fixed;inset:0;z-index:90;background:hsl(150 30% 10% / .35);display:grid;place-items:center;padding:16px;animation:in .2s both}
 .bp{background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);width:min(560px,100%);max-height:min(80vh,720px);display:flex;flex-direction:column;overflow:hidden}
-.bp-h{display:flex;gap:10px;align-items:center;padding:14px 16px 8px}.bp-h b{font-size:18px}.bp-h .x{margin-left:auto}
-#bpq{margin:0 16px 10px;font:inherit;font-size:16px;padding:10px 12px;border:0;border-radius:10px;background:var(--g50);box-shadow:inset 0 0 0 1px var(--g200)}
-.bp-l{overflow:auto;padding:0 8px 12px}
-.bp-i{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:8px;font:inherit;color:inherit;cursor:pointer}
-.bp-i:hover{background:var(--g50)}.bp-i.on{background:var(--g100)}.bp-i small{display:block;color:var(--n500);font-size:13px}.bp-i.un{color:var(--k700)}
-.bp-ic{width:36px;height:36px;flex:none;display:grid;place-items:center}
-.bp-warn{margin:0 16px 8px;padding:8px 10px;border-radius:8px;background:var(--y50);color:var(--y700)}.bs-lock{opacity:.6;background:var(--g50)}
+.bp-wide{width:min(980px,100%);max-height:min(86vh,820px)}
+.bp-h{display:flex;gap:10px;align-items:center;padding:14px 16px 10px;flex-wrap:wrap}.bp-h b{font-size:20px}.bp-h .x{margin-left:auto}
+#bpq{flex:1 1 220px;max-width:320px;margin-left:auto;font:inherit;font-size:16px;padding:9px 12px;border:0;border-radius:10px;background:var(--g50);box-shadow:inset 0 0 0 1px var(--g200)}
+#bpq + .x{margin-left:0}
+.bpg{overflow:auto;padding:4px 16px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;align-content:start}
+.bpc{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;background:var(--g50);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--g100);transition:transform .15s,box-shadow .15s}
+.bpc:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm),inset 0 0 0 1px var(--g300)}.bpc:active{transform:scale(.98)}.bpc.on{box-shadow:inset 0 0 0 2px var(--sao-o,#f39a1e);background:var(--y50)}
+.bpc.un{color:var(--k700);align-items:center}
+.bpc-ic{width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 2px var(--g200)}
+.bpc-b{display:flex;flex-direction:column;gap:3px;min-width:0}.bpc-n{font-size:15px;line-height:1.3}.bpc-b small{font-size:12px;color:var(--n500)}
+.rr-傳說 .bpc-n{color:#a46a00}.rr-神話 .bpc-n{color:#b3261e}.rr-史詩 .bpc-n{color:#7b3fa8}.rr-稀有 .bpc-n{color:#17606b}.rr-罕見 .bpc-n{color:#2e7d4f}.rr-季節限定 .bpc-n{color:#a3306e}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1.2;padding:3px 7px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px var(--g200);color:var(--n700)}
+.chip i{font-style:normal;font-size:11px}.chip b{font-weight:800;font-variant-numeric:tabular-nums}
+.ch-atk i{color:#c0571d}.ch-crit i{color:#b8860b}.ch-def i{color:#3f6f8f}.ch-hp i{color:#c0392b}.ch-mp i{color:#6b5bd2}.ch-spd i{color:#2e8b57}.ch-cls{background:var(--y50)}
+.bp-warn{margin:0 16px 8px;padding:8px 10px;border-radius:8px;background:var(--y50);color:var(--y700)}
 .bshare-btns{display:inline-flex;gap:6px;flex-wrap:wrap}.bshare-btns button{border:1px solid var(--sao-line);background:#fff;color:var(--g800);font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:8px;cursor:pointer}
 .bsh{padding:0 16px 16px;overflow:auto}.bsh h4{margin:14px 0 6px;font-size:12px;letter-spacing:.12em;color:var(--n500)}
 .bcode{display:block;font:700 18px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;background:var(--g50);border:1px dashed var(--g300);border-radius:10px;padding:10px 12px;word-break:break-all;user-select:all}
@@ -589,9 +615,11 @@ body{background:linear-gradient(180deg,hsl(205 85% 78%) 0%,hsl(205 80% 88%) 45%,
 .bsh-row .sec{background:#fff;color:var(--g800);box-shadow:inset 0 0 0 1px var(--sao-line)}
 #bimg{display:block;width:100%;border-radius:10px;box-shadow:inset 0 0 0 1px var(--g200);background:var(--g50);min-height:120px}
 #bcin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:0;border-radius:10px;background:var(--g50);box-shadow:inset 0 0 0 1px var(--g200)}
-@media (max-width:900px){.bgrid{grid-template-columns:1fr}.bsum{position:static}.bp-ov{place-items:end center;padding:0}.bp{border-radius:18px 18px 0 0;max-height:85vh}}
+@media (max-width:1180px){.bgrid{grid-template-columns:200px minmax(0,1fr)}.bsum{grid-column:1/-1;position:static}}
+@media (max-width:900px){.bgrid{grid-template-columns:1fr}.bside{position:static}.bcl{grid-template-columns:repeat(3,1fr)}.bcl button{justify-content:center;padding:8px 4px}.brec{grid-template-columns:repeat(3,1fr)}.brec button{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}.brec small{display:none}.bside-ft{grid-template-columns:1fr 1fr auto}
+.bp-ov{place-items:end center;padding:0}.bp,.bp-wide{border-radius:18px 18px 0 0;max-height:88vh;width:100%}.bpg{grid-template-columns:1fr}#bpq{max-width:none;order:3;flex-basis:100%;margin-left:0}}
 
-@media (max-width:600px){.bcols{gap:6px}.bcol{gap:6px}.bs{flex-direction:column;align-items:center;text-align:center;padding:8px 4px;gap:4px;min-height:96px}.bs-t{align-items:center;max-width:100%}.bs-t b{font-size:12px;max-width:100%}.bs-t small{font-size:11px}.bs-ic{width:36px;height:36px}.bs-m{font-size:11px}}
+@media (max-width:600px){.bsl-c{width:56px;height:56px}.bsl-g{font-size:22px}.bsl-t,.bsl-n{font-size:11px}.bbcol{gap:8px}.bboard{padding:16px 4px 10px}}
 .bmv .box{width:min(1100px,96vw)}.bmcv{height:min(72vh,760px);padding:0;background:#0d1a14}.bmcv iframe{width:100%;height:100%;border:0;display:block}
 .bmv .ft a{color:var(--sao-o)}
 .bnav{display:none}
@@ -1313,7 +1341,7 @@ document.addEventListener('click', e => {
 document.addEventListener('compositionend', e => { if (['pq', 'bpq', 'gsq'].includes(e.target.id)) e.target.dispatchEvent(new Event('input', {bubbles: true})); });
 document.addEventListener('input', e => { if (e.isComposing) return; if (e.target.id === 'pq') { state.qs[route()] = e.target.value; render(); }
   if (e.target.id === 'bpq') { state.bq = e.target.value; const pos = e.target.selectionStart; render(); const el = $('#bpq'); if (el) { el.focus(); el.setSelectionRange(pos, pos); } } });
-document.addEventListener('click', e => { const t = e.target.closest('[data-bslot],[data-bequip],[data-bclose],[data-bclear],[data-bcls],[data-bshare],[data-bcopy],[data-bapply],[data-bundo],[data-bdl],[data-bsend]'); if (!t) return; const d = t.dataset;
+document.addEventListener('click', e => { const t = e.target.closest('[data-bslot],[data-bequip],[data-bclose],[data-bclear],[data-bcls],[data-blv],[data-brec],[data-bshare],[data-bcopy],[data-bapply],[data-bundo],[data-bdl],[data-bsend]'); if (!t) return; const d = t.dataset;
   const copy = (v, ok) => { try { navigator.clipboard.writeText(v).then(() => toast(ok), () => toast(v)); } catch (err) { toast(v); } };
   if (d.bshare) { if (d.bshare === 'out' && !Object.keys(state.build).length) { toast('先放裝備，才能分享喔'); return; } state.bShare = d.bshare; render(); if (d.bshare === 'in') { const el = $('#bcin'); if (el) el.focus(); } return; }
   if (d.bcopy) { const c = buildCode(); copy(d.bcopy === 'link' ? buildLink(c) : c, d.bcopy === 'link' ? '已複製配裝連結' : '已複製配裝代碼'); return; }
@@ -1328,6 +1356,8 @@ document.addEventListener('click', e => { const t = e.target.closest('[data-bslo
     note = [note, ...fixBuild(state.build)].filter(Boolean).join('；'); state.bPick = null; saveBuild(); render(); if (note) toast(note); }
   else if (d.bclose && (e.target === t || t.classList.contains('x'))) { state.bPick = null; state.bShare = null; render(); }
   else if (d.bcls) { state.bCls = d.bcls; render(); }
+  else if (d.blv) { state.bLv = Math.max(1, Math.min(60, state.bLv + +d.blv)); try { localStorage.setItem('sao-build-lv', state.bLv); } catch (err) {} render(); }
+  else if (d.brec) recommendBuild(d.brec);
   else if (d.bclear) { state.build = {}; saveBuild(); render(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'bcin') { if (applyBuildCode(e.target.value)) render(); } });
 document.addEventListener('submit', e => { if (e.target.id === 'homeform') { e.preventDefault(); go('search', $('#hq').value.trim()); } });
@@ -1550,8 +1580,16 @@ function gsGo(k) {
 const BSLOTS = [['main', '主手武器'], ['gloves', '手套'], ['art1', '神器 1'], ['art2', '神器 2'], ['art3', '神器 3'],
   ['head', '頭盔'], ['chest', '胸甲'], ['legs', '護腿'], ['feet', '靴子'], ['off', '副手'],
   ['amulet', '護身符'], ['bracelet', '手環'], ['ring1', '戒指 1'], ['ring2', '戒指 2']];
-const BCOLS = [['gloves', 'art1', 'art2', 'art3'], ['head', 'chest', 'legs', 'feet', 'off'], ['amulet', 'bracelet', 'ring1', 'ring2']];
-const slotKind = k => k.replace(/\d$/, '').replace(/^art$/, 'artifact');
+// 外觀欄（遊戲裡有，只改樣子、不加數值）：不算進整套數值，代碼接在 14 格後面
+const BCOS = [['xhead', '額外頭盔'], ['wings', '翅膀'], ['xlegs', '額外護腿'], ['xfeet', '額外靴子']];
+const BALL = BSLOTS.concat(BCOS);
+const isCos = k => BCOS.some(s => s[0] === k);
+// 裝備板 4 欄（照遊戲）：外觀＋副手｜手套＋神器｜頭身褲鞋＋武器｜護身符、手環、戒指
+const BCOLS = [['xhead', 'wings', 'xlegs', 'xfeet', 'off'], ['gloves', 'art1', 'art2', 'art3'], ['head', 'chest', 'legs', 'feet', 'main'], ['amulet', 'bracelet', 'ring1', 'ring2']];
+const BGLYPH = {main: '⚔', off: '🛡', gloves: '✋', art: '✦', head: '⛑', chest: '👕', legs: '👖', feet: '👢', amulet: '📿', bracelet: '◯', ring: '💍', wings: '🪽'};
+const BCLS = [['全部', '✦'], ['戰士', '🛡️'], ['刺客', '🗡️'], ['弓箭手', '🏹'], ['法師', '🔮'], ['薩滿', '🍃']];
+state.bLv = state.bLv || (() => { try { return +localStorage.getItem('sao-build-lv') || 20; } catch (e) { return 20; } })();
+const slotKind = k => ({xhead: 'head', xlegs: 'legs', xfeet: 'feet'})[k] || k.replace(/\d$/, '').replace(/^art$/, 'artifact');
 const BSLOT_ZH = {'頭盔': 'head', '胸甲': 'chest', '護腿': 'legs', '靴子': 'feet'};
 const isCatX = x => !!(x && x.eq && x.eq.c === '觸媒');   // 觸媒只有放副手才有效
 const isTwoH = x => !!(x && x.eq && x.eq.two);            // 雙手武器：副手不能放東西
@@ -1570,7 +1608,7 @@ function slotOf(x) {
   if (x.cat === '武器') return c === '盾牌' || c === '副手' || /箭袋|之盾$|盾牌$/.test(n) ? 'off' : 'main';
   if (x.cat === '防具') {
     if (SETS.slot[n]) return BSLOT_ZH[SETS.slot[n]];
-    if (/頭盔|頭套|兜帽|帽|頭巾|面罩|頭冠/.test(n)) return 'head';
+    if (/頭盔|頭套|兜帽|帽|頭巾|面罩|面具|頭冠/.test(n)) return 'head';
     if (/護腿|褲|腿甲|綁腿/.test(n)) return 'legs';
     if (/靴|鞋/.test(n)) return 'feet';
     return 'chest';
@@ -1616,32 +1654,74 @@ function buildCalc() {
   return {eq, tot, req, weapon, lv, cls: [...cls].filter(Boolean), sets};
 }
 const fmtN = (n, u) => { const v = Math.round(n * 1000) / 1000; return (v > 0 ? '+' : '') + v + (u === '%' ? '%' : u); };
+const clsOfX = x => x.cls || ((x.stats.map(s => s.join(' ')).join(' ').match(/職業\s*(戰士|刺客|弓箭手|法師|薩滿)/) || [])[1] || '');
+// 這一格能放的裝備（依職業、等級）
+function slotItems(k, cl = state.bCls, lv = state.bLv) {
+  const kind = slotKind(k), cos = isCos(k);
+  return Object.values(invDB()).filter(x => {
+    if (k === 'wings') return /翅膀|羽翼|之翼|翼$/.test(x.n) && (x.cat === '防具' || x.cat === '飾品' || x.cat === '外觀');
+    const ok = slotOf(x) === kind && !(kind === 'main' && isCatX(x)) || kind === 'off' && isCatX(x);
+    if (!ok) return false; if (cos) return true;
+    const c = clsOfX(x);
+    if (cl !== '全部' && c && c !== cl && !(isCatX(x) && (cl === '法師' || cl === '薩滿'))) return false;
+    return !lv || !x.lv || x.lv <= lv; });
+}
+// 一鍵推薦：每個數值給權重，挑分數最高的
+const BREC = {
+  dmg: ['高傷害', '更多傷害與暴擊', '⚔', cl => [[/^(攻擊)?傷害$|^武器傷害$/, 1], [/^暴擊率$/, 2.6], [/^暴擊傷害$/, 1.1], [/攻擊速度/, 0], [cl === '法師' || cl === '薩滿' ? /魔法傷害/ : cl === '弓箭手' ? /投射物傷害/ : /物理傷害/, 2.2], [/技能傷害/, 1.4], [/技能暴擊/, .9], [/技能急速/, .5], [/^防禦$/, .03], [/最大生命值/, .01]]],
+  tank: ['高耐久', '更多生命與防禦', '🛡', () => [[/^防禦$/, 1.6], [/最大生命值/, .45], [/傷害減免/, 3], [/閃避/, 1.8], [/格擋率/, 1.8], [/生命回復/, 7], [/生命竊取/, 1.5]]],
+  sup: ['輔助', '治療與魔力', '✚', () => [[/額外治療|治療加成/, 3], [/最大魔力/, .9], [/魔力回復/, 9], [/技能急速|冷卻縮減/, 2], [/生命回復/, 3], [/法術吸血/, 2], [/最大生命值/, .1], [/^防禦$/, .03]]]};
+function recScore(x, W, k) {
+  let s = 0; x.stats.forEach(([a, b]) => { const st = pstat(a, b); if (st.num == null || isNaN(st.num) || /^需求|^職業/.test(st.name)) return;
+    let n = st.num; if (/攻擊速度/.test(st.name)) { s += (st.unit === '/秒' ? n * (k === 'main' ? 15 : 40) : n * 1.2) * (W.find(w => w[0].test('攻擊速度')) ? 1 : 0); return; }
+    W.forEach(([re, w]) => { if (re.test(st.name)) s += n * w; }); });
+  return s + (x.lv || 0) * .01;
+}
+function recommendBuild(mode) {
+  const cl = state.bCls; if (cl === '全部') { toast('先在左邊選職業，才能推薦'); return; }
+  const W = BREC[mode][3](cl), out = {}, used = new Set();
+  BSLOTS.forEach(([k]) => { if (k === 'off' && isTwoH(invDB()[out.main])) return;
+    const c = slotItems(k).filter(x => !used.has(x.n) && (k !== 'main' || clsOfX(x) === cl)).map(x => [recScore(x, W, k), x]).sort((p, q) => q[0] - p[0]);
+    if (c.length && c[0][0] > 0) { out[k] = c[0][1].n; used.add(c[0][1].n); } });
+  BCOS.forEach(([k]) => { if (state.build[k]) out[k] = state.build[k]; });
+  if (Object.keys(state.build).length) try { localStorage.setItem('sao-build-prev', JSON.stringify(state.build)); } catch (e) {}
+  state.build = out; fixBuild(state.build); saveBuild(); render();
+  toast(`已推薦「${BREC[mode][0]}」配裝（${cl}、等級 ${state.bLv} 以下）；舊的配裝可在「輸入代碼」裡換回`);
+}
+const statChip = (a, b) => { const st = pstat(a, b), nm = st.name, v = st.num == null ? (b || '') : fmtN(st.num, st.unit);
+  const ic = /傷害|武器/.test(nm) && !/減免/.test(nm) ? ['⚔', 'atk'] : /暴擊/.test(nm) ? ['✦', 'crit'] : /防禦|減免|格擋|閃避/.test(nm) ? ['🛡', 'def'] : /生命|竊取|吸血|治療/.test(nm) ? ['❤', 'hp'] : /魔力|急速|冷卻/.test(nm) ? ['✧', 'mp'] : /速度/.test(nm) ? ['»', 'spd'] : ['•', 'oth'];
+  if (/^職業/.test(nm)) return `<span class="chip ch-cls">${esc(String(a))}</span>`;
+  return `<span class="chip ch-${ic[1]}"><i>${ic[0]}</i>${esc(nm)} <b>${esc(String(v))}</b></span>`; };
 function renderBuild() {
   if (!state._bFixed) { state._bFixed = 1; const fx = fixBuild(state.build); if (fx.length) { saveBuild(); setTimeout(() => toast(fx.join('；')), 300); } }
-  const db = invDB(), C = buildCalc();
-  const slot = ([k, t]) => { const x = db[state.build[k]];
-    if (k === 'off' && !x && isTwoH(db[state.build.main])) return `<button class="bs bs-lock" data-bslot="${k}"><span class="bs-ic"><i class="sp qm">🔒</i></span><span class="bs-t"><small>${t}</small><b class="bs-e">雙手武器，不能放副手</b></span></button>`;
-    return `<button class="bs ${x ? 'has' : ''}" data-bslot="${k}"><span class="bs-ic">${x ? ICON_HTML(x.n) : '<i class="sp qm">＋</i>'}</span><span class="bs-t"><small>${t}</small>${x ? `<b>${esc(x.n)}</b><span class="bs-m">${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` Lv.${x.lv}` : ''}</span>` : `<b class="bs-e">選擇${t}</b>`}</span></button>`; };
+  const db = invDB(), C = buildCalc(), cl = state.bCls;
+  const slot = k => { const t = BALL.find(s => s[0] === k)[1], x = db[state.build[k]], g = BGLYPH[slotKind(k).replace('artifact', 'art')] || BGLYPH[k] || '＋';
+    const lock = k === 'off' && !x && isTwoH(db[state.build.main]);
+    return `<button class="bsl ${x ? 'has rr-' + esc(x.rar || '') : ''} ${lock ? 'lock' : ''} ${isCos(k) ? 'cos' : ''}" data-bslot="${k}" title="${x ? esc(x.n) : t}"><span class="bsl-c">${x ? ICON_HTML(x.n) : `<i class="bsl-g">${lock ? '🔒' : g}</i>`}</span><span class="bsl-t">${t}</span><span class="bsl-n">${x ? esc(x.n) : lock ? '雙手武器' : '選擇'}</span></button>`; };
   const groups = STAT_GROUPS.map(([g, re]) => [g, Object.values(C.tot).filter(s => re.test(s.name) && !STAT_GROUPS.slice(0, STAT_GROUPS.findIndex(x => x[0] === g)).some(([, r]) => r.test(s.name)))]).filter(([, a]) => a.length);
-  const sum = `<aside class="card bsum"><h3>整套數值</h3>
+  const side = `<aside class="bside card">
+    <h4>職業</h4><div class="bcl">${BCLS.map(([v, ic]) => `<button data-bcls="${v}" class="${cl === v ? 'on' : ''}"><i>${ic}</i>${v}</button>`).join('')}</div>
+    <h4>等級</h4><div class="blv"><button data-blv="-1" aria-label="等級減一">−</button><b>${state.bLv}</b><button data-blv="1" aria-label="等級加一">+</button></div>
+    <p class="mini">只列出 ${state.bLv} 級以下穿得上的裝備</p>
+    <h4>推薦方向</h4><div class="brec">${Object.entries(BREC).map(([m, [n, d, ic]]) => `<button data-brec="${m}"><i>${ic}</i><span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
+    <div class="bside-ft"><button class="bprim" data-bshare="out">📤 分享／匯出</button><button data-bshare="in">📥 輸入代碼</button><button class="bghost" data-bclear="1">清空</button></div></aside>`;
+  const board = `<section class="bboard card"><span class="bwm" aria-hidden="true">${(BCLS.find(c => c[0] === cl) || BCLS[0])[1]}</span><div class="bbcols">${BCOLS.map(col => `<div class="bbcol">${col.map(slot).join('')}</div>`).join('')}</div><p class="mini bcos-n">左邊一排是外觀欄（額外頭盔、翅膀、額外護腿、額外靴子），只改樣子，不算進數值。</p></section>`;
+  const sum = `<aside class="card bsum"><h3>裝備總和</h3>
     ${C.weapon ? `<div class="bw">武器：${C.weapon['傷害'] ? `<b>${esc(C.weapon['傷害'])}</b> 傷害` : ''}${C.weapon['攻擊速度'] ? ` · ${esc(C.weapon['攻擊速度'])} 攻速` : ''}</div>` : ''}
-    ${groups.length ? groups.map(([g, a]) => `<h4>${g}</h4><dl>${a.sort((p, q) => p.name.localeCompare(q.name, 'zh-Hant')).map(s => `<div title="${esc(s.src.join('、'))}"><dt>${esc(s.name)}</dt><dd>${fmtN(s.num, s.unit)}</dd></div>`).join('')}</dl>`).join('') : '<p class="mini">還沒放裝備。點左邊的欄位挑一件。</p>'}
+    ${groups.length ? groups.map(([g, a]) => `<h4>${g}</h4><dl>${a.sort((p, q) => p.name.localeCompare(q.name, 'zh-Hant')).map(s => `<div title="${esc(s.src.join('、'))}"><dt>${esc(s.name)}</dt><dd>${fmtN(s.num, s.unit)}</dd></div>`).join('')}</dl>`).join('') : '<p class="mini">自己挑裝備，或在左邊按「推薦方向」讓系統幫你配一套。</p>'}
     ${C.sets.length ? `<h4>套裝效果</h4>${C.sets.map(S => `<div class="bset"><b>${esc(S.n)}</b> <span class="mini">${S.have} 件</span>${S.tiers.map(t => `<div class="bt ${t.on ? 'on' : ''}">[${t.k}] ${esc(t.t)}</div>`).join('')}</div>`).join('')}` : ''}
     ${C.lv || Object.keys(C.req).length || C.cls.length ? `<h4>需求</h4><p class="breq">${C.lv ? `等級 ${C.lv}` : ''}${C.cls.length ? ` · 職業：${C.cls.map(esc).join('、')}${C.cls.length > 1 ? ' <span class="warn">（職業不一樣，不能同時穿）</span>' : ''}` : ''}${Object.entries(C.req).map(([k, v]) => ` · ${esc(k)} ${v}`).join('')}</p>` : ''}
-    <p class="mini">數值直接相加；遊戲裡實際怎麼算（例如百分比怎麼疊）可能不同。滑鼠停在數值上看來源。</p></aside>`;
-  return `<div class="seg-row"><span class="seg-label">職業</span><div class="seg">${['全部', '戰士', '刺客', '弓箭手', '法師', '薩滿'].map(v => `<button data-bcls="${v}" class="${state.bCls === v ? 'on' : ''}">${v}</button>`).join('')}</div><span class="count"><span class="bshare-btns"><button data-bshare="out">📤 分享／匯出</button><button data-bshare="in">📥 輸入代碼</button></span><button class="btn-ghost" data-bclear="1">清空配裝</button></span></div>
-    <div class="bgrid"><section><div class="bmain">${slot(BSLOTS[0])}</div><div class="bcols">${BCOLS.map(col => `<div class="bcol">${col.map(k => slot(BSLOTS.find(x => x[0] === k))).join('')}</div>`).join('')}</div></section>${sum}</div>${state.bPick ? buildPicker() : ''}${state.bShare ? buildShareBox() : ''}`;
+    ${groups.length ? '<p class="mini">數值直接相加；遊戲裡實際怎麼算可能不同。滑鼠停在數值上看來源。</p>' : ''}</aside>`;
+  return `<div class="bgrid">${side}${board}${sum}</div>${state.bPick ? buildPicker() : ''}${state.bShare ? buildShareBox() : ''}`;
 }
 function buildPicker() {
-  const k = state.bPick, t = BSLOTS.find(s => s[0] === k)[1], q = (state.bq || '').trim(), cl = state.bCls;
-  const isCat = x => x.eq && x.eq.c === '觸媒', kind = slotKind(k);
-  const clsOf = x => x.cls || ((x.stats.map(s => s.join(' ')).join(' ').match(/職業\s*(戰士|刺客|弓箭手|法師|薩滿)/) || [])[1] || '');
-  const all = Object.values(invDB()).filter(x => (slotOf(x) === kind && !(kind === 'main' && isCat(x)) || kind === 'off' && isCat(x)) && (cl === '全部' || !clsOf(x) || clsOf(x) === cl || isCat(x) && (cl === '法師' || cl === '薩滿')) && (!q || match(q, x.n, ...x.stats.map(s => s.join(' ')))));
-  all.sort((a, b) => (b.lv || 0) - (a.lv || 0) || a.n.localeCompare(b.n, 'zh-Hant'));
-  return `<div class="bp-ov" data-bclose="1"><div class="bp" role="dialog" aria-label="選擇${t}"><div class="bp-h"><b>選擇${t}</b><span class="mini">${all.length} 件</span><button class="x" data-bclose="1" aria-label="關閉">×</button></div>
+  const k = state.bPick, t = BALL.find(s => s[0] === k)[1], q = (state.bq || '').trim();
+  const all = slotItems(k).filter(x => !q || match(q, x.n, ...x.stats.map(s => s.join(' '))));
+  all.sort((a, b) => (b.lv || 0) - (a.lv || 0) || RAR_ORDER.indexOf(b.rar || '') - RAR_ORDER.indexOf(a.rar || '') || a.n.localeCompare(b.n, 'zh-Hant'));
+  const card = x => `<button class="bpc rr-${esc(x.rar || '')} ${state.build[k] === x.n ? 'on' : ''}" data-bequip="${esc(x.n)}"><span class="bpc-ic">${ICON_HTML(x.n)}</span><span class="bpc-b"><b class="bpc-n">${esc(x.n)}</b><small>${x.lv ? `等級 ${x.lv}` : '等級 ?'}${x.rar ? ` · ${esc(x.rar)}` : ''}${clsOfX(x) ? ` · ${esc(clsOfX(x))}` : ''}${isTwoH(x) ? ' · 雙手' : ''}</small><span class="chips">${x.stats.slice(0, 6).map(([a, b]) => statChip(a, b)).join('')}</span></span></button>`;
+  return `<div class="bp-ov" data-bclose="1"><div class="bp bp-wide" role="dialog" aria-label="選擇${t}"><div class="bp-h"><b>${t}</b><span class="mini">${all.length} 件${isCos(k) ? ' · 外觀，不加數值' : ` · ${esc(state.bCls)} · 等級 ${state.bLv} 以下`}</span><input id="bpq" type="search" placeholder="搜尋名稱或數值，例如：暴擊" value="${esc(q)}" autocomplete="off"><button class="x" data-bclose="1" aria-label="關閉">×</button></div>
     ${k === 'off' && isTwoH(invDB()[state.build.main]) ? `<p class="mini bp-warn">主手的「${esc(state.build.main)}」是雙手武器，放副手會自動卸下主手。</p>` : ''}${k === 'main' ? '<p class="mini bp-warn">觸媒只有放副手才有效，所以不會出現在主手清單。標「雙手」的武器，副手不能再放東西。</p>' : ''}
-    <input id="bpq" type="search" placeholder="搜尋名稱或數值，例如：暴擊、迷霧" value="${esc(q)}" autocomplete="off">
-    <div class="bp-l">${state.build[k] ? `<button class="bp-i un" data-bequip=""><span class="bp-ic">✕</span><span><b>卸下${t}</b></span></button>` : ''}${all.slice(0, 200).map(x => `<button class="bp-i ${state.build[k] === x.n ? 'on' : ''}" data-bequip="${esc(x.n)}"><span class="bp-ic">${ICON_HTML(x.n)}</span><span><b>${esc(x.n)}</b> ${x.rar ? `<span class="rar rar-${esc(x.rar)}">${esc(x.rar)}</span>` : ''}${x.lv ? ` <span class="mini">Lv.${x.lv}</span>` : ''}${x.cls ? ` <span class="mini">${esc(x.cls)}</span>` : ''}${isTwoH(x) ? ' <span class="mini"><b>雙手</b></span>' : ''}<small>${esc(x.stats.slice(0, 5).map(([a, b]) => b ? `${a} ${b}` : a).join('、'))}</small></span></button>`).join('') || '<p class="mini" style="padding:12px">沒有符合的裝備</p>'}</div></div></div>`;
+    <div class="bpg">${state.build[k] ? `<button class="bpc un" data-bequip=""><span class="bpc-ic">✕</span><span class="bpc-b"><b>卸下${t}</b><small>${esc(state.build[k])}</small></span></button>` : ''}${all.slice(0, 240).map(card).join('') || `<p class="mini" style="padding:12px">${k === 'wings' ? '網站目前沒有翅膀的資料。' : '沒有符合的裝備，試試調高等級或換職業。'}</p>`}</div></div></div>`;
 }
 
 // ---------- 配裝分享：代碼、連結、圖片（GitHub Pages 沒有伺服器，代碼直接把整套裝備編進去） ----------
@@ -1658,22 +1738,22 @@ let _bId = null, _bRev = null;
 const bidOf = n => { if (!_bId) { _bId = {}; _bRev = {}; BIDS_LIST.forEach((x, i) => { const id = B36[Math.floor((i + 1) / 36)] + B36[(i + 1) % 36]; _bId[x] = id; _bRev[id] = x; }); } return _bId[n]; };
 const bidName = id => (bidOf(''), _bRev[id]);
 const buildCode = (b = state.build) => {
-  const ids = BSLOTS.map(([k]) => b[k] ? bidOf(b[k]) : '00');
+  const ids = BALL.map(([k]) => b[k] ? bidOf(b[k]) : '00');
   if (ids.some(x => !x)) return oldBuildCode(b);          // 有裝備還沒編號（理論上不會），退回舊的長代碼，資料不會掉
   while (ids.length && ids[ids.length - 1] === '00') ids.pop();
   return ids.join('').match(/.{1,4}/g)?.join('-') || '';
 };
 // 舊長代碼：每段 5 碼，第 1 碼是欄位字母 a～n 且依序遞增
-const isOldCode = s => s.length % 5 === 0 && s.length > 0 && [...Array(s.length / 5)].every((_, i, a) => { const c = B36.indexOf(s[i * 5]); return c >= 10 && c <= 23 && (i === 0 || c > B36.indexOf(s[(i - 1) * 5])); });
+const isOldCode = s => s.length % 5 === 0 && s.length > 0 && [...Array(s.length / 5)].every((_, i, a) => { const c = B36.indexOf(s[i * 5]); return c >= 10 && c <= 27 && (i === 0 || c > B36.indexOf(s[(i - 1) * 5])); });
 const buildLink = c => location.origin + location.pathname + '#build/' + c;
 function decodeBuild(raw) {
   let s = String(raw || '').trim(); const m = s.match(/#build\/([^\s]+)/); if (m) s = decodeURIComponent(m[1]);
   s = s.toLowerCase().replace(/[^0-9a-z]/g, ''); const out = {}; let miss = 0;
   if (!isOldCode(s)) {                                     // 新的短代碼
     if (s.length % 2) miss++;
-    for (let i = 0; i + 2 <= s.length && i / 2 < BSLOTS.length; i += 2) {
+    for (let i = 0; i + 2 <= s.length && i / 2 < BALL.length; i += 2) {
       const id = s.slice(i, i + 2); if (id === '00') continue;
-      const n = bidName(id); if (n && invDB()[n]) out[BSLOTS[i / 2][0]] = n; else miss++;
+      const n = bidName(id); if (n && invDB()[n]) out[BALL[i / 2][0]] = n; else miss++;
     }
     return {build: out, miss};
   }
