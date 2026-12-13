@@ -150,12 +150,12 @@ _bal('p3-tiendas-fabricacion-guantes-goblin', '哥布林手套', lambda st: [x.r
 _bal('p3-tiendas-fabricacion-cuchillo-de-diente-de-lobo', '狼牙小刀', lambda st: [y for y in ['+5 攻擊傷害', '+0.1/s 攻擊速度'] if y not in ' '.join(st)] + st)
 # 2026 聖誕活動（12/12～12/31）雪怪區：官方更新說明的座標。每把鑰匙要三區各一個碎片，到第 1 層「聖誕老人的鍛造爐」右鍵兌換
 _SNOW = [('xmas-snow-1', '❄️ 聖誕雪怪區 ①', 'Zone de monstres des neiges 1', '2984, 29, 4334', '狼熊（Ours-garou）、雪羊（Bélier des neiges）；Boss：Krampus。掉「狼熊之牙」（沉沒地城鑰匙）、「雪羊毛」（聖誕團戰鑰匙）。'),
-         ('xmas-snow-2', '❄️ 聖誕雪怪區 ②', 'Zone de monstres des neiges 2', '2649, 38, 2074', '雪怪（Yéti）、冰小鬼（Ice-Chibi）；Boss：冰霜巨人 Frimas。掉「雪怪毛皮」（沉沒地城鑰匙）、「冰小鬼碎片」（聖誕團戰鑰匙）。'),
+         ('xmas-snow-2', '❄️ 聖誕雪怪區 ②', 'Zone de monstres des neiges 2', '2649, 38, 2074', '雪怪（Yéti）、冰小鬼（Ice-Chibi）；Boss：冰霜巨人 Frimas（有機率掉「Frimas Jr. 卷軸」，右鍵得到傳說 Echo Frimas Jr.）。掉「雪怪毛皮」（沉沒地城鑰匙）、「冰小鬼碎片」（聖誕團戰鑰匙）。'),
          ('xmas-snow-3', '❄️ 聖誕雪怪區 ③', 'Zone de monstres des neiges 3', '392, 29, 2243', '冰凍樹人（Ent gelé）、掠奪者指揮官（Commandant pillard）；Boss：Nanook。掉「冰凍樹皮」（沉沒地城鑰匙）、「冰凍指揮官徽章」（聖誕團戰鑰匙）。')]
 for pid, n, o, xyz, note in _SNOW:
     if not any(p['id'] == pid for p in eo):
         eo.append({'id': pid, 'f': 1, 'c': '地區', 'n': n, 'o': o, 'xyz': xyz,
-                   'note': '聖誕活動限定（12/12～12/31）。' + note + '沉沒地城鑰匙＝狼熊之牙＋雪怪毛皮＋冰凍樹皮；聖誕團戰鑰匙＝雪羊毛＋冰小鬼碎片＋冰凍指揮官徽章，三區各打一個，到第 1 層「聖誕老人的鍛造爐」右鍵兌換。'})
+                   'note': '聖誕活動限定（12/12～12/31）。' + note + '這三區其中一區會短暫出現「聖誕哥布林」或更少見的「黃金哥布林」，打倒掉袋子，可能有節慶水晶、被詛咒的聖誕水晶（黃金哥布林最多）。' + '沉沒地城鑰匙＝狼熊之牙＋雪怪毛皮＋冰凍樹皮；聖誕團戰鑰匙＝雪羊毛＋冰小鬼碎片＋冰凍指揮官徽章，三區各打一個，到第 1 層「聖誕老人的鍛造爐」右鍵兌換。'})
 json.dump(eo, open('/home/claude/eo_points.json', 'w', encoding='utf-8'), ensure_ascii=False)
 
 # 世界王、UNIT 首領
